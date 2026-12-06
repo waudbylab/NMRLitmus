@@ -1,0 +1,12 @@
+name = "HEPES"
+smiles = "OCCN1CCN(CCS(=O)(=O)O)CC1"
+protonated_charge = 1
+rough_pKa = [3.0, 7.5]
+rough_pKa_err = [1.0, 0.5]
+notes = "Resonance labels follow the order Ha-Hd of the 2025 dataset; which CH2 group each is has not been checked."
+
+[resonances]
+H_HEPES_1 = { nucleus = "1H", description = "Ha" }
+H_HEPES_2 = { nucleus = "1H", description = "Hb" }
+H_HEPES_3 = { nucleus = "1H", description = "Hc" }
+H_HEPES_4 = { nucleus = "1H", description = "Hd" }

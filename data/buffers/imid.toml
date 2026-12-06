@@ -4,5 +4,5 @@ protonated_charge = 1
 rough_pKa = [7.06]
 
 [resonances]
-H_imid_1 = { nucleus = "1H", description = "" }
-H_imid_2 = { nucleus = "1H", description = "" }
+H_imid_1 = { nucleus = "1H", description = "H2" }
+H_imid_2 = { nucleus = "1H", description = "H4/H5" }

@@ -1,8 +1,9 @@
-# SYNTHETIC anchor table made by analysis/tools/synthetic.py. Replace with real values.
-# Phosphate pKa 2: pKa0 7.198, dH 3.6 kJ/mol, dCp -0.23 kJ/mol/K, Davies with z = -1.
+# PLACEHOLDER: computed (by analysis/tools/synthetic.py) from phosphate pKa 2 =
+# 7.198 at 25 C and I = 0, dH 3.6 kJ/mol, dCp -0.23 kJ/mol/K, Davies with z = -1.
+# Replace with a literature table before the H2O calibration is used.
 buffer = "phosphate"
 site = 2
-source = "SYNTHETIC"
+source = "PLACEHOLDER (computed, not a literature table)"
 
 rows = [
   # T (K), I (M), pKa
