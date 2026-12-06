@@ -47,6 +47,7 @@ export function ShiftInputArea({
   shiftUncertainty,
   onShiftUncertaintyChange,
   fittedReferenceOffset = null,
+  referenceLabel = 'Fitted reference offset',
   debounceMs = 500
 }) {
   const [text, setText] = useState('');
@@ -136,10 +137,10 @@ export function ShiftInputArea({
         </span>
       </div>
 
-      {/* Show fitted reference offset for 1H */}
+      {/* Reference offset in use, when it is not simply the DSS position */}
       {fittedReferenceOffset !== null && (
         <div className="fitted-reference-display">
-          <span className="fitted-ref-label">Fitted reference offset:</span>
+          <span className="fitted-ref-label">{referenceLabel}:</span>
           <span className="fitted-ref-value">
             {fittedReferenceOffset >= 0 ? '+' : ''}{fittedReferenceOffset.toFixed(3)} ppm
           </span>

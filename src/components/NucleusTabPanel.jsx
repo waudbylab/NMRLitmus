@@ -154,8 +154,14 @@ export function NucleusTabPanel({
                   shiftUncertainty={shiftUncertainties[nucleus]}
                   onShiftUncertaintyChange={onShiftUncertaintyChange}
                   fittedReferenceOffset={
-                    // Only show fitted offset when it was a free parameter
+                    // DSS: the offset is just the DSS position entered above
                     protonReferencing === 'dss' ? null : fittedReferenceOffsets[nucleus]
+                  }
+                  referenceLabel={
+                    // water: fixed from the temperature; none: a fitted parameter
+                    protonReferencing === 'water'
+                      ? 'Reference offset (from water at this temperature)'
+                      : 'Fitted reference offset'
                   }
                 />
               </div>
