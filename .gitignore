@@ -31,3 +31,6 @@ dist-ssr
 /public/plots/manifest.json
 /public/database/database.json
 /public/docs/buffers.html
+# calibration outputs
+build/
+__pycache__/

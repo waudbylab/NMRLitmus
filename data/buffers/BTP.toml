@@ -1,0 +1,9 @@
+name = "Bis-tris propane"
+smiles = "OCC(CO)(CO)NCCCNC(CO)(CO)CO"
+protonated_charge = 2
+rough_pKa = [7.06, 9.07]
+
+[resonances]
+H_BTP_1 = { nucleus = "1H", description = "" }
+H_BTP_2 = { nucleus = "1H", description = "" }
+H_BTP_3 = { nucleus = "1H", description = "" }

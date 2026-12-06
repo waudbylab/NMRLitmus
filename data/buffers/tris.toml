@@ -1,0 +1,7 @@
+name = "Tris"
+smiles = "NC(CO)(CO)CO"
+protonated_charge = 1
+rough_pKa = [8.14]
+
+[resonances]
+H_tris_1 = { nucleus = "1H", description = "CH2" }

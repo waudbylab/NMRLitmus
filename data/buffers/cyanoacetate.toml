@@ -1,0 +1,7 @@
+name = "Cyanoacetate"
+smiles = "OC(=O)CC#N"
+protonated_charge = 0
+rough_pKa = [2.4]
+
+[resonances]
+H_cyanoacetate_1 = { nucleus = "1H", description = "CH2" }

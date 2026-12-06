@@ -1,0 +1,9 @@
+name = "2,4,6-Trifluorophenol"
+smiles = "Oc1c(F)cc(F)cc1F"
+protonated_charge = 0
+rough_pKa = [7.3]
+
+[resonances]
+H_TFP_1 = { nucleus = "1H", description = "H3/H5" }
+F_TFP_1 = { nucleus = "19F", description = "" }
+F_TFP_2 = { nucleus = "19F", description = "" }

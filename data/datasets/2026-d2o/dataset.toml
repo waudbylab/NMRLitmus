@@ -1,0 +1,32 @@
+# One dataset: one solvent, one set of samples measured under one or more
+# conditions (blocks). Sample n is the n-th spectrum of every block.
+
+title = "2026 D2O titration series"
+solvent = "D2O"                      # "H2O" (including 10% D2O) or "D2O"
+referencing = "Internal DSS for 1H; 19F and 31P referenced indirectly via Xi"
+date_measured = "TODO"
+temperature_calibration = "TODO"
+pH_calibration = "TODO"
+ionic_strength_control = "Addition of 0, 150 or 300 mM NaCl"
+
+[[authors]]
+name = "Chris Waudby"
+email = "c.waudby@ucl.ac.uk"
+orcid = "0000-0001-7810-3753"
+affiliation = "UCL School of Pharmacy"
+
+[[authors]]
+name = "TODO (student)"
+affiliation = "UCL School of Pharmacy"
+
+# Electrode readings, one per sample, as read on the meter (pH* in D2O).
+# Optional: used only for comparison plots, never in the fit. Peaktrack's
+# "Nominal pH" coordinate holds the planned values, not readings.
+# electrode_pH = [ ... ]
+
+[[block]]
+temperature_K = 298
+ionic_strength_M = 0.03              # stated, constant across the series
+shifts = ["1H-298K-0mM", "19F-298K-0mM", "31P-298K-0mM"]
+# samples = [1, 2, 3, ...]           # optional: which samples the spectra are, in order
+# exclude = [ { label = "F_TFP_2", sample = 12, reason = "..." } ]

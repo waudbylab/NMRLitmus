@@ -1,0 +1,41 @@
+# Analysis
+
+```
+pip install -r analysis/requirements.txt
+python analysis/run.py            # writes build/<solvent>/
+```
+
+| file | contents |
+|---|---|
+| `litmus/model.py` | the physical model: populations, observed shifts, pKa(T, I), limiting shifts(T, I) |
+| `litmus/data.py` | domain types and readers for `data/` |
+| `litmus/fit.py` | the least-squares fit |
+| `litmus/report.py` | summary, plots, calibration file |
+| `litmus/settings.py` | fixed settings: T0, shift noise per nucleus, restraint widths |
+| `run.py` | builds everything |
+
+## What is fitted
+
+For each solvent, all blocks from all datasets are fitted together. The
+parameters are one pH per sample per block; for each buffer site, pKa0 (at T0 and
+I = 0) plus dH, dCp and b where the data span enough conditions; and for each
+resonance and ionisation state, delta0 plus aT and aI likewise:
+
+    pKa'(T, I) = pKa0 + dH h(T) + dCp c(T) - A(T) [(z-1)^2 - z^2] D(I) + b I
+    delta(T, I) = delta0 + aT (T - T0) + aI I
+    delta_obs   = sum over states of population x delta
+
+The anchor site takes its value from the anchor table in every block that
+contains it, so it sets the pH scale. Blocks without the anchor are placed on the
+scale through the indicators they share with other blocks.
+
+Each block is also fitted on its own. The plots overlay both fits (solid:
+calibration, dashed: block), so a block that disagrees with the rest shows up.
+
+## Outputs (`build/<solvent>/`)
+
+* `summary.md`: warnings, χ²/n per block and per resonance, pKa parameters.
+* `calibration-<solvent>.json`: the calibration, with validity ranges.
+* `plots/<buffer>.png`: shifts against pH with both fits and residuals.
+* `plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH, and block
+  fit against calibration pH.

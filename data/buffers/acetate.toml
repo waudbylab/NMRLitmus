@@ -1,0 +1,7 @@
+name = "Acetate"
+smiles = "CC(=O)O"
+protonated_charge = 0
+rough_pKa = [4.69]
+
+[resonances]
+H_acetate_1 = { nucleus = "1H", description = "CH3" }

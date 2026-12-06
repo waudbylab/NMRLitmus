@@ -1,0 +1,8 @@
+name = "2-Methylimidazole"
+smiles = "Cc1ncc[nH]1"
+protonated_charge = 1
+rough_pKa = [7.93]
+
+[resonances]
+H_metimid_1 = { nucleus = "1H", description = "" }
+H_metimid_2 = { nucleus = "1H", description = "" }

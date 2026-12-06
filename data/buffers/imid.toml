@@ -1,0 +1,8 @@
+name = "Imidazole"
+smiles = "c1c[nH]cn1"
+protonated_charge = 1
+rough_pKa = [7.06]
+
+[resonances]
+H_imid_1 = { nucleus = "1H", description = "" }
+H_imid_2 = { nucleus = "1H", description = "" }

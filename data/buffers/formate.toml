@@ -1,0 +1,7 @@
+name = "Formate"
+smiles = "OC=O"
+protonated_charge = 0
+rough_pKa = [3.68]
+
+[resonances]
+H_formate_1 = { nucleus = "1H", description = "HCOO" }

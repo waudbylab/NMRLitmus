@@ -1,0 +1,8 @@
+name = "β-Alanine"
+smiles = "NCCC(=O)O"
+protonated_charge = 1
+rough_pKa = [3.62, 10.17]
+
+[resonances]
+H_bAla_1 = { nucleus = "1H", description = "" }
+H_bAla_2 = { nucleus = "1H", description = "" }

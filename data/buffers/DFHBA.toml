@@ -1,0 +1,8 @@
+name = "2,6-Difluoro-4-hydroxybenzoate"
+smiles = "OC(=O)c1c(F)cc(O)cc1F"
+protonated_charge = 0
+rough_pKa = [3.0, 8.4]
+
+[resonances]
+H_DFHBA_1 = { nucleus = "1H", description = "" }
+F_DFHBA_1 = { nucleus = "19F", description = "" }
