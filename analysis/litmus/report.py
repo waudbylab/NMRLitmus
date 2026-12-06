@@ -29,28 +29,84 @@ def _fmt(value_err):
 # Summary
 # ---------------------------------------------------------------------------
 
-def summary(solvent, calibration, block_fits, warnings):
-    """Markdown summary of one solvent's calibration and its block fits."""
+def _median_abs(values):
+    values = [abs(v) for v in values if np.isfinite(v)]
+    return float(np.median(values)) if values else float("nan")
+
+
+def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
+    """Markdown summary of one solvent's calibration, its quality and its block fits."""
     cal = calibration
-    lines = [f"# Calibration: {solvent}", ""]
-    lines += [f"Anchor: {cal.anchor.buffer} pKa {cal.anchor.site}, source: {cal.anchor.source or 'not given'}", ""]
+    points = cal.points()
+    lines = [f"# Calibration: {solvent}", "",
+             f"Anchor: {cal.anchor.buffer} pKa {cal.anchor.site} (source: {cal.anchor.source or 'not given'}).", "",
+             "Quality is judged by the **pH discrepancy** of each shift: its residual divided by the "
+             "local slope d(delta)/d(pH), i.e. how far in pH units the peak disagrees with the sample's "
+             "fitted pH (only where the peak is pH-sensitive). No absolute shift uncertainty is assumed: "
+             f"parameter uncertainties use the observed scatter of the residuals ({cal.scale:.2f} x the nominal values in settings).", ""]
+
+    actions = [d for d in diagnoses if d.recommended or d.suspects or d.samples or d.points]
+    if actions:
+        lines += ["## Suggested actions", "",
+                  "From each block's own fit. Check each item in the spectra (stack.pdf, peaks/) before "
+                  "excluding anything, and make one change at a time: a single bad peak distorts the whole "
+                  "block, so other problems may disappear once it is dealt with.", ""]
+    for d in actions:
+        b = d.block
+        lines += [f"### {b.name}", "", f"Median pH discrepancy: {d.agreement:.3f}.", ""]
+        excludes = []
+        if d.recommended:
+            after = dict(d.trials)[d.recommended]
+            lines += [f"Removing **{d.recommended}** brings the other peaks into agreement "
+                      f"(median pH discrepancy {d.agreement:.3f} → {after:.3f}). Check this peak first, "
+                      "then re-run.", "",
+                      "| peak removed | median pH discrepancy of the rest |", "|---|---|"]
+            lines += [f"| {label} | {v:.3f} |" for label, v in d.trials]
+            lines.append("")
+            excludes.append(f'  {{ label = "{d.recommended}", reason = "..." }},')
+        else:
+            if d.suspects:
+                lines.append("These peaks fit poorly, but removing any one of them does not bring the rest "
+                             "into agreement: " + ", ".join(label for label, *_ in d.suspects) + ".")
+                lines.append("")
+            for sample, labels in d.samples:
+                lines.append(f"- **sample {sample}**: several peaks outlying ({', '.join(labels)}).")
+                excludes.append(f'  {{ sample = {sample}, reason = "..." }},')
+            for p in d.points:
+                dpH = f", pH discrepancy {p['dpH']:+.3f}" if np.isfinite(p["dpH"]) else ""
+                lines.append(f"- {p['label']} in sample {p['sample']}: residual {p['residual']:+.4f} ppm "
+                             f"({abs(p['residual']) / p['typical']:.0f} x typical for {p['nucleus']}{dpH}).")
+                excludes.append(f'  {{ label = "{p["label"]}", sample = {p["sample"]}, reason = "..." }},')
+            lines.append("")
+        if excludes:
+            lines += [f"To exclude, add to the `[[block]]` at {b.temperature:g} K, {b.ionic_strength:g} M in "
+                      f"`data/datasets/{b.dataset}/dataset.toml`, giving the reason you found:", "",
+                      "```toml", "exclude = ["] + excludes + ["]", "```", ""]
+
     if warnings:
         lines += ["## Warnings", ""] + [f"- {w}" for w in warnings] + [""]
 
     lines += ["## Blocks", "",
-              "| block | anchored | shifts | χ²/n block fit | χ²/n calibration |",
-              "|---|---|---|---|---|"]
+              "| block | anchored | shifts | outliers | median pH discrepancy | largest pH difference, block fit vs calibration |",
+              "|---|---|---|---|---|---|"]
     for i, b in enumerate(cal.blocks):
-        c_block, n = block_fits[i].chi2()
-        c_cal, _ = cal.chi2(block=i)
+        mine = [p for p in points if p["block"] == i]
+        diffs = [abs(block_fits[i].pH(0, s)[0] - cal.pH(i, s)[0]) for s in range(len(b.samples))
+                 if cal.pH(i, s) is not None and block_fits[i].pH(0, s) is not None
+                 and cal.pH(i, s)[1] < settings.UNDETERMINED_PH_ERR]
         anchored = "yes" if i in cal.anchor_values else "no"
-        lines.append(f"| {b.name} | {anchored} | {n} | {c_block / n:.2f} | {c_cal / n:.2f} |")
+        lines.append(f"| {b.name} | {anchored} | {len(mine)} | {sum(p['outlier'] for p in mine)} | "
+                     f"{_median_abs([p['dpH'] for p in mine]):.3f} | {max(diffs, default=float('nan')):.3f} |")
     lines.append("")
 
-    lines += ["## Resonances (calibration fit)", "", "| resonance | shifts | χ²/n |", "|---|---|---|"]
-    for o in cal.observations:
-        c, n = cal.chi2(label=o.label)
-        lines.append(f"| {o.label} | {n} | {c / n:.2f} |")
+    lines += ["## Resonances", "",
+              "| resonance | shifts | typical residual (ppm) | median pH discrepancy | outliers |",
+              "|---|---|---|---|---|"]
+    for label in sorted({p["label"] for p in points}, key=str.lower):
+        pts = [p for p in points if p["label"] == label]
+        typical = 1.4826 * float(np.median([abs(p["residual"]) for p in pts]))
+        lines.append(f"| {label} | {len(pts)} | {typical:.4f} | {_median_abs([p['dpH'] for p in pts]):.3f} | "
+                     f"{sum(p['outlier'] for p in pts)} |")
     lines.append("")
 
     lines += ["## pKa parameters", "",
@@ -65,9 +121,25 @@ def summary(solvent, calibration, block_fits, warnings):
             note = "restraint-dominated" if (k, site) in dominated else ""
             lines.append(f"| {k} | {site} | " + " | ".join(_fmt(cal.term((t, k, site))) for t in ("pKa0", "dH", "dCp", "b"))
                          + f" | {note} |")
-    lines += ["", f"T0 = {settings.T0} K. Uncertainties assume the noise levels in settings.py "
-              "and are not scaled by χ²/n.", ""]
+    lines += ["", f"T0 = {settings.T0} K.", ""]
+
+    if plots:
+        lines += ["## Plots", "",
+                  "Points: observed shifts at the calibration pH. Solid lines: calibration. "
+                  "Dashed lines: each block's own fit. Lower panels: residuals.", ""]
+        lines += [f"![{Path(p).stem}](plots/{Path(p).name})" for p in plots]
+        lines.append("")
     return "\n".join(lines)
+
+
+def points_file(path, calibration):
+    """Every shift with its residual, pH discrepancy and outlier flag, as CSV."""
+    cal = calibration
+    rows = ["block,sample,label,nucleus,pH,residual_ppm,pH_discrepancy,outlier"]
+    for p in cal.points():
+        rows.append(f"{cal.blocks[p['block']].name},{p['sample']},{p['label']},{p['nucleus']},"
+                    f"{p['pH']:.4f},{p['residual']:.5f},{p['dpH']:.4f},{p['outlier']}")
+    Path(path).write_text("\n".join(rows) + "\n")
 
 
 # ---------------------------------------------------------------------------

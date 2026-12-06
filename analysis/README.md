@@ -10,6 +10,7 @@ python analysis/run.py            # writes build/<solvent>/
 | `litmus/model.py` | the physical model: populations, observed shifts, pKa(T, I), limiting shifts(T, I) |
 | `litmus/data.py` | domain types and readers for `data/` |
 | `litmus/fit.py` | the least-squares fit |
+| `litmus/qc.py` | per-block checks: which peak or sample to look at first |
 | `litmus/report.py` | summary, plots, calibration file |
 | `litmus/settings.py` | fixed settings: T0, shift noise per nucleus, restraint widths |
 | `run.py` | builds everything |
@@ -32,9 +33,27 @@ scale through the indicators they share with other blocks.
 Each block is also fitted on its own. The plots overlay both fits (solid:
 calibration, dashed: block), so a block that disagrees with the rest shows up.
 
+## Judging the fit without knowing the shift uncertainty
+
+Absolute shift uncertainties are hard to know, so nothing depends on them:
+
+* **pH discrepancy** of a shift: its residual divided by the local slope
+  d(delta)/d(pH), i.e. how far in pH units the peak disagrees with the sample's
+  fitted pH. Only used where the peak is pH-sensitive.
+* **Typical residual** of each nucleus: a robust spread (1.4826 x median |r|),
+  used to catch outliers on plateaus. Parameter uncertainties use this observed
+  scatter, not the nominal noise in settings, which only sets the relative
+  weights of the nuclei.
+* **One change at a time.** A single bad peak distorts a block's whole pH scale,
+  so the worst-fitting peaks are often innocent. Each suspect peak is removed in
+  turn and the block refitted; the one whose removal brings the rest into
+  agreement is suggested first, with a ready-made `exclude` entry.
+
 ## Outputs (`build/<solvent>/`)
 
-* `summary.md`: warnings, χ²/n per block and per resonance, pKa parameters.
+* `summary.md`: suggested actions, warnings, pH discrepancies per block and per
+  resonance, pKa parameters, and all plots.
+* `points.csv`: every shift with its residual, pH discrepancy and outlier flag.
 * `calibration-<solvent>.json`: the calibration, with validity ranges.
 * `plots/<buffer>.png`: shifts against pH with both fits and residuals.
 * `plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH, and block

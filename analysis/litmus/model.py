@@ -98,3 +98,15 @@ def observed_shift(pH, pkas, deltas):
     pH: n values; pkas: n x m; deltas: n x (m + 1) limiting shifts.
     """
     return np.sum(populations(pH, pkas) * deltas, axis=1)
+
+
+def shift_slope(pH, pkas, deltas):
+    """d(observed shift)/d(pH), in ppm per pH unit.
+
+    The population of state j changes as df_j/dpH = ln10 f_j (j - nbar), where
+    nbar = sum_j j f_j is the mean number of protons removed.
+    """
+    f = populations(pH, pkas)
+    j = np.arange(f.shape[1])
+    nbar = f @ j
+    return LN10 * np.sum(f * (j[None, :] - nbar[:, None]) * deltas, axis=1)

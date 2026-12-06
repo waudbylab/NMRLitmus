@@ -28,7 +28,7 @@ from scipy.optimize import least_squares
 from scipy.sparse import lil_matrix
 
 from . import settings
-from .model import apparent_pka, limiting_shift, observed_shift, populations
+from .model import apparent_pka, limiting_shift, observed_shift, populations, shift_slope
 
 
 class Parameters:
@@ -156,7 +156,8 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None):
     ph_start = np.array([p.start[j] for j in ph_params])
 
     # -- the model ---------------------------------------------------------------
-    def predict(x, o):
+    def model_inputs(x, o):
+        """pH, site pKa values and limiting shifts for every observation in o."""
         k = o.label.split("_")[1]
         buf = buffers[k]
         pkas = np.column_stack([_site_pka(p, x, buf, site, o, anchor_values, is_anchor(k, site), T0)
@@ -165,7 +166,13 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None):
             limiting_shift(p.value(x, ("delta0", o.label, j)), p.value(x, ("aT", o.label, j)),
                            p.value(x, ("aI", o.label, j)), o.T, o.I, T0)
             for j in range(buf.nsites + 1)])
-        return observed_shift(x[o.ph_index], pkas, deltas)
+        return x[o.ph_index], pkas, deltas
+
+    def predict(x, o):
+        return observed_shift(*model_inputs(x, o))
+
+    def slope(x, o):
+        return shift_slope(*model_inputs(x, o))
 
     def residuals(x):
         r = [(o.value - predict(x, o)) / o.noise for o in observations]
@@ -195,10 +202,18 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None):
 
     result = least_squares(residuals, np.array(p.start, dtype=float), jac_sparsity=sparsity,
                            x_scale="jac", method="trf")
+    normalised = [(o.value - predict(result.x, o)) / o.noise for o in observations]
+    # Scatter of the residuals relative to the nominal noise: 1.4826 x median |r| is
+    # a standard deviation that a few outliers cannot inflate.
+    scale = 1.4826 * float(np.median(np.abs(np.concatenate(normalised))))
+    # Covariance with the shift noise set to the observed scatter. The restraints
+    # and pH ties keep their stated widths.
     J = result.jac.toarray() if hasattr(result.jac, "toarray") else result.jac
-    cov = np.linalg.pinv(J.T @ J)
-    return Fit(blocks, buffers, anchor, anchor_values, p, result.x, cov, observations,
-               [(o.value - predict(result.x, o)) / o.noise for o in observations], result, predict)
+    ndata = sum(len(o.value) for o in observations)
+    Jd, Jr = J[:ndata], J[ndata:]
+    cov = np.linalg.pinv(Jd.T @ Jd / scale**2 + Jr.T @ Jr)
+    return Fit(blocks, buffers, anchor, anchor_values, p, result.x, cov, scale, observations,
+               normalised, [slope(result.x, o) for o in observations], result)
 
 
 def _site_pka(p, x, buf, site, o, anchor_values, anchor_site, T0):
@@ -227,14 +242,19 @@ class Fit:
     anchor_values: dict
     parameters: Parameters
     x: np.ndarray
-    cov: np.ndarray
+    cov: np.ndarray          # with the shift noise set to the observed scatter
+    scale: float             # observed scatter relative to the nominal noise
     observations: list
     normalised_residuals: list
+    slopes: list             # d(delta)/d(pH) at each observation, ppm per pH unit
     result: object
-    _predict: object
 
     def term(self, name):
-        """(value, uncertainty) of a parameter, or None if it was not fitted."""
+        """(value, uncertainty) of a parameter, or None if it was not fitted.
+
+        The shift noise behind it is the scatter actually seen in the residuals,
+        so it does not depend on the absolute noise levels in settings.
+        """
         if name not in self.parameters:
             return None
         j = self.parameters.index[name]
@@ -251,27 +271,52 @@ class Fit:
         v = lambda term: self.parameters.value(self.x, (term, key, site))
         return float(apparent_pka(v("pKa0"), v("dH"), v("dCp"), v("b"), buf.site_charge(site), T, I, settings.T0))
 
-    def curve(self, label, pH, T, I):
-        """Predicted shift of a resonance over an array of pH at (T, I)."""
+    def curve(self, label, pH, T, I, slope=False):
+        """Predicted shift of a resonance (or its slope) over an array of pH at (T, I)."""
         key = label.split("_")[1]
         buf = self.buffers[key]
+        pH = np.asarray(pH, dtype=float)
         pkas = np.array([[self.site_pka(key, site, T, I) for site in range(1, buf.nsites + 1)]] * len(pH))
         deltas = np.array([[limiting_shift(self.parameters.value(self.x, ("delta0", label, j)),
                                            self.parameters.value(self.x, ("aT", label, j)),
                                            self.parameters.value(self.x, ("aI", label, j)), T, I, settings.T0)
                             for j in range(buf.nsites + 1)]] * len(pH))
-        return observed_shift(np.asarray(pH, dtype=float), pkas, deltas)
+        return (shift_slope if slope else observed_shift)(pH, pkas, deltas)
 
-    def chi2(self, block=None, label=None):
-        """chi2 and number of shifts, optionally restricted to a block and/or label."""
-        total, n = 0.0, 0
-        for o, r in zip(self.observations, self.normalised_residuals):
-            if label is not None and o.label != label:
-                continue
-            keep = np.ones(len(r), bool) if block is None else (o.block == block)
-            total += float(np.sum(r[keep] ** 2))
-            n += int(keep.sum())
-        return total, n
+    def points(self):
+        """One record per shift used in the fit, with scale-free quality measures.
+
+        residual   observed - fitted shift (ppm)
+        dpH        residual / slope: how far, in pH units, this peak disagrees with
+                   the sample's fitted pH (nan where the peak is not pH-sensitive)
+        typical    robust scale of the residuals of this nucleus in this fit (ppm)
+        outlier    |dpH| > OUTLIER_PH, or |residual| > OUTLIER_SCALE x typical
+        """
+        residuals = [r * o.noise for o, r in zip(self.observations, self.normalised_residuals)]
+        by_nucleus = {}
+        for o, r in zip(self.observations, residuals):
+            nucleus = self.blocks[o.block[0]].nucleus[o.label]
+            by_nucleus.setdefault(nucleus, []).append(r)
+        typical = {n: 1.4826 * float(np.median(np.abs(np.concatenate(rs)))) for n, rs in by_nucleus.items()}
+
+        records = []
+        for o, res, g in zip(self.observations, residuals, self.slopes):
+            nucleus = self.blocks[o.block[0]].nucleus[o.label]
+            for i in sorted(set(o.block)):
+                keep = o.block == i
+                b = self.blocks[i]
+                pH = self.x[o.ph_index[keep]]
+                grid = np.linspace(pH.min(), pH.max(), 200)
+                steepest = np.max(np.abs(self.curve(o.label, grid, b.temperature, b.ionic_strength, slope=True)))
+                for s, r, gi, ph in zip(o.spectrum[keep], res[keep], g[keep], pH):
+                    sensitive = abs(gi) >= settings.SENSITIVE_FRACTION * steepest
+                    dpH = r / gi if sensitive else np.nan
+                    outlier = (sensitive and abs(dpH) > settings.OUTLIER_PH) or \
+                              abs(r) > settings.OUTLIER_SCALE * typical[nucleus]
+                    records.append(dict(block=i, sample=b.samples[s], label=o.label, nucleus=nucleus,
+                                        pH=float(ph), residual=float(r), dpH=float(dpH),
+                                        typical=typical[nucleus], outlier=bool(outlier)))
+        return records
 
     def restraint_dominated(self):
         """Sites whose pKa0 the data barely determine."""

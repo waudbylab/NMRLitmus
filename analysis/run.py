@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
-from litmus.report import calibration_file, plot_buffer, plot_ph, summary
+from litmus.qc import diagnose
+from litmus.report import calibration_file, plot_buffer, plot_ph, points_file, summary
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -43,6 +44,8 @@ def main(out):
 
         print(f"[{solvent}] fitting {len(blocks)} blocks one at a time")
         block_fits = [fit([b], buffers, anchor) for b in blocks]
+        print(f"[{solvent}] checking each block")
+        diagnoses = [diagnose(b, f, buffers, anchor) for b, f in zip(blocks, block_fits)]
 
         # starting values for the calibration: block-fit pH, averaged block-fit parameters
         start_pH = {(b.name, b.samples[s]): f.pH(0, s)[0]
@@ -59,17 +62,26 @@ def main(out):
 
         for i, s in cal.undetermined_samples():
             warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH is undetermined")
+        for k, site in ((n[1], n[2]) for n in cal.parameters.names if n[0] == "pKa0"):
+            value, rough, err = cal.term(("pKa0", k, site))[0], buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
+            if abs(value - rough) > 3 * err:
+                warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}. "
+                                "This usually means something else in the data is wrong.")
         for k, site, err in cal.restraint_dominated():
             warnings.append(f"{k} pKa {site}: restraint-dominated (uncertainty {err:.2f})")
 
         folder = out / solvent
         (folder / "plots").mkdir(parents=True, exist_ok=True)
-        (folder / "summary.md").write_text(summary(solvent, cal, block_fits, warnings))
-        calibration_file(folder / f"calibration-{solvent}.json", solvent, cal, sets)
-        for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
-            plot_buffer(folder / "plots" / f"{key}.png", key, cal, block_fits)
+        plots = []
         for d in sets:
-            plot_ph(folder / "plots" / f"pH-{d.name}.png", d, cal, block_fits)
+            plots.append(folder / "plots" / f"pH-{d.name}.png")
+            plot_ph(plots[-1], d, cal, block_fits)
+        for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
+            plots.append(folder / "plots" / f"{key}.png")
+            plot_buffer(plots[-1], key, cal, block_fits)
+        (folder / "summary.md").write_text(summary(solvent, cal, block_fits, diagnoses, warnings, plots))
+        points_file(folder / "points.csv", cal)
+        calibration_file(folder / f"calibration-{solvent}.json", solvent, cal, sets)
         print(f"[{solvent}] written to {folder}")
 
 
