@@ -18,7 +18,8 @@ from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
 from litmus.qc import diagnose
-from litmus.report import calibration_file, plot_buffer, plot_ph, points_file, summary
+from litmus.report import (calibration_file, check_plot_name, plot_buffer, plot_checks, plot_ph,
+                           points_file, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -68,14 +69,20 @@ def main(out):
                 warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}. "
                                 "This usually means something else in the data is wrong.")
         for k, site, err in cal.restraint_dominated():
-            warnings.append(f"{k} pKa {site}: restraint-dominated (uncertainty {err:.2f})")
+            value = cal.term(("pKa0", k, site))[0]
+            rough, width = buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
+            warnings.append(f"{k} pKa {site}: not determined by the data. Fitted {value:.2f} ± {err:.2f} "
+                            f"(standard error), but this comes mainly from the restraint to its rough value "
+                            f"{rough} ± {width} in the buffer file. Usually the titration does not reach this pKa.")
 
         folder = out / solvent
         (folder / "plots").mkdir(parents=True, exist_ok=True)
         plots = []
         for d in sets:
             plots.append(folder / "plots" / f"pH-{d.name}.png")
-            plot_ph(plots[-1], d, cal, block_fits)
+            plot_ph(plots[-1], d, cal)
+        for d in diagnoses:
+            plot_checks(folder / check_plot_name(d.block), d)
         for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
             plots.append(folder / "plots" / f"{key}.png")
             plot_buffer(plots[-1], key, cal, block_fits)

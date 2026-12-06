@@ -54,29 +54,47 @@ def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
     for d in actions:
         b = d.block
         lines += [f"### {b.name}", "", f"Median pH discrepancy: {d.agreement:.3f}.", ""]
+        if d.trials:
+            lines += ["Each suspect peak was removed in turn and the block refitted. The plot shows the mean pH "
+                      "discrepancy of all the *other* peaks, with the suspect included (grey) and removed "
+                      "(colour): a bad peak drags the others, so removing it makes them agree better.", "",
+                      f"![checks]({check_plot_name(b)})", ""]
         excludes = []
         if d.recommended:
-            after = dict(d.trials)[d.recommended]
-            lines += [f"Removing **{d.recommended}** brings the other peaks into agreement "
-                      f"(median pH discrepancy {d.agreement:.3f} → {after:.3f}). Check this peak first, "
-                      "then re-run.", "",
-                      "| peak removed | median pH discrepancy of the rest |", "|---|---|"]
-            lines += [f"| {label} | {v:.3f} |" for label, v in d.trials]
-            lines.append("")
-            excludes.append(f'  {{ label = "{d.recommended}", reason = "..." }},')
+            _, before, after = next(t for t in d.trials if t[0] == d.recommended)
+            lines += [f"Removing **{d.recommended}** brings the other peaks into better agreement (mean pH "
+                      f"discrepancy {before:.3f} → {after:.3f}). Check this peak in the spectra first, then re-run.", ""]
+            if d.transition:
+                lines += [f"If the problem is confined to its transition, exclude only samples "
+                          f"{_ranges(d.transition)} (within one pH unit of a pKa), keeping the plateaus that "
+                          "pin its limiting shifts. Otherwise exclude the whole peak.", ""]
+                excludes.append(f'  {{ label = "{d.recommended}", samples = {d.transition}, reason = "..." }},')
+                excludes.append(f'  # or the whole peak: {{ label = "{d.recommended}", reason = "..." }},')
+            else:
+                excludes.append(f'  {{ label = "{d.recommended}", reason = "..." }},')
         else:
             if d.suspects:
                 lines.append("These peaks fit poorly, but removing any one of them does not bring the rest "
                              "into agreement: " + ", ".join(label for label, *_ in d.suspects) + ".")
                 lines.append("")
             for sample, labels in d.samples:
-                lines.append(f"- **sample {sample}**: several peaks outlying ({', '.join(labels)}).")
+                lines.append(f"- **sample {sample}**: peaks of several buffers outlying ({', '.join(labels)}).")
                 excludes.append(f'  {{ sample = {sample}, reason = "..." }},')
-            for p in d.points:
+            if d.samples:
+                lines.append("")
+            shown = sorted(d.points, key=lambda p: -abs(p["residual"]) / p["typical"])[:12]
+            if len(d.points) > len(shown):
+                lines.append(f"The {len(shown)} largest of {len(d.points)} outlying points (all are in points.csv):")
+                lines.append("")
+            for p in shown:
                 dpH = f", pH discrepancy {p['dpH']:+.3f}" if np.isfinite(p["dpH"]) else ""
                 lines.append(f"- {p['label']} in sample {p['sample']}: residual {p['residual']:+.4f} ppm "
                              f"({abs(p['residual']) / p['typical']:.0f} x typical for {p['nucleus']}{dpH}).")
-                excludes.append(f'  {{ label = "{p["label"]}", sample = {p["sample"]}, reason = "..." }},')
+            by_label = {}
+            for p in shown:
+                by_label.setdefault(p["label"], []).append(p["sample"])
+            for label, samples in sorted(by_label.items()):
+                excludes.append(f'  {{ label = "{label}", samples = {sorted(samples)}, reason = "..." }},')
             lines.append("")
         if excludes:
             lines += [f"To exclude, add to the `[[block]]` at {b.temperature:g} K, {b.ionic_strength:g} M in "
@@ -87,7 +105,7 @@ def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
         lines += ["## Warnings", ""] + [f"- {w}" for w in warnings] + [""]
 
     lines += ["## Blocks", "",
-              "| block | anchored | shifts | outliers | median pH discrepancy | largest pH difference, block fit vs calibration |",
+              "| block | anchored | shifts | outliers | median pH discrepancy | largest shift of a sample pH by the joint fit |",
               "|---|---|---|---|---|---|"]
     for i, b in enumerate(cal.blocks):
         mine = [p for p in points if p["block"] == i]
@@ -97,7 +115,13 @@ def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
         anchored = "yes" if i in cal.anchor_values else "no"
         lines.append(f"| {b.name} | {anchored} | {len(mine)} | {sum(p['outlier'] for p in mine)} | "
                      f"{_median_abs([p['dpH'] for p in mine]):.3f} | {max(diffs, default=float('nan')):.3f} |")
-    lines.append("")
+    lines += ["",
+              f"*Outliers*: shifts whose pH discrepancy exceeds {settings.OUTLIER_PH} pH units (where the peak is "
+              f"pH-sensitive), or whose residual exceeds {settings.OUTLIER_SCALE:g} times the typical residual of "
+              "that nucleus (which catches points on plateaus).",
+              "*Largest shift of a sample pH by the joint fit*: each block is also fitted on its own; this is the "
+              "largest difference, over the block's samples, between the pH from that fit and the pH from the "
+              "fit of all blocks together. A large value means the block disagrees with the others.", ""]
 
     lines += ["## Resonances", "",
               "| resonance | shifts | typical residual (ppm) | median pH discrepancy | outliers |",
@@ -142,9 +166,50 @@ def points_file(path, calibration):
     Path(path).write_text("\n".join(rows) + "\n")
 
 
+def _ranges(samples):
+    """[9, 10, 11, 14] -> '9-11, 14'."""
+    out, start, prev = [], None, None
+    for s in sorted(samples) + [None]:
+        if start is None:
+            start = prev = s
+        elif s is not None and s == prev + 1:
+            prev = s
+        else:
+            out.append(f"{start}" if start == prev else f"{start}-{prev}")
+            start = prev = s
+    return ", ".join(out)
+
+
+def check_plot_name(block):
+    return f"plots/checks-{block.dataset}-{block.temperature:g}K-{block.ionic_strength:g}M.png"
+
+
 # ---------------------------------------------------------------------------
 # Plots
 # ---------------------------------------------------------------------------
+
+def plot_checks(path, diagnosis):
+    """For each suspect peak: mean pH discrepancy of the other peaks with the
+    suspect included (grey) and removed (colour)."""
+    d = diagnosis
+    if not d.trials:
+        return
+    trials = d.trials[::-1]
+    y = np.arange(len(trials))
+    fig, ax = plt.subplots(figsize=(7, 0.45 * len(trials) + 1.2))
+    ax.barh(y + 0.18, [t[1] for t in trials], height=0.34, color="#bbbbbb", label="suspect included")
+    ax.barh(y - 0.18, [t[2] for t in trials], height=0.34,
+            color=[COLOURS[1] if t[0] == d.recommended else COLOURS[0] for t in trials], label="suspect removed")
+    ax.set_yticks(y, [t[0] for t in trials])
+    ax.set_xlabel("mean pH discrepancy of the other peaks", fontsize=8)
+    ax.set_title(f"{d.block.name}: effect of removing each suspect peak", fontsize=9, loc="left")
+    ax.legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    _style(ax)
+    ax.tick_params(axis="y", labelsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
 
 def plot_buffer(path, key, calibration, block_fits):
     """Shifts against pH for every resonance of a buffer, in every block.
@@ -186,33 +251,35 @@ def plot_buffer(path, key, calibration, block_fits):
     plt.close(fig)
 
 
-def plot_ph(path, dataset, calibration, block_fits):
-    """For one dataset: NMR pH minus the electrode (or nominal) pH, and the
-    difference between each block's own fit and the calibration fit."""
+def plot_ph(path, dataset, calibration):
+    """Fitted pH against the electrode readings (or, if none are given, the nominal
+    pH from peaktrack) for every block of one dataset. Hollow points: samples whose
+    pH is undetermined."""
     cal = calibration
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.6))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4))
+    reference_name = "electrode" if dataset.electrode_pH is not None else "nominal"
+    lo, hi = np.inf, -np.inf
     for i, b in enumerate(cal.blocks):
         if b.dataset != dataset.name:
             continue
         colour = COLOURS[i % len(COLOURS)]
-        rows = [(s, b.samples[s], cal.pH(i, s), block_fits[i].pH(0, s)) for s in range(len(b.samples))
-                if cal.pH(i, s) is not None]
-        reference = dataset.electrode_pH if dataset.electrode_pH is not None else None
-        x = [r[1] for r in rows]
-        if reference is not None:
-            ref = [reference[r[1] - 1] for r in rows]
-            label = "electrode"
-        else:
-            ref = [b.nominal_pH[r[0]] for r in rows]
-            label = "nominal"
-        a1.plot(x, [r[2][0] - e for r, e in zip(rows, ref)], "o-", ms=3, lw=0.8, color=colour, label=b.name)
-        a2.plot(x, [r[3][0] - r[2][0] for r in rows], "o-", ms=3, lw=0.8, color=colour, label=b.name)
-    a1.axhline(0, color="#999", lw=0.8)
+        for s, sample in enumerate(b.samples):
+            fitted = cal.pH(i, s)
+            if fitted is None:
+                continue
+            ref = dataset.electrode_pH[sample - 1] if dataset.electrode_pH is not None else b.nominal_pH[s]
+            undetermined = fitted[1] > settings.UNDETERMINED_PH_ERR
+            style = dict(ms=4, color=colour, mfc="white" if undetermined else colour)
+            a1.plot(ref, fitted[0], "o", **style)
+            a2.plot(ref, fitted[0] - ref, "o", **style)
+            lo, hi = min(lo, ref, fitted[0]), max(hi, ref, fitted[0])
+        a1.plot([], [], "o", ms=4, color=colour, label=b.name)
+    a1.plot([lo, hi], [lo, hi], color="#999", lw=0.8)
     a2.axhline(0, color="#999", lw=0.8)
-    a1.set_xlabel("sample", fontsize=8)
-    a1.set_ylabel(f"NMR pH − {label} pH", fontsize=8)
-    a2.set_xlabel("sample", fontsize=8)
-    a2.set_ylabel("block fit pH − calibration pH", fontsize=8)
+    a1.set_xlabel(f"{reference_name} pH", fontsize=8)
+    a1.set_ylabel("fitted pH", fontsize=8)
+    a2.set_xlabel(f"{reference_name} pH", fontsize=8)
+    a2.set_ylabel(f"fitted − {reference_name} pH", fontsize=8)
     for a in (a1, a2):
         _style(a)
     a1.legend(fontsize=7, frameon=False)

@@ -29,4 +29,4 @@ temperature_K = 298
 ionic_strength_M = 0.03              # stated, constant across the series
 shifts = ["1H-298K-0mM", "19F-298K-0mM", "31P-298K-0mM"]
 # samples = [1, 2, 3, ...]           # optional: which samples the spectra are, in order
-# exclude = [ { label = "F_TFP_2", sample = 12, reason = "..." } ]
+# exclude = [ { label = "F_TFP_2", samples = [9, 10, 11], reason = "..." } ]

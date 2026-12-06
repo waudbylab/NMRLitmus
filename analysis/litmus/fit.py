@@ -14,7 +14,7 @@ the anchor table at that block's temperature and ionic strength.
 
 The quantity minimised is
 
-  chi2 = sum over shifts ((delta_obs - delta_model) / noise)^2
+  chi2 = sum over shifts ((delta_obs - delta_model) / noise)^2   (noise: see noise())
        + sum over sites  ((pKa0 - rough pKa) / rough pKa err)^2
        + sum over pH     ((pH - starting pH) / PH_START_ERR)^2
 
@@ -63,6 +63,13 @@ class Observations:
     I: np.ndarray
     ph_index: np.ndarray     # parameter index of each sample's pH
     noise: float
+
+
+def noise(nucleus, values):
+    """Nominal noise for one peak: the nucleus's value, scaled up if the peak's
+    shifts span more than WEIGHT_CAP_PPM (see settings)."""
+    span = float(np.ptp(values))
+    return settings.NOISE_PPM[nucleus] * max(1.0, span / settings.WEIGHT_CAP_PPM)
 
 
 def site_terms(nT, nI):
@@ -135,7 +142,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None):
             np.array([blocks[i].temperature for i in bi]),
             np.array([blocks[i].ionic_strength for i in bi]),
             np.array([p.index[("pH", i, s)] for i, s in zip(bi, si)]),
-            settings.NOISE_PPM[blocks[bi[0]].nucleus[label]]))
+            noise(blocks[bi[0]].nucleus[label], v)))
 
     # limiting-shift parameters, started from a linear fit at the starting pH
     x0 = np.array(p.start, dtype=float)

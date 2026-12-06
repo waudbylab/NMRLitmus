@@ -9,6 +9,12 @@ T0 = 298.15
 # in the residuals (see Fit.scale), so the absolute values are not assumed.
 NOISE_PPM = {"1H": 0.0004, "19F": 0.003, "31P": 0.002}
 
+# Cap on how much a single peak can weigh. A peak's pH information grows with its
+# total shift change, so a 19F peak moving 10 ppm would otherwise dominate the pH
+# scale. A peak whose shifts span more than WEIGHT_CAP_PPM has its noise scaled up
+# in proportion, so it counts no more than a peak spanning WEIGHT_CAP_PPM.
+WEIGHT_CAP_PPM = 1.0
+
 # Width of the restraint tying each pKa (at T0, I = 0) to its rough value from the
 # buffer file, unless the buffer file gives rough_pKa_err.
 ROUGH_PKA_ERR = 0.5
@@ -38,8 +44,8 @@ OUTLIER_PH = 0.05            # pH units
 OUTLIER_SCALE = 6.0          # multiples of the nucleus's typical residual
 BAD_RESONANCE_PH = 0.03      # median pH discrepancy above which a peak is suspect
 BAD_RESONANCE_FRACTION = 0.25  # fraction of outlying points above which a peak is suspect
-IMPROVEMENT = 0.3            # removing a peak must cut the block's median pH discrepancy
-                             # by this fraction before it is recommended for checking
+IMPROVEMENT = 0.1            # removing a peak must cut the other peaks' mean pH
+                             # discrepancy by this fraction before it is recommended
 
 # How many distinct temperatures / ionic strengths are needed before each term of
 # the temperature and ionic-strength model is fitted.

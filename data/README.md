@@ -60,7 +60,7 @@ Each block:
 | `ionic_strength_M` | the ionic strength of the series, stated and constant |
 | `shifts` | the peaktrack output folders for this block, one per nucleus |
 | `samples` | optional: which sample numbers the spectra are, in order (default 1, 2, 3, ...) |
-| `exclude` | optional: list of `{ label = ..., sample = ..., reason = ... }`; omit `label` or `sample` to exclude a whole sample or a whole peak |
+| `exclude` | optional: list of entries, each with a `reason` and any of `label`, `sample` or `samples` (a list). `{ label = "F_TFP_2", samples = [9, 10, 11], reason = ... }` drops those points of one peak; `{ label = ... }` drops a whole peak; `{ sample = ... }` drops a whole sample |
 
 Each peaktrack folder must contain `referencedshifts.csv`. Multiplet lines
 (`label[1]`, `label[2]`) are averaged; a centre is missing if any line is. The

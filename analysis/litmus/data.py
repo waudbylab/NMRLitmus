@@ -161,9 +161,16 @@ class Block:
         return f"{self.dataset} {self.temperature:g} K {self.ionic_strength:g} M"
 
     def excluded(self, label, sample):
+        """An exclude entry applies to a peak (label), a sample (sample), a list of
+        samples (samples), or any combination; missing keys match everything."""
         for e in self.exclude:
-            if canonical(e.get("label", label)) == label and e.get("sample", sample) == sample:
-                return True
+            if "label" in e and canonical(e["label"]) != label:
+                continue
+            if "sample" in e and e["sample"] != sample:
+                continue
+            if "samples" in e and sample not in e["samples"]:
+                continue
+            return True
         return False
 
 

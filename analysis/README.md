@@ -44,10 +44,15 @@ Absolute shift uncertainties are hard to know, so nothing depends on them:
   used to catch outliers on plateaus. Parameter uncertainties use this observed
   scatter, not the nominal noise in settings, which only sets the relative
   weights of the nuclei.
-* **One change at a time.** A single bad peak distorts a block's whole pH scale,
-  so the worst-fitting peaks are often innocent. Each suspect peak is removed in
-  turn and the block refitted; the one whose removal brings the rest into
-  agreement is suggested first, with a ready-made `exclude` entry.
+* **Weight cap.** A peak's pH information grows with its total shift change, so
+  a 19F peak moving 10 ppm would dominate the pH scale. Peaks spanning more than
+  `WEIGHT_CAP_PPM` (1 ppm) have their noise scaled up in proportion.
+* **One change at a time.** A bad peak drags the pH scale and the pKa it shares
+  with other peaks of its buffer, so the worst-fitting peaks are not always the
+  culprits. Each suspect peak is removed in turn and the block refitted; the one
+  whose removal most improves the *other* peaks (their mean pH discrepancy) is
+  suggested first, with a ready-made `exclude` entry, either for the whole peak
+  or only for the samples in its transition.
 
 ## Outputs (`build/<solvent>/`)
 
