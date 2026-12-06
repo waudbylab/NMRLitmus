@@ -628,12 +628,24 @@ export function fitParameters(observedShifts, buffers, samplesMap, initialCondit
   let opts = { ...DEFAULT_OPTIONS, ...options };
   const warnings = [];
 
+  // Starting pH for the first assignment: a pH-only grid search when enabled
+  // (assigning at a fixed pH 7 misses peaks far from their pH 7 positions).
+  let startPH = opts.initialPH ?? initialConditions.pH ?? 7.0;
+  if (opts.useGridSearch) {
+    const coarse = gridSearchInitialParameters(
+      observedShifts, buffers, samplesMap,
+      { ...initialConditions, referenceOffsets: initialConditions.referenceOffsets ?? {} },
+      { ...opts, refineTemperature: false, refineIonicStrength: false, refineReferences: {} }
+    );
+    startPH = coarse.params?.[0] ?? startPH;
+  }
+
   // Initial assignment (with reference offsets applied to predictions)
   let assignments = assignPeaks(
     observedShifts,
     buffers,
     samplesMap,
-    opts.initialPH ?? initialConditions.pH ?? 7.0,
+    startPH,
     initialConditions.temperature,
     initialConditions.ionicStrength,
     {}, // tolerances
@@ -805,7 +817,8 @@ export function fitParameters(observedShifts, buffers, samplesMap, initialCondit
     const residuals = residualsData.map(r => r.residual);
     const sumSquares = residuals.reduce((sum, r) => sum + r * r, 0);
     const rmsd = Math.sqrt(sumSquares / residuals.length);
-    const reducedChiSq = dof > 0 ? finalChiSq / dof : finalChiSq;
+    // undefined with no degrees of freedom: the data are fitted exactly
+    const reducedChiSq = dof > 0 ? finalChiSq / dof : null;
 
     // Build parameter results
     const parameterResults = {};
@@ -887,7 +900,7 @@ export function fitWithReassignment(
       return result;
     }
 
-    const pHChange = Math.abs(result.conditions.pH - conditions.pH);
+    const pHChange = Math.abs(result.conditions.pH - (conditions.pH ?? options.initialPH ?? 7.0));
 
     if (pHChange < 0.01) {
       break;

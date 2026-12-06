@@ -136,7 +136,7 @@ async function generatePDF(result, conditions, buffers, samplesMap, nuclei, refe
     const stats = result.statistics;
     doc.text(`RMSD: ${stats.rmsd.toFixed(4)} ppm`, 25, y);
     y += 7;
-    doc.text(`Reduced chi-squared: ${stats.reducedChiSquared.toFixed(3)}`, 25, y);
+    doc.text(`Reduced chi-squared: ${stats.reducedChiSquared != null ? stats.reducedChiSquared.toFixed(3) : 'undefined (no degrees of freedom)'}`, 25, y);
     y += 7;
     doc.text(`Observations: ${stats.nObservations}`, 25, y);
     y += 7;

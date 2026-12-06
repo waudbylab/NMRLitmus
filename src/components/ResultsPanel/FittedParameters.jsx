@@ -129,7 +129,7 @@ export function FittedParameters({ result, nominalConditions }) {
           <div className={`stat ${statistics.reducedChiSquared > 2 ? 'warning' : ''}`}>
             <span className="stat-label">χ² / DoF</span>
             <span className="stat-value">
-              {statistics.reducedChiSquared.toFixed(2)}
+              {statistics.reducedChiSquared != null ? statistics.reducedChiSquared.toFixed(2) : '— (no DoF)'}
               {statistics.reducedChiSquared > 2 && (
                 <span className="chi-warning" title="High reduced chi-square suggests poor fit or underestimated uncertainties">⚠</span>
               )}

@@ -359,43 +359,38 @@ section {
   }
 }
 
+/* Each condition: label above, then the input and its refine checkbox on one
+   line. The input has a fixed width, so the checkboxes line up. */
 .condition-row {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-md);
+  display: grid;
+  grid-template-columns: var(--input-width-md) auto;
+  align-items: center;
+  column-gap: var(--spacing-md);
+  row-gap: 0.25rem;
   margin-bottom: var(--spacing-3quarter);
 }
 
-.condition-input {
-  flex: 0 0 auto;
+.condition-label {
+  grid-column: 1 / -1;
 }
 
-.condition-input label {
-  display: block;
-  margin-bottom: 0.25rem;
+.condition-row input[type="number"] {
+  width: 100%;
 }
 
-.condition-input input {
-  width: var(--input-width-md);
-}
-
-.condition-checkbox {
-  display: flex;
-  align-items: center;
-  margin-top: 1.75rem;
-}
-
-.condition-checkbox label {
+.condition-refine {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
   font-weight: normal;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.condition-checkbox input[type="checkbox"] {
+.condition-refine input[type="checkbox"] {
   width: 16px;
   height: 16px;
+  margin: 0;
   flex-shrink: 0;
 }
 
@@ -857,15 +852,31 @@ section {
   pointer-events: auto;
 }
 
+/* Wide screens: result across the top, plot left, shift entry right.
+   Narrow screens: shift entry, then the result, then the plot. */
 .nucleus-content {
   display: grid;
   grid-template-columns: 1fr var(--grid-column-sidebar);
+  grid-template-areas:
+    "headline headline"
+    "plot input";
   gap: var(--spacing-lg);
 }
+
+.headline-section { grid-area: headline; min-width: 0; }
+.plot-section { grid-area: plot; min-width: 0; }
+.input-section { grid-area: input; min-width: 0; }
+
+.headline-section .headline-result { margin-bottom: 0; }
 
 @media (max-width: 768px) {
   .nucleus-content {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "input"
+      "headline"
+      "plot";
+    gap: var(--spacing-md);
   }
 }
 
@@ -1410,3 +1421,71 @@ section {
   padding: var(--spacing-sm) var(--spacing-md);
 }
 
+
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+.assignments-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.headline-value { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .app { padding: var(--spacing-sm); }
+
+  /* one scrolling line of links instead of three wrapped rows */
+  .app-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    white-space: nowrap;
+    font-size: var(--font-size-sm);
+    scrollbar-width: none;
+  }
+  .app-nav::-webkit-scrollbar { display: none; }
+  .nav-right { margin-left: 0; gap: var(--spacing-md); }
+
+  .app-header { padding: var(--spacing-md); margin-bottom: var(--spacing-md); }
+  .app-header h1 { font-size: var(--font-size-xl); }
+  .app-main { gap: var(--spacing-md); }
+  .step-section, section { padding: var(--spacing-md); }
+
+  /* buffers: two columns of small tiles */
+  .buffer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+  }
+  .buffer-tile { padding: var(--spacing-sm); }
+  .buffer-structure { margin-bottom: var(--spacing-xs); }
+  .buffer-structure .smiles-diagram { width: 100% !important; height: 64px !important; }
+  .buffer-structure svg { width: 100%; height: 100%; }
+  .buffer-name {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .buffer-nuclei { gap: var(--spacing-xs); margin-bottom: 2px; }
+  .nucleus-icon { padding: 1px 6px; }
+
+  /* referencing options wrap as whole labels */
+  .radio-group.inline { flex-wrap: wrap; row-gap: var(--spacing-xs); }
+  .radio-group.inline label { white-space: nowrap; }
+
+  /* shift entry: a short box; it grows as needed */
+  .shift-input-area textarea { min-height: 6.5em; }
+  .plot-section { min-height: 320px; }
+
+  /* result: value on one line, button underneath */
+  .headline-result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+  .headline-value { font-size: var(--font-size-2xl); }
+  .headline-uncertainty { font-size: var(--font-size-lg); }
+}

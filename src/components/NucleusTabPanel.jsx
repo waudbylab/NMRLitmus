@@ -43,7 +43,8 @@ export function NucleusTabPanel({
   assignments = null,
   referenceOffsets = {},
   fittedReferenceOffsets = {},
-  protonReferencing = null
+  protonReferencing = null,
+  headline = null
 }) {
   // Sort nuclei by mass
   const sortedNuclei = useMemo(() => sortNucleiByMass(nuclei), [nuclei]);
@@ -125,6 +126,7 @@ export function NucleusTabPanel({
             className={`tab-pane ${activeTab === nucleus ? 'active' : 'hidden'}`}
           >
             <div className="nucleus-content">
+              {headline && <div className="headline-section">{headline}</div>}
               <div className="plot-section">
                 <ChemicalShiftPlot
                   nucleus={nucleus}

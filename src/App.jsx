@@ -439,15 +439,16 @@ function AppContent() {
             complete={!!result?.success}
             active={totalObservedShifts === 0}
           >
-            <HeadlineResult
-              result={result}
-              calculating={calculating}
-              onScrollToResults={scrollToResults}
-              usingAssumedWaterRef={usingAssumedWaterRef}
-              temperature={temperature}
-            />
-
             <NucleusTabPanel
+              headline={
+                <HeadlineResult
+                  result={result}
+                  calculating={calculating}
+                  onScrollToResults={scrollToResults}
+                  usingAssumedWaterRef={usingAssumedWaterRef}
+                  temperature={temperature}
+                />
+              }
               nuclei={nuclei}
               buffers={selectedBuffers}
               samplesMap={database.samplesMap}

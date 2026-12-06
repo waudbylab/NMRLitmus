@@ -42,8 +42,10 @@ export function nelderMead(f, x0, parameters) {
   parameters = parameters || {};
 
   const maxIterations = parameters.maxIterations || x0.length * 200;
-  const nonZeroDelta = parameters.nonZeroDelta || 1.05;
-  const zeroDelta = parameters.zeroDelta || 0.001;
+  // Initial simplex: an absolute step along each axis. (A step proportional to
+  // the start value, as in fmin, gives no step at all when a parameter starts
+  // at or near zero, e.g. pH 7 or a zero reference offset in logit space.)
+  const initialStep = parameters.initialStep || 0.1;
   const minErrorDelta = parameters.minErrorDelta || 1e-6;
   const minTolerance = parameters.minTolerance || 1e-5;
   const rho = parameters.rho !== undefined ? parameters.rho : 1;
@@ -61,7 +63,7 @@ export function nelderMead(f, x0, parameters) {
 
   for (let idx = 0; idx < N; ++idx) {
     const point = x0.slice();
-    point[idx] = point[idx] ? point[idx] * nonZeroDelta : zeroDelta;
+    point[idx] = point[idx] + initialStep;
     simplex[idx + 1] = point;
     simplex[idx + 1].fx = f(point);
     simplex[idx + 1].id = idx + 1;

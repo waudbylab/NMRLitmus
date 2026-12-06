@@ -31,8 +31,7 @@ export function ConditionsPanel({
       <h3>Experimental Conditions</h3>
 
       <div className="condition-row">
-        <div className="condition-input">
-          <label htmlFor="temperature">Temperature (K)</label>
+          <label className="condition-label" htmlFor="temperature">Temperature (K)</label>
           <input
             type="number"
             id="temperature"
@@ -42,9 +41,7 @@ export function ConditionsPanel({
             max="373"
             step="0.1"
           />
-        </div>
-        <div className="condition-checkbox">
-          <label>
+          <label className="condition-refine">
             <input
               type="checkbox"
               checked={refineTemperature}
@@ -52,12 +49,10 @@ export function ConditionsPanel({
             />
             Refine during fitting
           </label>
-        </div>
       </div>
 
       <div className="condition-row">
-        <div className="condition-input">
-          <label htmlFor="ionic-strength">
+          <label className="condition-label" htmlFor="ionic-strength">
             Ionic Strength (M)
             <span
               className="help-icon"
@@ -81,9 +76,7 @@ Examples:
             max="1"
             step="0.01"
           />
-        </div>
-        <div className="condition-checkbox">
-          <label>
+          <label className="condition-refine">
             <input
               type="checkbox"
               checked={refineIonicStrength}
@@ -91,7 +84,6 @@ Examples:
             />
             Refine during fitting
           </label>
-        </div>
       </div>
     </div>
   );

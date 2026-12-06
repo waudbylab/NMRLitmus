@@ -14,7 +14,8 @@ export function SmilesDiagram({ smiles, width = 180, height = 130 }) {
 
   return (
     <div
-      style={{ display: 'block', width, height }}
+      className="smiles-diagram"
+      style={{ display: 'block', width, height, maxWidth: '100%' }}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
