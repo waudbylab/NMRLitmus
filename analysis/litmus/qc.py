@@ -44,7 +44,7 @@ class BlockDiagnosis:
     points: list              # remaining individual outlying points
 
 
-def diagnose(block, block_fit, buffers, anchor, max_trials=8):
+def diagnose(block, block_fit, buffers, anchor):
     points = block_fit.points()
     agreement = median_abs([p["dpH"] for p in points])
 
@@ -62,8 +62,9 @@ def diagnose(block, block_fit, buffers, anchor, max_trials=8):
     start_pH = {(block.name, block.samples[s]): block_fit.pH(0, s)[0]
                 for s in range(len(block.samples)) if block_fit.pH(0, s)}
     start = {name: v for name, v in zip(block_fit.parameters.names, block_fit.x) if name[0] != "pH"}
+    # every peak is tried, so the plot shows whether one stands out from the rest
     trial_fits = {}
-    for label, *_ in suspects[:max_trials]:
+    for label in sorted({p["label"] for p in points}):
         trial = replace(block, exclude=block.exclude + [{"label": label}])
         trial_fits[label] = fit([trial], buffers, anchor, start_pH=start_pH, start=start)
         trials.append((label, others(points, label), others(trial_fits[label].points(), label)))

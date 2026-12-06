@@ -52,6 +52,10 @@ def discrepancy_plot_name(block):
     return f"plots/check-{block.dataset}-{block.temperature:g}K-{block.ionic_strength:g}M.png"
 
 
+def removal_plot_name(block):
+    return f"plots/removal-{block.dataset}-{block.temperature:g}K-{block.ionic_strength:g}M.png"
+
+
 # ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
@@ -89,11 +93,12 @@ def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
     lines += ["## Checks", ""]
     for d in diagnoses:
         b = d.block
-        lines += [f"### {b.name}", "", f"![check]({discrepancy_plot_name(b)})", ""]
+        lines += [f"### {b.name}", "", f"![check]({discrepancy_plot_name(b)})", "",
+                  f"![removal]({removal_plot_name(b)})", ""]
         entries = []
         if d.recommended:
-            lines.append(f"**Check {d.recommended} first**: removing it improves the agreement of the other peaks "
-                         "more than removing any other peak. Fix one thing at a time, then re-run.")
+            lines.append(f"**Check {d.recommended} first.** It is the only peak whose removal clearly improves the "
+                         "others, so outliers in other peaks may just be its side effects. Fix it, then re-run.")
             if d.transition:
                 entries.append(f'  {{ label = "{d.recommended}", samples = {d.transition}, reason = "..." }},'
                                f'  # transition only, samples {_ranges(d.transition)}')
@@ -195,6 +200,32 @@ def plot_discrepancy(path, fit, block):
     bar.set_label("pH from this peak − fitted pH", fontsize=8)
     bar.ax.tick_params(labelsize=7)
     ax.set_title(f"{b.name}   (grey: not pH-sensitive; white: no peak; ringed: outlier)", fontsize=9, loc="left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def plot_removal(path, diagnosis):
+    """One bar per peak: how much better the other peaks agree when this peak is
+    removed and the block refitted (fall in their mean pH discrepancy, %).
+
+    A single clear bar means that peak drags the pH scale or a shared pKa, and
+    outliers in other peaks may only be side effects of it."""
+    d = diagnosis
+    if not d.trials:
+        return
+    trials = sorted(d.trials, key=lambda t: 1 - t[2] / t[1])
+    labels = [t[0] for t in trials]
+    gain = [100 * (1 - t[2] / t[1]) for t in trials]
+    colours = [COLOURS[1] if l == d.recommended else (COLOURS[0] if g > 0 else "#bbbbbb")
+               for l, g in zip(labels, gain)]
+    fig, ax = plt.subplots(figsize=(6, 0.22 * len(labels) + 1.3))
+    ax.barh(labels, gain, color=colours, height=0.7)
+    ax.axvline(0, color="#555", lw=0.8)
+    ax.set_xlabel("improvement in the other peaks when this peak is removed (%)", fontsize=8)
+    ax.set_title(f"{d.block.name}: which peak is distorting the others?", fontsize=9, loc="left")
+    _style(ax)
+    ax.tick_params(axis="y", labelsize=7)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

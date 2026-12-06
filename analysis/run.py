@@ -19,7 +19,7 @@ from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
 from litmus.qc import diagnose
 from litmus.report import (calibration_file, discrepancy_plot_name, plot_buffer, plot_discrepancy,
-                           plot_ph, points_file, summary)
+                           plot_ph, plot_removal, points_file, removal_plot_name, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -85,6 +85,7 @@ def main(out):
             plot_ph(plots[-1], d, cal)
         for f, d in zip(block_fits, diagnoses):
             plot_discrepancy(folder / discrepancy_plot_name(d.block), f, 0)
+            plot_removal(folder / removal_plot_name(d.block), d)
         for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
             plots.append(folder / "plots" / f"{key}.png")
             plot_buffer(plots[-1], key, cal, block_fits)
