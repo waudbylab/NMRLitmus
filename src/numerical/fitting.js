@@ -877,6 +877,106 @@ export function fitParameters(observedShifts, buffers, samplesMap, initialCondit
 }
 
 /**
+ * Label-aware matching cost at one pH: for each observed shift, the squared
+ * distance (in units of its shift uncertainty) to the nearest predicted
+ * resonance it is allowed to match. A label after a shift restricts it to
+ * resonances whose id, or buffer name, contains that text.
+ */
+function matchingCost(pH, observedShifts, shiftLabels, buffers, samplesMap, conditions, options) {
+  let cost = 0;
+  for (const [nucleus, shifts] of Object.entries(observedShifts)) {
+    if (!shifts || shifts.length === 0) continue;
+    const sigma = options.shiftUncertainties?.[nucleus] ?? DEFAULT_SHIFT_UNCERTAINTIES[nucleus] ?? 0.01;
+    const offset = conditions.referenceOffsets?.[nucleus] ?? 0;
+    const predictions = [];
+    for (const buffer of buffers) {
+      const sample = samplesMap.get(buffer.sample_id);
+      const refTemp = sample?.reference_temperature_K ?? 298.15;
+      const refIonic = sample?.reference_ionic_strength_M ?? 0;
+      const pKas = getBufferPKaValues(buffer, conditions.temperature, conditions.ionicStrength, refTemp);
+      for (const resonance of buffer.chemical_shifts[nucleus] ?? []) {
+        predictions.push({
+          id: resonance.resonance_id.toLowerCase(),
+          name: buffer.buffer_name.toLowerCase(),
+          shift: predictShift(resonance, pKas, pH, conditions.temperature, conditions.ionicStrength, refTemp, refIonic) + offset,
+        });
+      }
+    }
+    const labels = shiftLabels?.[nucleus] ?? [];
+    shifts.forEach((observed, i) => {
+      const label = (labels[i] || '').toLowerCase().trim();
+      let allowed = predictions;
+      if (label) {
+        const byId = predictions.filter(p => p.id.includes(label));
+        allowed = byId.length > 0 ? byId : predictions.filter(p => p.name.includes(label));
+        if (allowed.length === 0) allowed = predictions;
+      }
+      let best = Infinity;
+      for (const p of allowed) best = Math.min(best, Math.abs(observed - p.shift));
+      if (best < Infinity) cost += (best / sigma) ** 2;
+    });
+  }
+  return cost;
+}
+
+/** Assigned resonance for each observed shift, as "nucleus:shift" -> "buffer_id:resonance_id". */
+function assignmentKey(result) {
+  const parts = [];
+  for (const [nucleus, list] of Object.entries(result.assignments ?? {})) {
+    for (const a of list) {
+      parts.push(`${nucleus}:${a.observed_shift.toFixed(4)}=${a.assigned ? `${a.buffer_id}:${a.resonance_id}` : '-'}`);
+    }
+  }
+  return parts.sort().join('|');
+}
+
+/**
+ * Every pH that explains the observed shifts about as well as the best fit.
+ *
+ * With few peaks, a shift can often be matched by more than one resonance
+ * (e.g. one 1H peak at 3.40 ppm is glycine at pH 9.4 or piperazine at pH 5.4).
+ * The pH range is scanned for local minima of the matching cost, each is
+ * refined, and a solution is kept if it assigns every shift and either fits
+ * every shift within its stated uncertainty or fits no worse than twice the
+ * best solution's sum of squares.
+ *
+ * @returns {Array<Object>} solutions sorted by pH, each { pH, uncertainty, result }
+ *   (the best fit is among them); one entry when the answer is unique
+ */
+export function findSolutions(best, observedShifts, buffers, samplesMap, initialConditions, options = {}) {
+  const opts = { ...DEFAULT_OPTIONS, ...options };
+  const conditions = { ...initialConditions, referenceOffsets: initialConditions.referenceOffsets ?? {} };
+  const step = 0.05;
+  const grid = [];
+  for (let pH = PARAM_BOUNDS.pH.min; pH <= PARAM_BOUNDS.pH.max + 1e-9; pH += step) {
+    grid.push([pH, matchingCost(pH, observedShifts, opts.shiftLabels, buffers, samplesMap, conditions, opts)]);
+  }
+  const starts = [];
+  for (let i = 1; i < grid.length - 1; i++) {
+    if (grid[i][1] < grid[i - 1][1] && grid[i][1] <= grid[i + 1][1]) starts.push(grid[i][0]);
+  }
+
+  const nShifts = Object.values(observedShifts).reduce((n, s) => n + (s?.length ?? 0), 0);
+  const assignsAll = r => Object.values(r.assignments ?? {}).flat().filter(a => a.assigned).length === nShifts;
+  const fitsWell = r => (r.residualsDetailed ?? []).every(d => Math.abs(d.residual) <= d.sigmaObs);
+  const bestSS = best.statistics.chiSquared;
+
+  const solutions = [{ pH: best.parameters.pH.value, uncertainty: best.parameters.pH.uncertainty, result: best }];
+  const seen = new Set([assignmentKey(best)]);
+  for (const pH0 of starts) {
+    const r = fitParameters(observedShifts, buffers, samplesMap, conditions,
+      { ...opts, initialPH: pH0, useGridSearch: false });
+    if (!r.success || !assignsAll(r)) continue;
+    const key = assignmentKey(r);
+    if (seen.has(key)) continue;
+    if (!(fitsWell(r) || r.statistics.chiSquared <= 2 * bestSS)) continue;
+    seen.add(key);
+    solutions.push({ pH: r.parameters.pH.value, uncertainty: r.parameters.pH.uncertainty, result: r });
+  }
+  return solutions.sort((a, b) => a.pH - b.pH);
+}
+
+/**
  * Perform iterative fitting with reassignment.
  */
 export function fitWithReassignment(
@@ -907,6 +1007,11 @@ export function fitWithReassignment(
     }
 
     conditions = result.conditions;
+  }
+
+  if (result.success) {
+    const solutions = findSolutions(result, observedShifts, buffers, samplesMap, initialConditions, options);
+    if (solutions.length > 1) result.solutions = solutions;
   }
 
   return result;

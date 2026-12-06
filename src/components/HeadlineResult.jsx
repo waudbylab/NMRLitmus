@@ -1,4 +1,5 @@
 import { calculateWaterReference } from './ReferencingPanel';
+import { describeSolutions } from './ResultsPanel/messages';
 
 /**
  * HeadlineResult component.
@@ -29,6 +30,35 @@ export function HeadlineResult({
       <div className="headline-result error">
         <span className="headline-label">Error</span>
         <span className="headline-error-text">{result.error}</span>
+      </div>
+    );
+  }
+
+  const ambiguous = describeSolutions(result);
+  if (ambiguous) {
+    return (
+      <div className="headline-result warning ambiguous">
+        <div className="headline-ph">
+          <span className="headline-label">Ambiguous pH</span>
+          <ul className="headline-solutions">
+            {ambiguous.solutions.map((s, i) => (
+              <li key={i}>
+                <span className="headline-solution-value">
+                  {s.pH.toFixed(2)}
+                  {s.uncertainty != null && <span className="headline-uncertainty"> ± {s.uncertainty.toFixed(2)}</span>}
+                </span>
+                <span className="headline-solution-why">if {s.because.join(' and ')}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="headline-warning">
+            The shifts fit more than one assignment. Add a label after a shift to fix
+            it, e.g. <code>{ambiguous.example}</code>
+          </span>
+        </div>
+        <button type="button" className="view-details-button" onClick={onScrollToResults}>
+          View full results ↓
+        </button>
       </div>
     );
   }

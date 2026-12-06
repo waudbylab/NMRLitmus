@@ -1476,9 +1476,15 @@ section {
   .radio-group.inline { flex-wrap: wrap; row-gap: var(--spacing-xs); }
   .radio-group.inline label { white-space: nowrap; }
 
-  /* shift entry: a short box; it grows as needed */
-  .shift-input-area textarea { min-height: 6.5em; }
-  .plot-section { min-height: 320px; }
+  /* shift entry: two lines to start; grows with the text where the browser
+     supports field-sizing, otherwise scrolls or can be resized */
+  .shift-input-area textarea {
+    min-height: 0;
+    height: calc(2lh + 1rem);
+    field-sizing: content;
+    max-height: 12lh;
+  }
+  .plot-section { min-height: 0; }
 
   /* result: value on one line, button underneath */
   .headline-result {
@@ -1541,3 +1547,21 @@ section {
 }
 
 .referencing-panel .dss-shift-input { margin-bottom: var(--spacing-sm); }
+
+/* Ambiguous result: one line per possible pH */
+.headline-solutions { list-style: none; margin: var(--spacing-xs) 0; padding: 0; }
+.headline-solutions li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--spacing-md); }
+.headline-solution-value {
+  font-family: var(--font-family-mono);
+  font-weight: 700;
+  font-size: var(--font-size-2xl);
+  color: var(--color-warning-dark);
+  white-space: nowrap;
+}
+.headline-solution-why { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.headline-warning code {
+  font-family: var(--font-family-mono);
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0 0.3em;
+  border-radius: 3px;
+}

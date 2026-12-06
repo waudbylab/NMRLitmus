@@ -8,6 +8,7 @@
  */
 import { jsPDF } from 'jspdf';
 import Plotly from 'plotly.js-dist-min';
+import { describeSolutions } from './messages';
 
 const PAGE = { width: 210, height: 297, margin: 18 };
 const CONTENT = PAGE.width - 2 * PAGE.margin;
@@ -174,11 +175,21 @@ export async function buildReport({
   doc.roundedRect(M, cursor.y, CONTENT, 30, 2, 2, 'FD');
   setText(doc, 9, ACCENT, 'bold');
   doc.text('pH', M + 6, cursor.y + 8);
+  const ambiguous = describeSolutions(result);
+  if (ambiguous) {
+    // several pH values explain the shifts: list them, no single answer
+    setText(doc, 9, WARN, 'bold');
+    doc.text('AMBIGUOUS', M + 14, cursor.y + 8);
+    setText(doc, 15, INK, 'bold');
+    doc.text(ambiguous.solutions.map(x => x.pH.toFixed(2)).join('  or  '), M + 6, cursor.y + 18);
+    setText(doc, 8, MUTED);
+    doc.text(doc.splitTextToSize('See Warnings. Label shifts to fix the assignment.', 80), M + 6, cursor.y + 24);
+  }
   setText(doc, 26, INK, 'bold');
-  const value = p.pH.value.toFixed(2);
+  const value = ambiguous ? '' : p.pH.value.toFixed(2);
   doc.text(value, M + 6, cursor.y + 20);
   const vw = doc.getTextWidth(value);
-  if (p.pH.uncertainty != null) {
+  if (!ambiguous && p.pH.uncertainty != null) {
     setText(doc, 14, MUTED);
     doc.text(`± ${p.pH.uncertainty.toFixed(2)}`, M + 8 + vw, cursor.y + 20);
   }

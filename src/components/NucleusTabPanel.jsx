@@ -39,6 +39,7 @@ export function NucleusTabPanel({
   shiftUncertainties = {},
   onShiftUncertaintyChange,
   fittedPH = null,
+  alternativePHs = [],
   phUncertainty = null,
   assignments = null,
   referenceOffsets = {},
@@ -139,6 +140,7 @@ export function NucleusTabPanel({
                   observedShifts={observedShifts[nucleus] || []}
                   shiftUncertainty={shiftUncertainties[nucleus] ?? null}
                   fittedPH={fittedPH}
+                  alternativePHs={alternativePHs}
                   phUncertainty={phUncertainty}
                   assignments={assignments?.[nucleus]}
                   referenceOffset={referenceOffsets[nucleus] ?? 0}

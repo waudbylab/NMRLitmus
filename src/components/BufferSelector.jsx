@@ -51,11 +51,19 @@ function BufferTile({ buffer, selected, onToggle }) {
   );
 }
 
+/**
+ * Name used for alphabetical order: locants and Greek-letter prefixes are
+ * ignored, so 2-Methylimidazole sorts under M and beta-Alanine under A.
+ */
+function sortName(name) {
+  return name.replace(/^(?:[\d\u0370-\u03ff,'\u2032()\s]+-)+/u, '');
+}
+
 export function BufferSelector({ solvent, selectedBufferIds, onSelectionChange }) {
   const { getBuffersForSolvent } = useDatabase();
   const availableBuffers = getBuffersForSolvent(solvent);
   const sortedBuffers = [...availableBuffers].sort((a, b) =>
-    a.buffer_name.localeCompare(b.buffer_name)
+    sortName(a.buffer_name).localeCompare(sortName(b.buffer_name), 'en', { sensitivity: 'base' })
   );
 
   const handleToggle = (bufferId) => {

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import Plot from 'react-plotly.js';
 import { generateShiftCurves, getValue } from '../numerical/bufferModel';
 import { DEFAULT_SHIFT_UNCERTAINTIES } from '../numerical/fitting';
@@ -33,6 +33,18 @@ function getBufferColor(index) {
   return BUFFER_COLORS[index % BUFFER_COLORS.length];
 }
 
+/** True on phone-width screens; plots there are made shorter so they are not tall and thin. */
+function useIsNarrow(query = '(max-width: 600px)') {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const update = () => setNarrow(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [query]);
+  return narrow;
+}
+
 /**
  * Format nucleus label for axis.
  */
@@ -55,6 +67,7 @@ export function ChemicalShiftPlot({
   observedShifts = [],
   shiftUncertainty = null,
   fittedPH = null,
+  alternativePHs = [],
   phUncertainty = null,
   assignments = null,
   pHRange = [2, 12],
@@ -226,6 +239,24 @@ export function ChemicalShiftPlot({
       });
     }
 
+    // Other pH values that explain the shifts equally well (ambiguous assignment)
+    if (alternativePHs.length > 0 && curveData.length > 0) {
+      const lo = Math.min(...curveData.flatMap(c => c.shifts));
+      const hi = Math.max(...curveData.flatMap(c => c.shifts));
+      alternativePHs.forEach((pH, i) => {
+        plotTraces.push({
+          x: [lo, hi],
+          y: [pH, pH],
+          type: 'scatter',
+          mode: 'lines',
+          name: i === 0 ? 'Other possible pH' : undefined,
+          showlegend: i === 0,
+          line: { color: 'red', width: 1.5, dash: 'dot' },
+          hovertemplate: `Possible pH: ${pH.toFixed(2)}<extra></extra>`
+        });
+      });
+    }
+
     // Add assignment markers
     if (assignments && assignments.length > 0) {
       const assignedShifts = [];
@@ -259,7 +290,10 @@ export function ChemicalShiftPlot({
     }
 
     return plotTraces;
-  }, [curveData, observedShifts, shiftUncertainty, fittedPH, phUncertainty, assignments, pHRange, showUncertaintyBands]);
+  }, [curveData, observedShifts, shiftUncertainty, fittedPH, alternativePHs, phUncertainty, assignments, pHRange, showUncertaintyBands]);
+
+  const narrow = useIsNarrow();
+  const plotHeight = narrow ? 420 : height;
 
   // Auto-range the pH axis around the pKa values of the selected buffers
   const autoPhRange = useMemo(() => {
@@ -297,14 +331,15 @@ export function ChemicalShiftPlot({
     legend: {
       orientation: 'h',
       yanchor: 'top',
-      y: -0.15,
+      y: narrow ? -0.2 : -0.15,
       xanchor: 'center',
-      x: 0.5
+      x: 0.5,
+      font: { size: narrow ? 10 : 12 }
     },
-    margin: { t: 20, r: 20, b: 120, l: 60 },
+    margin: narrow ? { t: 10, r: 10, b: 50, l: 45 } : { t: 20, r: 20, b: 120, l: 60 },
     hovermode: 'closest',
     showlegend: true
-  }), [nucleus, autoPhRange]);
+  }), [nucleus, autoPhRange, narrow]);
 
   const config = {
     responsive: true,
@@ -318,7 +353,7 @@ export function ChemicalShiftPlot({
 
   if (buffers.length === 0) {
     return (
-      <div className="chemical-shift-plot empty" style={{ height }}>
+      <div className="chemical-shift-plot empty" style={{ height: plotHeight }}>
         <p>Select buffers to see chemical shift curves</p>
       </div>
     );
@@ -330,7 +365,7 @@ export function ChemicalShiftPlot({
         data={traces}
         layout={layout}
         config={config}
-        style={{ width: '100%', height }}
+        style={{ width: '100%', height: plotHeight }}
         useResizeHandler
       />
     </div>

@@ -459,6 +459,9 @@ function AppContent() {
               shiftUncertainties={shiftUncertainties}
               onShiftUncertaintyChange={handleShiftUncertaintyChange}
               fittedPH={result?.success ? result.parameters.pH.value : null}
+              alternativePHs={result?.success && result.solutions
+                ? result.solutions.map(x => x.pH).filter(pH => Math.abs(pH - result.parameters.pH.value) > 1e-6)
+                : []}
               phUncertainty={result?.success ? result.parameters.pH.uncertainty : null}
               assignments={result?.success ? result.assignments : null}
               referenceOffsets={fittedReferenceOffsets ?? displayReferenceOffsets}

@@ -64,7 +64,10 @@ const buffersBySample = new Map();
 for (const sample of db.samples) {
   buffersBySample.set(sample.sample_id, []);
 }
-for (const buffer of db.buffers) {
+// alphabetical by the main name: locants and Greek-letter prefixes ignored
+const sortName = name => name.replace(/^(?:[\d\u0370-\u03ff,'\u2032()\s]+-)+/u, '');
+const byName = (a, b) => sortName(a.buffer_name).localeCompare(sortName(b.buffer_name), 'en', { sensitivity: 'base' });
+for (const buffer of [...db.buffers].sort(byName)) {
   const list = buffersBySample.get(buffer.sample_id);
   if (list) list.push(buffer);
 }
