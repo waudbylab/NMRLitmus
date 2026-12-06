@@ -52,6 +52,7 @@ export function ResultsPanel({
           <CitationsSection buffers={buffers} samplesMap={samplesMap} />
           <DownloadButtons
             result={result}
+            validation={validation}
             conditions={conditions}
             buffers={buffers}
             samplesMap={samplesMap}

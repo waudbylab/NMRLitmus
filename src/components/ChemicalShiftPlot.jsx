@@ -325,7 +325,7 @@ export function ChemicalShiftPlot({
   }
 
   return (
-    <div className="chemical-shift-plot">
+    <div className="chemical-shift-plot" data-nucleus={nucleus}>
       <Plot
         data={traces}
         layout={layout}

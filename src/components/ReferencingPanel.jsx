@@ -174,6 +174,12 @@ function DSSShiftInput({ dssShift, onDSSShiftChange }) {
   );
 }
 
+const REFERENCE_OPTIONS = [
+  { mode: 'dss', title: 'DSS', detail: 'Internal DSS in the sample' },
+  { mode: 'water', title: 'Water', detail: 'Referenced to the water signal' },
+  { mode: 'floating', title: 'None', detail: 'Offset fitted from the buffers' },
+];
+
 /**
  * ReferencingPanel component.
  */
@@ -196,42 +202,26 @@ export function ReferencingPanel({
       <h3>Chemical Shift Referencing</h3>
 
       <div className="referencing-step compact">
-        <div className="step-row">
-          <span className="step-question"><sup>1</sup>H referencing:</span>
-          <div className="radio-group inline">
-            <label>
-              <input
-                type="radio"
-                name="protonRef"
-                checked={protonReferencing === 'dss'}
-                onChange={() => onProtonReferencingChange('dss')}
-              />
-              DSS
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="protonRef"
-                checked={protonReferencing === 'water'}
-                onChange={() => onProtonReferencingChange('water')}
-              />
-              Solvent (water)
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="protonRef"
-                checked={protonReferencing === 'floating'}
-                onChange={() => onProtonReferencingChange('floating')}
-              />
-              None (floating)
-            </label>
-          </div>
-
-          {protonReferencing === 'dss' && (
-            <DSSShiftInput dssShift={dssShift} onDSSShiftChange={onDSSShiftChange} />
-          )}
+        <div className="step-question"><sup>1</sup>H referencing</div>
+        <div className="reference-options" role="radiogroup" aria-label="1H referencing">
+          {REFERENCE_OPTIONS.map(option => (
+            <button
+              key={option.mode}
+              type="button"
+              role="radio"
+              aria-checked={protonReferencing === option.mode}
+              className={`reference-option ${protonReferencing === option.mode ? 'selected' : ''}`}
+              onClick={() => onProtonReferencingChange(option.mode)}
+            >
+              <span className="reference-option-title">{option.title}</span>
+              <span className="reference-option-detail">{option.detail}</span>
+            </button>
+          ))}
         </div>
+
+        {protonReferencing === 'dss' && (
+          <DSSShiftInput dssShift={dssShift} onDSSShiftChange={onDSSShiftChange} />
+        )}
 
         {protonReferencing === 'dss' && (
           <div className="referencing-message">
