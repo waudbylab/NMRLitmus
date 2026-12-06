@@ -57,5 +57,7 @@ npm run dev                             # app at http://localhost:5173
 
 `site.yml` publishes main to the site root, pull request N to
 `pr-preview/pr-N/` and other branches to `branch-preview/<name>/` on the
-gh-pages branch, and comments on PRs with the report. Pages must be set to
-deploy from the gh-pages branch.
+gh-pages branch, and comments on PRs with the report (images read from the
+gh-pages branch via raw.githubusercontent.com). Pages must be set to deploy
+from the gh-pages branch. Until main carries site.yml, the sync-main job
+builds main with its old Julia pipeline into the gh-pages root.
