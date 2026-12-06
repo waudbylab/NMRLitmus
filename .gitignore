@@ -34,3 +34,4 @@ dist-ssr
 # calibration outputs
 build/
 __pycache__/
+/public/report/

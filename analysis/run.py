@@ -7,6 +7,8 @@ For each solvent:
   2. fit all blocks of that solvent together: the calibration;
   3. write a summary, plots and the calibration file.
 """
+import json
+import os
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -20,9 +22,9 @@ from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
 from litmus.qc import diagnose
-from litmus.report import (CONSISTENCY_PLOT, calibration_file, discrepancy_plot_name, plot_buffer,
+from litmus.report import (CONSISTENCY_PLOT, database_entries, database_file, discrepancy_plot_name, plot_buffer,
                            plot_consistency, plot_discrepancy, plot_ph, plot_pka, plot_removal, points_file,
-                           removal_plot_name, summary)
+                           removal_plot_name, report_index, report_page, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -43,6 +45,7 @@ def main(out):
     for d in datasets:
         by_solvent[d.solvent].append(d)
 
+    entries = []
     for solvent, sets in by_solvent.items():
         anchor = read_anchor(DATA / "anchors" / f"{solvent}.toml")
         blocks = [b for d in sets for b in d.blocks]
@@ -104,10 +107,18 @@ def main(out):
             if len(blocks) > 1:
                 plots.append(folder / "plots" / f"pKa-{key}.png")
                 plot_pka(plots[-1], key, cal, block_fits)
-        (folder / "summary.md").write_text(summary(solvent, cal, block_fits, diagnoses, warnings, plots))
+        text = summary(solvent, cal, block_fits, diagnoses, warnings, plots)
+        (folder / "summary.md").write_text(text)
+        report_page(folder / "index.html", text, f"Calibration: {solvent}")
         points_file(folder / "points.csv", cal)
-        calibration_file(folder / f"calibration-{solvent}.json", solvent, cal, sets)
+        entries.append(database_entries(solvent, cal, sets))
         print(f"[{solvent}] written to {folder}")
+
+    version = json.loads((ROOT / "package.json").read_text())["version"]
+    database_file(out / "database.json", entries, version)
+    build_info = os.environ.get("BUILD_INFO", "Local build.")
+    report_index(out / "index.html", list(by_solvent), build_info)
+    print(f"database written to {out / 'database.json'}")
 
 
 if __name__ == "__main__":

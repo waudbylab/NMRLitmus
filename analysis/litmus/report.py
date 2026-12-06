@@ -401,40 +401,148 @@ def plot_ph(path, dataset, calibration):
 # Calibration file
 # ---------------------------------------------------------------------------
 
-def calibration_file(path, solvent, calibration, datasets):
+def _pair(value_err):
+    return [round(float(value_err[0]), 6), round(float(value_err[1]), 6)]
+
+
+def _range(values):
+    return {"min": round(float(min(values)), 3), "max": round(float(max(values)), 3)}
+
+
+def database_entries(solvent, calibration, datasets):
+    """The calibration of one solvent in the form the web app reads.
+
+    One "sample" per solvent (the whole calibration, with every author), and
+    one buffer entry per buffer. Each pKa carries the parameters of
+    model.apparent_pka; the anchor site carries its table instead. Limiting
+    shifts are referenced to T0 and I = 0.
+    """
     cal = calibration
-    out = {
-        "solvent": solvent,
-        "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "T0_K": settings.T0,
-        "anchor": {"buffer": cal.anchor.buffer, "site": cal.anchor.site, "source": cal.anchor.source,
-                   "table": [[float(T), float(I), float(cal.anchor.pka_table[a, c])]
-                             for a, T in enumerate(cal.anchor.temperatures)
-                             for c, I in enumerate(cal.anchor.ionic_strengths)]},
-        "datasets": [d.name for d in datasets],
-        "buffers": {},
+    sample_id = f"nmrlitmus_{solvent}"
+    authors = []
+    for d in datasets:
+        for a in d.metadata.get("authors", []):
+            if a.get("name") not in [x.get("name") for x in authors]:
+                authors.append(a)
+    blocks_T = [b.temperature for b in cal.blocks]
+    blocks_I = [b.ionic_strength for b in cal.blocks]
+    determined = [cal.x[j] for j in range(len(cal.x)) if cal.parameters.names[j][0] == "pH"
+                  and cal.term(cal.parameters.names[j])[1] < settings.UNDETERMINED_PH_ERR]
+    sample = {
+        "sample_id": sample_id, "solvent": solvent, "authors": authors,
+        "datasets": [{"name": d.name, "title": d.metadata.get("title", ""),
+                      "date_measured": d.metadata.get("date_measured", "")} for d in datasets],
+        "reference_temperature_K": settings.T0, "reference_ionic_strength_M": 0.0,
+        "measurement_ranges": {"pH": _range(determined), "temperature_K": _range(blocks_T),
+                               "ionic_strength_M": _range(blocks_I)},
+        "raw_data_repository": {"url": "https://github.com/waudbylab/NMRLitmus/tree/main/data/datasets"},
     }
+    poor = {(k, site) for k, site, _ in cal.restraint_dominated()}
+    buffers = []
     for k in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
         buf = cal.buffers[k]
-        where = [i for i, b in enumerate(cal.blocks) if any(l.split("_")[1] == k for l in b.shifts)]
-        Ts = [cal.blocks[i].temperature for i in where]
-        Is = [cal.blocks[i].ionic_strength for i in where]
+        mine = [o for o in cal.observations if o.label.split("_")[1] == k]
+        where = sorted({int(i) for o in mine for i in o.block})
+        pHs = [cal.x[j] for o in mine for j in o.ph_index if cal.term(cal.parameters.names[j])[1] < settings.UNDETERMINED_PH_ERR]
         sites = []
         for site in range(1, buf.nsites + 1):
+            entry = {"pKa_index": site, "protonated_charge": buf.site_charge(site)}
             if k == cal.anchor.buffer and site == cal.anchor.site:
-                sites.append({"site": site, "anchor": True})
-                continue
-            terms = {t: list(map(float, cal.term((t, k, site)))) for t in ("pKa0", "dH", "dCp", "b")
-                     if cal.term((t, k, site)) is not None}
-            sites.append({"site": site, "protonated_charge": buf.site_charge(site), "terms": terms})
-        resonances = {}
-        for label in sorted(buf.resonances):
-            if not any(o.label == label for o in cal.observations):
-                continue
-            states = [{t: list(map(float, cal.term((t, label, j)))) for t in ("delta0", "aT", "aI")
-                       if cal.term((t, label, j)) is not None} for j in range(buf.nsites + 1)]
-            resonances[label] = {"nucleus": buf.resonances[label].nucleus, "states": states}
-        out["buffers"][k] = {"name": buf.name, "smiles": buf.smiles, "protonated_charge": buf.charge,
-                             "validity": {"temperature_K": [min(Ts), max(Ts)], "ionic_strength_M": [min(Is), max(Is)]},
-                             "sites": sites, "resonances": resonances}
-    Path(path).write_text(json.dumps(out, indent=2, ensure_ascii=False))
+                entry["pKa"] = [round(float(cal.anchor.pka(settings.T0, 0.0)[0]), 6), 0.0]
+                entry["anchor"] = {"source": cal.anchor.source,
+                                   "temperature_K": [float(T) for T in cal.anchor.temperatures],
+                                   "ionic_strength_M": [float(I) for I in cal.anchor.ionic_strengths],
+                                   "pKa": [[float(v) for v in row] for row in cal.anchor.pka_table]}
+            else:
+                entry["pKa"] = _pair(cal.term(("pKa0", k, site)))
+                for term, key in (("dH", "dH_kJ_mol"), ("dCp", "dCp_kJ_mol_K"), ("b", "b_per_M")):
+                    if cal.term((term, k, site)) is not None:
+                        entry[key] = _pair(cal.term((term, k, site)))
+                entry["poorly_determined"] = (k, site) in poor
+            sites.append(entry)
+        shifts = {}
+        for label in sorted({o.label for o in mine}):
+            states = []
+            for j in range(buf.nsites + 1):
+                state = {"ionisation_state": j, "shift_ppm": _pair(cal.term(("delta0", label, j)))}
+                for term, key in (("aT", "temperature_coefficient_ppm_per_K"), ("aI", "ionic_strength_coefficient_ppm_per_M")):
+                    if cal.term((term, label, j)) is not None:
+                        state[key] = _pair(cal.term((term, label, j)))
+                states.append(state)
+            res = buf.resonances[label]
+            shifts.setdefault(res.nucleus, []).append(
+                {"resonance_id": label, "description": res.description, "limiting_shifts": states})
+        buffers.append({
+            "buffer_id": f"{k}_{solvent}", "buffer_name": buf.name, "shorthand_name": k, "smiles": buf.smiles,
+            "sample_id": sample_id, "ionisation_states": buf.nsites + 1, "protonated_charge": buf.charge,
+            "notes": buf.notes,
+            "measurement_ranges": {"pH": _range(pHs) if pHs else None,
+                                   "temperature_K": _range([blocks_T[i] for i in where]),
+                                   "ionic_strength_M": _range([blocks_I[i] for i in where])},
+            "pKa_parameters": sites, "chemical_shifts": shifts})
+    return sample, buffers
+
+
+def database_file(path, entries, version):
+    """Write the web app's database.json from database_entries of each solvent."""
+    out = {"database_version": version,
+           "last_updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "T0_K": settings.T0,
+           "samples": [sample for sample, _ in entries],
+           "buffers": [b for _, buffers in entries for b in buffers]}
+    Path(path).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+
+
+# ---------------------------------------------------------------------------
+# HTML pages (served with the web app under report/)
+# ---------------------------------------------------------------------------
+
+_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="{root}docs/shared.css">
+<style>
+  main {{ max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }}
+  main img {{ max-width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }}
+  main table {{ border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; }}
+  main th, main td {{ border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: left; }}
+  main pre {{ background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }}
+  .build {{ color: #666; font-size: 0.85rem; }}
+</style>
+</head>
+<body>
+<div class="page-container">
+<nav class="app-nav">
+  <a href="{root}">Home</a>
+  <a href="{root}docs/index.html">Theory</a>
+  <a href="{root}docs/buffers.html">Reference data</a>
+  <a href="{root}report/index.html" class="active">Calibration report</a>
+  <a href="{root}docs/contribute.html">Contributing</a>
+</nav>
+<main>
+{body}
+</main>
+</div>
+</body>
+</html>
+"""
+
+
+def report_page(path, markdown_text, title, root="../../"):
+    """Write a markdown report as a standalone HTML page. root is the path from
+    the page to the site root."""
+    import markdown
+    body = markdown.markdown(markdown_text, extensions=["tables", "fenced_code"])
+    Path(path).write_text(_PAGE.format(title=title, root=root, body=body))
+
+
+def report_index(path, solvents, build_info):
+    """The report landing page: one link per solvent and where the build came from."""
+    lines = ["# Calibration report", "",
+             "Fitted in the repository from the raw data in `data/datasets/`. One page per solvent.", ""]
+    lines += [f"- [{s}]({s}/index.html)" for s in solvents]
+    lines += ["", f'<p class="build">{build_info}</p>']
+    report_page(path, "\n".join(lines), "Calibration report", root="../")

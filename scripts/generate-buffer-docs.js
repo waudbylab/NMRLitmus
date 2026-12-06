@@ -8,7 +8,7 @@
  * Writes: public/docs/buffers.html
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { Molecule } from 'openchemlib';
@@ -17,6 +17,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
 
 // Read database
+const SOLVENTS = { D2O: '100% D₂O', H2O: 'H₂O (with ≤10% D₂O)' };
+// ranges are {min, max}
+const lo = r => (Array.isArray(r) ? r[0] : r.min);
+const hi = r => (Array.isArray(r) ? r[1] : r.max);
+
 const dbPath = join(rootDir, 'public/database/database.json');
 const db = JSON.parse(readFileSync(dbPath, 'utf-8'));
 
@@ -226,6 +231,7 @@ let html = `<!DOCTYPE html>
       <a href="../">Home</a>
       <a href="./index.html">Theory</a>
       <a href="./buffers.html" class="active">Reference data</a>
+      <a href="../report/index.html">Calibration report</a>
       <a href="./contribute.html">Contributing</a>
       <div class="nav-right">
         <a href="https://waudbylab.org">Waudby Lab</a>
@@ -254,7 +260,7 @@ let html = `<!DOCTYPE html>
 // ── SAMPLE SUMMARIES SECTION ────────────────────────────────────────────────
 for (const sample of db.samples) {
   const sId = sampleId(sample.sample_id);
-  const title = sample.title || sample.sample_id.replace(/_/g, ' ');
+  const title = sample.title || `NMRLitmus calibration: ${SOLVENTS[sample.solvent] || sample.solvent}`;
   const buffers = buffersBySample.get(sample.sample_id) || [];
 
   html += `    <div class="sample-section" id="${sId}">
@@ -268,25 +274,29 @@ for (const sample of db.samples) {
   // Left block: measurement details
   html += `        <div class="info-block">
           <h4>Measurement Details</h4>
-          <p><strong>Solvent:</strong> ${sample.solvent}</p>
-          <p><strong>Reference temperature:</strong> ${sample.reference_temperature_K} K</p>
+          <p><strong>Solvent:</strong> ${SOLVENTS[sample.solvent] || sample.solvent}</p>
+          <p><strong>Reference:</strong> pKa and limiting shifts at ${sample.reference_temperature_K} K and I = 0</p>
 `;
   if (sample.date_measured) {
     html += `          <p><strong>Date measured:</strong> ${sample.date_measured}</p>
 `;
   }
+  for (const d of sample.datasets || []) {
+    html += `          <p><strong>Dataset:</strong> ${d.title || d.name}${d.date_measured ? ` (${d.date_measured})` : ''}</p>
+`;
+  }
   if (sample.measurement_ranges) {
     const r = sample.measurement_ranges;
     if (r.pH) {
-      html += `          <p><strong>pH range:</strong> ${r.pH[0].toFixed(1)} – ${r.pH[1].toFixed(1)}</p>
+      html += `          <p><strong>pH range:</strong> ${lo(r.pH).toFixed(1)} – ${hi(r.pH).toFixed(1)}</p>
 `;
     }
     if (r.temperature_K) {
-      html += `          <p><strong>Temperature range:</strong> ${r.temperature_K[0]} – ${r.temperature_K[1]} K</p>
+      html += `          <p><strong>Temperature range:</strong> ${lo(r.temperature_K)} – ${hi(r.temperature_K)} K</p>
 `;
     }
     if (r.ionic_strength_M) {
-      html += `          <p><strong>Ionic strength range:</strong> ${r.ionic_strength_M[0]} – ${r.ionic_strength_M[1]} M</p>
+      html += `          <p><strong>Ionic strength range:</strong> ${lo(r.ionic_strength_M)} – ${hi(r.ionic_strength_M)} M</p>
 `;
     }
   }
@@ -391,16 +401,17 @@ for (const buffer of db.buffers) {
 `;
 
   for (const pka of buffer.pKa_parameters) {
-    const dH  = pka['ΔH_kJ_mol'];
-    const dCp = pka['ΔCp_kJ_mol_per_K'];
-    const A   = pka['davies_prefactor'];
-    const zp  = pka['protonated_charge'];
+    const dH  = pka.dH_kJ_mol;
+    const dCp = pka.dCp_kJ_mol_K;
+    const b   = pka.b_per_M;
+    const zp  = pka.protonated_charge;
     html += `        <div class="pka-item">
-          <strong>pKa${pka.pKa_index}:</strong> ${formatValue(pka.pKa)}
+          <strong>pKa${pka.pKa_index}:</strong> ${pka.anchor ? `anchor (${pka.anchor.source || 'table'})` : formatValue(pka.pKa)}
 `;
+    if (pka.poorly_determined) html += `          <span class="pka-line">poorly determined by data</span>\n`;
     if (dH  != null) html += `          <span class="pka-line">ΔH = ${formatValue(dH, 1)} kJ/mol</span>\n`;
     if (dCp != null) html += `          <span class="pka-line">ΔCp = ${formatValue(dCp, 3)} kJ/(mol·K)</span>\n`;
-    if (A   != null) html += `          <span class="pka-line">Davies prefactor = ${formatValue(A, 3)}</span>\n`;
+    if (b   != null) html += `          <span class="pka-line">b = ${formatValue(b, 3)} M⁻¹</span>\n`;
     if (zp  != null) html += `          <span class="pka-line">Protonated charge: ${zp > 0 ? '+' : ''}${zp}</span>\n`;
     html += `        </div>\n`;
   }
@@ -469,9 +480,26 @@ for (const buffer of db.buffers) {
     html += `      <p style="font-style:italic;color:var(--color-text-secondary)"><strong>Notes:</strong> ${buffer.notes}</p>\n`;
   }
 
-  // Plots injected at runtime by the client-side script below
-  html += `      <div class="buffer-plots"></div>
+  // Plots from the calibration report (public/report/<solvent>/plots/), if built
+  const plots = [
+    { file: `${buffer.shorthand_name}.png`, caption: 'Shifts against pH' },
+    { file: `pKa-${buffer.shorthand_name}.png`, caption: 'pKa against temperature' },
+  ].filter(p => existsSync(join(rootDir, 'public/report', sample?.solvent ?? '', 'plots', p.file)));
+  if (plots.length > 0) {
+    html += `      <div class="buffer-plots">
+        <h3>Calibration plots</h3>
+        <div class="plot-gallery">
 `;
+    for (const p of plots) {
+      const src = `../report/${sample.solvent}/plots/${p.file}`;
+      const caption = `${buffer.buffer_name}: ${p.caption}`;
+      html += `          <div class="plot-item"><img class="plot-thumb" src="${src}" data-src="${src}" alt="${caption}" data-caption="${caption}" loading="lazy"><span class="plot-caption">${p.caption}</span></div>
+`;
+    }
+    html += `        </div>
+      </div>
+`;
+  }
 
   html += `      <div class="back-links">
         <a href="#top">↑ Back to top</a>
@@ -547,71 +575,7 @@ html += `
       if (e.key === 'ArrowRight') { e.preventDefault(); lbIdx = (lbIdx + 1) % currentThumbs.length; openLb(); }
     });
 
-    // ── Load plots from manifest at runtime ───────────────────────────────────
-    (async function () {
-      let manifest;
-      try {
-        const res = await fetch('../plots/manifest.json');
-        if (!res.ok) return;
-        manifest = await res.json();
-      } catch (_) { return; }
-
-      // Build lookup: sample_id__buffer_name → { dir, resonances[] }
-      const plotsMap = new Map();
-      for (const sample of manifest.samples || []) {
-        for (const buf of sample.buffers || []) {
-          plotsMap.set(sample.sample_id + '__' + buf.buffer_name, buf);
-        }
-      }
-
-      // Inject plots into each buffer entry
-      document.querySelectorAll('[data-buffer-key]').forEach(entry => {
-        const plotData = plotsMap.get(entry.dataset.bufferKey);
-        const container = entry.querySelector('.buffer-plots');
-        if (!container) return;
-
-        // Collect every available plot across all resonances and plot types
-        const allPlots = [];
-        for (const res of plotData?.resonances || []) {
-          if (res.titration) allPlots.push({ src: '../plots/' + plotData.dir + '/' + res.titration, resonance: res.resonance_id, type: 'Titration' });
-          if (res.summary)   allPlots.push({ src: '../plots/' + plotData.dir + '/' + res.summary,   resonance: res.resonance_id, type: 'Summary' });
-        }
-        if (allPlots.length === 0) return;
-
-        const heading = document.createElement('h3');
-        heading.textContent = 'Reference plots';
-        container.appendChild(heading);
-
-        const gallery = document.createElement('div');
-        gallery.className = 'plot-gallery';
-
-        for (const plot of allPlots) {
-          const caption = entry.dataset.bufferName + ' ' + plot.resonance + ' — ' + plot.type;
-
-          const item = document.createElement('div');
-          item.className = 'plot-item';
-
-          const img = document.createElement('img');
-          img.className = 'plot-thumb';
-          img.src = plot.src;
-          img.alt = caption;
-          img.dataset.src = plot.src;
-          img.dataset.caption = caption;
-          img.loading = 'lazy';
-          attachThumb(img);
-
-          const cap = document.createElement('span');
-          cap.className = 'plot-caption';
-          cap.textContent = plot.resonance + (allPlots.filter(p => p.resonance === plot.resonance).length > 1 ? ' · ' + plot.type : '');
-
-          item.appendChild(img);
-          item.appendChild(cap);
-          gallery.appendChild(item);
-        }
-
-        container.appendChild(gallery);
-      });
-    })();
+    document.querySelectorAll('img.plot-thumb').forEach(attachThumb);
   })();
   </script>
 

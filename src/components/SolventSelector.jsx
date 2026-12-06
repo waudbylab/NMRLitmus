@@ -3,7 +3,8 @@ import { useDatabase } from './DatabaseLoader';
 const SOLVENT_LABELS = {
   '10pct_D2O': '10% D₂O / 90% H₂O',
   '100pct_D2O': '100% D₂O',
-  'H2O': 'H₂O',
+  'D2O': '100% D₂O',
+  'H2O': 'H₂O (with ≤10% D₂O)',
   'other': 'Other'
 };
 

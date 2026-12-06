@@ -358,6 +358,7 @@ function AppContent() {
         <a href="./">Home</a>
         <a href="./docs/index.html">Theory</a>
         <a href="./docs/buffers.html">Reference data</a>
+        <a href="./report/index.html">Calibration report</a>
         <a href="./docs/contribute.html">Contributing</a>
         <div className="nav-right">
           <a href="https://waudbylab.org">Waudby Lab</a>

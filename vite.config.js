@@ -4,8 +4,9 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  // Use root base in dev so public/ files resolve correctly; /nmrlitmus/ for GitHub Pages production
-  base: command === 'serve' ? '/' : '/NMRLitmus/',
+  // Root in dev. For builds, BASE_PATH is set by CI to where the site is
+  // published (e.g. /NMRLitmus/pr-preview/pr-3/); the default is the main site.
+  base: command === 'serve' ? '/' : (process.env.BASE_PATH ?? '/NMRLitmus/'),
   build: {
     rollupOptions: {
       output: {

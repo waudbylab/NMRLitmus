@@ -1,0 +1,162 @@
+# Fit the calibration, build the web app with it, and publish to GitHub Pages.
+#
+#   main                  -> https://waudbylab.github.io/NMRLitmus/
+#   pull request N        -> .../NMRLitmus/pr-preview/pr-N/
+#   any other branch      -> .../NMRLitmus/branch-preview/<branch>/
+#
+# Each site includes the calibration report (report/). Pull requests also get
+# a comment with the report, links to the preview and the changes compared
+# with the live calibration. Previews are removed when the PR is closed or
+# the branch deleted.
+#
+# Pull requests from forks cannot write to the repository, so they get the
+# run summary and an artifact but no preview or comment.
+#
+# Repository settings: Pages -> Source: Deploy from a branch -> gh-pages, / (root).
+name: Calibration and site
+
+on:
+  push:
+    branches-ignore: [gh-pages, ci-reports]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push to gh-pages
+  pull-requests: write   # comment on pull requests
+
+concurrency:
+  # a deleted branch's run must not cancel the default branch's build
+  group: site-${{ github.event_name == 'delete' && 'delete-' || '' }}${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  SITE: https://waudbylab.github.io/${{ github.event.repository.name }}
+
+jobs:
+  build:
+    if: github.event_name != 'delete' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Where this build goes
+        id: dest
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            path="pr-preview/pr-${{ github.event.pull_request.number }}/"
+          elif [ "$GITHUB_REF_NAME" = main ]; then
+            path=""
+          else
+            path="branch-preview/$(printf %s "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')/"
+          fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+          echo "url=$SITE/$path" >> "$GITHUB_OUTPUT"
+          echo "publish=${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: analysis/requirements.txt
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: pip install -r analysis/requirements.txt
+
+      - name: Fit the calibration
+        env:
+          BUILD_INFO: "Built from ${{ github.event.pull_request.head.ref || github.ref_name }} at ${{ github.event.pull_request.head.sha || github.sha }}."
+        run: python analysis/run.py build
+
+      - name: Compare with the live calibration
+        run: |
+          curl -fsSL "$SITE/database/database.json" -o live-database.json || echo '{}' > live-database.json
+          python analysis/tools/compare.py live-database.json build/database.json > build/changes.md
+
+      - run: npm ci
+
+      - name: Check the app's model against the Python model
+        run: npx vitest run
+
+      - name: Build the site
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/${{ steps.dest.outputs.path }}
+        run: |
+          mkdir -p public/database public/report
+          cp build/database.json public/database/
+          cp -r build/. public/report/
+          npm run build
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: site
+          path: dist/
+
+      - name: Publish
+        if: steps.dest.outputs.publish == 'true'
+        run: bash .github/scripts/publish.sh dist "${{ steps.dest.outputs.path }}"
+
+      - name: Report
+        env:
+          URL: ${{ steps.dest.outputs.url }}
+          PUBLISHED: ${{ steps.dest.outputs.publish }}
+        run: |
+          {
+            if [ "$PUBLISHED" = true ]; then
+              echo "**Site:** $URL  ·  **Report:** ${URL}report/index.html"
+              echo
+              echo "(Pages takes a minute or two to update after this run.)"
+            else
+              echo "No preview for pull requests from forks; the built site is attached to the run as an artifact."
+            fi
+            echo
+            cat build/changes.md
+            for f in build/*/summary.md; do
+              solvent=$(basename "$(dirname "$f")")
+              echo
+              echo "<details><summary><b>Report: $solvent</b></summary>"
+              echo
+              if [ "$PUBLISHED" = true ]; then
+                sed "s#](plots/#](${URL}report/$solvent/plots/#g" "$f"
+              else
+                grep -v '^!\[' "$f"
+              fi
+              echo
+              echo "</details>"
+            done
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request' && steps.dest.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # comments are limited to 65536 characters
+          head -c 60000 report.md > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md --edit-last --create-if-none
+
+  remove-preview:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.action == 'closed'
+        && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'delete' && github.event.ref_type == 'branch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Remove the preview
+        env:
+          DELETED: ${{ github.event.ref }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            path="pr-preview/pr-${{ github.event.pull_request.number }}"
+          else
+            path="branch-preview/$(printf %s "$DELETED" | tr -c 'A-Za-z0-9._-' '-')"
+          fi
+          bash .github/scripts/publish.sh --remove "$path"

@@ -5,15 +5,19 @@
  * ionisation state populations, and chemical shift predictions.
  */
 
-// Physical constants
-const R = 8.314462618; // Gas constant (J/mol/K)
-const LN10 = Math.log(10);
+// ---------------------------------------------------------------------------
+// pKa at temperature T and ionic strength I.
+//
+// These functions mirror analysis/litmus/model.py and data.py (Anchor.pka)
+// line for line, so that the app uses exactly the model that was fitted.
+// Test vectors generated from the Python code check this (bufferModel.test.js).
+//
+// pH is the operational (electrode) scale, so pKa values are mixed constants.
+// Energies in kJ/mol, temperatures in K, ionic strength in mol/L.
+// ---------------------------------------------------------------------------
 
-/**
- * Davies equation coefficient A at 25°C
- * A = 0.5085 for water at 25°C
- */
-const DAVIES_A = 0.5085;
+const R = 8.314462618e-3; // gas constant, kJ mol-1 K-1
+const LN10 = Math.log(10);
 
 /**
  * Extract value from a value that may include uncertainty.
@@ -42,140 +46,109 @@ export function getUncertainty(valueWithUncertainty) {
   return 0;
 }
 
+/** Debye-Huckel constant A for water as a function of temperature (K). */
+export function debyeHuckelA(T) {
+  const t = T - 273.15;
+  return 0.4918 + 6.6098e-4 * t + 5.0231e-6 * t * t;
+}
+
+/** Davies function D(I) = sqrt(I)/(1 + sqrt(I)) - 0.3 I. */
+export function davies(I) {
+  const s = Math.sqrt(I);
+  return s / (1 + s) - 0.3 * I;
+}
+
+/** Change in squared charge for HA(z) -> A(z-1); H+ is absent because pH is an activity. */
+export function chargeTerm(z) {
+  return (z - 1) ** 2 - z ** 2;
+}
+
+/** Coefficient of dH in pKa(T): (1/T - 1/T0) / (R ln 10). */
+export function enthalpyTerm(T, T0) {
+  return (1 / T - 1 / T0) / (R * LN10);
+}
+
+/** Coefficient of dCp in pKa(T): (1 - T0/T - ln(T/T0)) / (R ln 10). */
+export function heatCapacityTerm(T, T0) {
+  return (1 - T0 / T - Math.log(T / T0)) / (R * LN10);
+}
+
 /**
- * Calculate pKa at a given temperature using van't Hoff equation with heat capacity correction.
+ * Apparent pKa of a fitted site:
+ * pKa' = pKa0 + dH h(T) + dCp c(T) - A(T) chargeTerm(z) D(I) + b I.
  *
- * pKa(T) = pKa(T_ref) + (ΔH/R/ln10)(1/T - 1/T_ref) + (ΔCp/R/ln10)(T_ref/T - 1 + ln(T/T_ref))
- *
- * @param {Object} pKaParams - pKa parameters object from database
- * @param {number} pKaParams.pKa - pKa at reference temperature
- * @param {number} [pKaParams.dH_kJ_mol] - Enthalpy of ionisation (kJ/mol)
- * @param {number} [pKaParams.dCp_J_mol_K] - Heat capacity change (J/mol/K)
- * @param {number} temperature - Temperature (K)
- * @param {number} referenceTemperature - Reference temperature (K), typically 298.15
- * @returns {number} pKa at the specified temperature
+ * @param {Object} p - pKa parameters: pKa, dH_kJ_mol, dCp_kJ_mol_K, b_per_M, protonated_charge
+ * @param {number} T - Temperature (K)
+ * @param {number} I - Ionic strength (M)
+ * @param {number} T0 - Reference temperature (K) at which pKa (= pKa0, at I = 0) is given
  */
-export function calculatePKaTemperature(pKaParams, temperature, referenceTemperature = 298.15) {
-  const pKaRef = getValue(pKaParams.pKa);
-  const dH = getValue(pKaParams.dH_kJ_mol ?? 0) * 1000; // Convert kJ to J
-  const dCp = getValue(pKaParams.dCp_J_mol_K ?? 0);
+export function apparentPKa(p, T, I, T0 = 298.15) {
+  return getValue(p.pKa)
+    + getValue(p.dH_kJ_mol ?? 0) * enthalpyTerm(T, T0)
+    + getValue(p.dCp_kJ_mol_K ?? 0) * heatCapacityTerm(T, T0)
+    - debyeHuckelA(T) * chargeTerm(p.protonated_charge ?? 0) * davies(I)
+    + getValue(p.b_per_M ?? 0) * I;
+}
 
-  const T = temperature;
-  const Tref = referenceTemperature;
+/**
+ * Interval index i of an ascending grid used for x, and the fraction u of the
+ * way from grid[i] to grid[i + 1]. Outside the grid the end interval is used,
+ * so u falls outside [0, 1] and the result is a linear extrapolation.
+ */
+function cell(grid, x) {
+  if (grid.length === 1) return [0, 0];
+  let i = 0;
+  while (i < grid.length - 2 && x > grid[i + 1]) i++;
+  return [i, (x - grid[i]) / (grid[i + 1] - grid[i])];
+}
 
-  // van't Hoff with heat capacity correction
-  let pKa = pKaRef;
-
-  // Enthalpy term
-  if (dH !== 0) {
-    pKa += (dH / (R * LN10)) * (1/T - 1/Tref);
+/**
+ * Anchor pKa at (T, I) from its table, linear in 1/T and in D(I).
+ *
+ * @param {Object} anchor - { temperature_K: [...], ionic_strength_M: [...], pKa: [[...]] }
+ *   with pKa[a][c] at temperature_K[a] and ionic_strength_M[c], both ascending
+ * @returns {{pKa: number, extrapolated: boolean}}
+ */
+export function anchorPKa(anchor, T, I) {
+  const temps = anchor.temperature_K;
+  const strengths = anchor.ionic_strength_M;
+  // 1/T falls as T rises, so reverse the temperature axis to keep it ascending
+  const xs = temps.map(t => 1 / t).reverse();
+  const p = [...anchor.pKa].reverse();
+  const ys = strengths.map(davies);
+  const [i, u] = cell(xs, 1 / T);
+  const [j, v] = cell(ys, davies(I));
+  let value;
+  if (xs.length === 1 && ys.length === 1) {
+    value = p[0][0];
+  } else if (xs.length === 1) {
+    value = (1 - v) * p[0][j] + v * p[0][j + 1];
+  } else if (ys.length === 1) {
+    value = (1 - u) * p[i][0] + u * p[i + 1][0];
+  } else {
+    value = (1 - u) * (1 - v) * p[i][j] + u * (1 - v) * p[i + 1][j]
+      + (1 - u) * v * p[i][j + 1] + u * v * p[i + 1][j + 1];
   }
-
-  // Heat capacity term
-  if (dCp !== 0) {
-    pKa += (dCp / (R * LN10)) * (Tref/T - 1 + Math.log(T/Tref));
-  }
-
-  return pKa;
+  const extrapolated = !(Math.min(...temps) <= T && T <= Math.max(...temps)
+    && Math.min(...strengths) <= I && I <= Math.max(...strengths));
+  return { pKa: value, extrapolated };
 }
 
 /**
- * Calculate pKa correction for ionic strength using Davies equation.
- *
- * ΔpKa = A × Δz² × (√I/(1+√I) - 0.3I)
- *
- * where Δz² = z_acid² - z_base² (change in squared charge upon deprotonation)
- *
- * @param {Object} pKaParams - pKa parameters object
- * @param {number} ionicStrength - Ionic strength (M)
- * @returns {number} pKa correction to add
- */
-export function calculatePKaIonicStrengthDavies(pKaParams, ionicStrength) {
-  if (ionicStrength <= 0) return 0;
-
-  const protonatedCharge = pKaParams.protonated_charge ?? 0;
-  const deprotonatedCharge = protonatedCharge - 1;
-
-  // Δz² = z_products² - z_reactants² for: HA ⇌ H⁺ + A⁻
-  // Products: H⁺ (charge +1) and A⁻ (deprotonatedCharge)
-  // Reactant: HA (protonatedCharge)
-  const deltaZSquared = 1 + deprotonatedCharge * deprotonatedCharge - protonatedCharge * protonatedCharge;
-
-  const sqrtI = Math.sqrt(ionicStrength);
-  const daviesTerm = sqrtI / (1 + sqrtI) - 0.3 * ionicStrength;
-
-  return DAVIES_A * deltaZSquared * daviesTerm;
-}
-
-/**
- * Calculate pKa correction for ionic strength using extended Debye-Hückel equation.
- *
- * @param {Object} pKaParams - pKa parameters object
- * @param {number} ionicStrength - Ionic strength (M)
- * @returns {number} pKa correction to add
- */
-export function calculatePKaIonicStrengthExtendedDH(pKaParams, ionicStrength) {
-  if (ionicStrength <= 0) return 0;
-
-  const protonatedCharge = pKaParams.protonated_charge ?? 0;
-  const deprotonatedCharge = protonatedCharge - 1;
-  const ionSize = pKaParams.ion_size_angstrom ?? 4.5; // Default ion size
-
-  const deltaZSquared = 1 + deprotonatedCharge * deprotonatedCharge - protonatedCharge * protonatedCharge;
-
-  const sqrtI = Math.sqrt(ionicStrength);
-  // B ≈ 0.328 Å⁻¹ at 25°C for water
-  const B = 0.328;
-  const dhTerm = sqrtI / (1 + B * ionSize * sqrtI);
-
-  return DAVIES_A * deltaZSquared * dhTerm;
-}
-
-/**
- * Calculate pKa correction for ionic strength using empirical linear model.
- *
- * @param {Object} pKaParams - pKa parameters object
- * @param {number} ionicStrength - Ionic strength (M)
- * @returns {number} pKa correction to add
- */
-export function calculatePKaIonicStrengthEmpirical(pKaParams, ionicStrength) {
-  const coefficient = getValue(pKaParams.ionic_strength_coefficient_per_M ?? 0);
-  return coefficient * ionicStrength;
-}
-
-/**
- * Calculate pKa at given temperature and ionic strength.
+ * Calculate pKa at given temperature and ionic strength: from the anchor table
+ * for the anchor site, otherwise from the fitted parameters.
  *
  * @param {Object} pKaParams - pKa parameters object from database
  * @param {number} temperature - Temperature (K)
  * @param {number} ionicStrength - Ionic strength (M)
  * @param {number} referenceTemperature - Reference temperature (K)
- * @returns {number} Corrected pKa value
+ * @returns {number} Apparent pKa
  */
 export function calculatePKa(pKaParams, temperature, ionicStrength, referenceTemperature = 298.15) {
-  // Temperature correction
-  let pKa = calculatePKaTemperature(pKaParams, temperature, referenceTemperature);
-
-  // Ionic strength correction based on model
-  const model = pKaParams.ionic_strength_model ?? 'davies';
-
-  switch (model) {
-    case 'davies':
-      pKa += calculatePKaIonicStrengthDavies(pKaParams, ionicStrength);
-      break;
-    case 'extended_debye_huckel':
-      pKa += calculatePKaIonicStrengthExtendedDH(pKaParams, ionicStrength);
-      break;
-    case 'empirical':
-      pKa += calculatePKaIonicStrengthEmpirical(pKaParams, ionicStrength);
-      break;
-    case 'none':
-    default:
-      // No ionic strength correction
-      break;
+  if (pKaParams.anchor) {
+    return anchorPKa(pKaParams.anchor, temperature, ionicStrength).pKa;
   }
-
-  return pKa;
+  return apparentPKa(pKaParams, temperature, ionicStrength, referenceTemperature);
 }
 
 /**

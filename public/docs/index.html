@@ -14,7 +14,7 @@
       <a href="../">Home</a>
       <a href="./index.html" class="active">Theory</a>
       <a href="./buffers.html">Reference data</a>
-      <a href="../plots/index.html">Reference plots</a>
+      <a href="../report/index.html">Calibration report</a>
       <a href="./contribute.html">Contributing</a>
       <div class="nav-right">
         <a href="https://waudbylab.org">Waudby Lab</a>
@@ -67,82 +67,71 @@
       $$f_{\mathrm{deprotonated}} = \frac{1}{1 + 10^{\mathrm{p}K_a - \mathrm{pH}}} \tag{3}$$
     </div>
 
-    <h3>Temperature Dependence</h3>
+    <p>
+      With several pKa values, state \(j\) (number of protons lost) has population
+      \(f_j \propto 10^{\sum_{k \le j} (\mathrm{pH} - \mathrm{p}K_k)}\).
+    </p>
+
+    <h3>Temperature and ionic strength</h3>
 
     <p>
-      The pKa varies with temperature according to the van't Hoff equation, with an optional heat capacity correction:
+      pH is the operational (electrode) scale, so each pKa is a mixed constant. Its value at temperature
+      \(T\) and ionic strength \(I\) is
     </p>
 
     <div class="equation">
-      $$\mathrm{p}K_a(T) = \mathrm{p}K_a(T_{\mathrm{ref}}) + \frac{\Delta H}{R}\left(\frac{1}{T} - \frac{1}{T_{\mathrm{ref}}}\right) + \frac{\Delta C_p}{R}\left(\frac{T_{\mathrm{ref}}}{T} - 1 + \ln\frac{T}{T_{\mathrm{ref}}}\right) \tag{4}$$
+      $$\mathrm{p}K' = \mathrm{p}K_0 + \frac{\Delta H}{R\ln 10}\left(\frac{1}{T} - \frac{1}{T_0}\right)
+        + \frac{\Delta C_p}{R\ln 10}\left(1 - \frac{T_0}{T} - \ln\frac{T}{T_0}\right)
+        - A(T)\left[(z-1)^2 - z^2\right] D(I) + b\,I \tag{4}$$
+    </div>
+
+    <div class="equation">
+      $$D(I) = \frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I \tag{5}$$
     </div>
 
     <p>
-      where \(R = 8.314\) J/(mol·K) is the gas constant,
-      \(\Delta H\) is the enthalpy of ionization, and
-      \(\Delta C_p\) is the heat capacity change.
+      where \(\mathrm{p}K_0\) is the value at \(T_0 = 298.15\) K and \(I = 0\), \(z\) is the charge of the
+      protonated form, \(A(T)\) is the Debye–Hückel constant of water (0.511 at 25 °C) and \(b\) is an
+      empirical correction to the Davies equation. H<sup>+</sup> does not appear in the charge term because
+      pH is defined through its activity. \(\Delta H\) is fitted only where data cover at least two
+      temperatures, \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero.
     </p>
 
     <p>
-      Chemical shifts also have temperature dependence, described by linear temperature coefficients:
+      Each limiting shift depends linearly on temperature and ionic strength:
     </p>
 
     <div class="equation">
-      $$\delta(T) = \delta(T_{\mathrm{ref}}) + \alpha_T \cdot (T - T_{\mathrm{ref}}) \tag{5}$$
+      $$\delta_j = \delta_{j,0} + a_T\,(T - T_0) + a_I\,I \tag{6}$$
     </div>
 
+    <h3>The pH scale</h3>
+
     <p>
-      where \(\alpha_T\) is the temperature coefficient in ppm/K.
+      NMR shifts alone fix pH only relative to the indicators' pKa values. The scale is set by one anchor:
+      the second pKa of phosphate, taken from a table of literature values at several temperatures and
+      ionic strengths (interpolated linearly in \(1/T\) and \(D(I)\)). Every other indicator is calibrated
+      against it, in H<sub>2</sub>O and D<sub>2</sub>O separately.
     </p>
 
-    <h3>Ionic Strength Dependence</h3>
+    <h3>Calibration</h3>
 
     <p>
-      The pKa is corrected for ionic strength using the Davies equation:
+      The calibration is fitted in the repository, from the raw peak positions in every dataset, by one
+      global least-squares fit per solvent: all sample pH values and all indicator parameters together.
+      Each block of samples (one temperature and ionic strength) is also fitted on its own as a check.
+      The code, data and fitting report are on
+      <a href="https://github.com/waudbylab/NMRLitmus">GitHub</a>; see the
+      <a href="../report/index.html">calibration report</a>.
     </p>
 
-    <div class="equation">
-      $$\mathrm{p}K_a(I) = \mathrm{p}K_a(I=0) + A \cdot \Delta z^2 \cdot \left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3I\right) \tag{6}$$
-    </div>
+    <h3>Measuring pH</h3>
 
     <p>
-      where \(A \approx 0.51\) M<sup>-1/2</sup> at 25°C,
-      \(\Delta z^2\) is the change in squared charge upon deprotonation,
-      and \(I\) is the ionic strength in molarity.
-    </p>
-
-    <p>
-      The ionic strength is calculated from the molar concentrations and charges of all ions in solution:
-    </p>
-
-    <div class="equation">
-      $$I = \frac{1}{2} \sum_i c_i \cdot z_i^2 \tag{7}$$
-    </div>
-
-    <p>
-      Chemical shifts may also have ionic strength dependence, described by linear coefficients:
-    </p>
-
-    <div class="equation">
-      $$\delta(I) = \delta(I=0) + \alpha_I \cdot I \tag{8}$$
-    </div>
-
-    <p>
-      where \(\alpha_I\) is the ionic strength coefficient in ppm/M.
-    </p>
-
-    <h3>Fitting Method</h3>
-
-    <p>
-      The application uses nonlinear least-squares fitting (Levenberg-Marquardt algorithm) to
-      simultaneously determine pH from all observed chemical shifts. The fitting can optionally
-      refine temperature, ionic strength, and/or chemical shift reference offsets.
-    </p>
-
-    <p>
-      Peak assignments are made automatically by matching observed shifts to the closest predicted
-      resonance. Uncertainties in fitted parameters are estimated from the Jacobian matrix at the
-      optimal solution.
+      In the app, the indicator parameters are fixed and the pH of your sample is fitted to your observed
+      shifts by nonlinear least squares, optionally refining temperature, ionic strength and chemical shift
+      referencing. Peaks are assigned automatically to the nearest predicted resonance. Uncertainties are
+      estimated from the Jacobian at the solution.
     </p>
 
     </section>
