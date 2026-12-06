@@ -155,6 +155,7 @@ class Block:
     nucleus: dict            # label -> nucleus
     nominal_pH: np.ndarray   # peaktrack coordinate, used only as starting values
     exclude: list = field(default_factory=list)
+    electrode_pH: object = None  # optional meter readings, one per spectrum, for plots only
 
     @property
     def name(self):
@@ -179,7 +180,6 @@ class Dataset:
     name: str
     solvent: str
     metadata: dict
-    electrode_pH: object     # array with one reading per sample, or None
     blocks: list
 
 
@@ -257,12 +257,14 @@ def read_dataset(folder, buffers):
         samples = list(b.get("samples", range(1, nspectra + 1)))
         if len(samples) != nspectra:
             problems.append(f"block at {b['temperature_K']} K: {len(samples)} samples listed for {nspectra} spectra")
+        electrode = np.array(b["electrode_pH"], dtype=float) if "electrode_pH" in b else None
+        if electrode is not None and len(electrode) != nspectra:
+            problems.append(f"block at {b['temperature_K']} K: {len(electrode)} electrode readings for {nspectra} spectra")
         blocks.append(Block(folder.name, float(b["temperature_K"]), float(b["ionic_strength_M"]),
-                            samples, shifts, nucleus, nominal, b.get("exclude", [])))
+                            samples, shifts, nucleus, nominal, b.get("exclude", []), electrode))
     if problems:
         raise ValueError(f"{folder}:\n  " + "\n  ".join(problems))
-    electrode = np.array(meta["electrode_pH"], dtype=float) if "electrode_pH" in meta else None
-    return Dataset(folder.name, meta["solvent"], meta, electrode, blocks)
+    return Dataset(folder.name, meta["solvent"], meta, blocks)
 
 
 def read_datasets(folder, buffers):

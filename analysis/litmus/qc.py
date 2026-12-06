@@ -62,11 +62,13 @@ def diagnose(block, block_fit, buffers, anchor):
     start_pH = {(block.name, block.samples[s]): block_fit.pH(0, s)[0]
                 for s in range(len(block.samples)) if block_fit.pH(0, s)}
     start = {name: v for name, v in zip(block_fit.parameters.names, block_fit.x) if name[0] != "pH"}
-    # every peak is tried, so the plot shows whether one stands out from the rest
+    # Every peak is tried, so the plot shows whether one stands out from the rest.
+    # Only needed when something looks wrong; the refits start from the current
+    # fit and use a looser tolerance, as only the size of the improvement matters.
     trial_fits = {}
-    for label in sorted({p["label"] for p in points}):
+    for label in sorted({p["label"] for p in points}) if suspects else []:
         trial = replace(block, exclude=block.exclude + [{"label": label}])
-        trial_fits[label] = fit([trial], buffers, anchor, start_pH=start_pH, start=start)
+        trial_fits[label] = fit([trial], buffers, anchor, start_pH=start_pH, start=start, tolerance=1e-6)
         trials.append((label, others(points, label), others(trial_fits[label].points(), label)))
     trials.sort(key=lambda t: t[2] / t[1])
 

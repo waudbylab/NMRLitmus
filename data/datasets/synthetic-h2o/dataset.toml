@@ -1,0 +1,71 @@
+# SYNTHETIC DATA made by analysis/tools/synthetic.py. Delete before adding real H2O data.
+title = "Synthetic H2O dataset for testing"
+solvent = "H2O"
+referencing = "Internal DSS for 1H; 19F and 31P referenced indirectly via Xi"
+date_measured = "synthetic"
+temperature_calibration = "synthetic"
+pH_calibration = "synthetic"
+ionic_strength_control = "synthetic"
+
+[[authors]]
+name = "synthetic"
+
+[[block]]
+temperature_K = 283
+ionic_strength_M = 0.03
+shifts = ["1H-283K-30mM", "19F-283K-30mM", "31P-283K-30mM"]
+
+[[block]]
+temperature_K = 298
+ionic_strength_M = 0.03
+shifts = ["1H-298K-30mM", "19F-298K-30mM", "31P-298K-30mM"]
+
+[[block]]
+temperature_K = 310
+ionic_strength_M = 0.03
+shifts = ["1H-310K-30mM", "19F-310K-30mM", "31P-310K-30mM"]
+
+[[block]]
+temperature_K = 323
+ionic_strength_M = 0.03
+shifts = ["1H-323K-30mM", "19F-323K-30mM", "31P-323K-30mM"]
+
+[[block]]
+temperature_K = 283
+ionic_strength_M = 0.18
+shifts = ["1H-283K-180mM", "19F-283K-180mM", "31P-283K-180mM"]
+
+[[block]]
+temperature_K = 298
+ionic_strength_M = 0.18
+shifts = ["1H-298K-180mM", "19F-298K-180mM", "31P-298K-180mM"]
+
+[[block]]
+temperature_K = 310
+ionic_strength_M = 0.18
+shifts = ["1H-310K-180mM", "19F-310K-180mM", "31P-310K-180mM"]
+
+[[block]]
+temperature_K = 323
+ionic_strength_M = 0.18
+shifts = ["1H-323K-180mM", "19F-323K-180mM", "31P-323K-180mM"]
+
+[[block]]
+temperature_K = 283
+ionic_strength_M = 0.33
+shifts = ["1H-283K-330mM", "19F-283K-330mM", "31P-283K-330mM"]
+
+[[block]]
+temperature_K = 298
+ionic_strength_M = 0.33
+shifts = ["1H-298K-330mM", "19F-298K-330mM", "31P-298K-330mM"]
+
+[[block]]
+temperature_K = 310
+ionic_strength_M = 0.33
+shifts = ["1H-310K-330mM", "19F-310K-330mM", "31P-310K-330mM"]
+
+[[block]]
+temperature_K = 323
+ionic_strength_M = 0.33
+shifts = ["1H-323K-330mM", "19F-323K-330mM", "31P-323K-330mM"]

@@ -89,8 +89,9 @@ def shift_terms(nT, nI):
     return ["delta0"] + (["aT"] if nT >= 2 else []) + (["aI"] if nI >= 2 else [])
 
 
-def fit(blocks, buffers, anchor, start_pH=None, start=None):
-    """Fit blocks (all from one solvent). Returns a Fit."""
+def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
+    """Fit blocks (all from one solvent). Returns a Fit. tolerance is passed to
+    scipy as ftol, xtol and gtol."""
     start_pH, start = start_pH or {}, start or {}
     T0 = settings.T0
 
@@ -208,7 +209,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None):
         row += 1
 
     result = least_squares(residuals, np.array(p.start, dtype=float), jac_sparsity=sparsity,
-                           x_scale="jac", method="trf")
+                           x_scale="jac", method="trf", ftol=tolerance, xtol=tolerance, gtol=tolerance)
     normalised = [(o.value - predict(result.x, o)) / o.noise for o in observations]
     # Scatter of the residuals relative to the nominal noise: 1.4826 x median |r| is
     # a standard deviation that a few outliers cannot inflate.

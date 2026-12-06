@@ -9,6 +9,8 @@ For each solvent:
 """
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 
 import numpy as np
@@ -18,11 +20,18 @@ from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
 from litmus.qc import diagnose
-from litmus.report import (calibration_file, discrepancy_plot_name, plot_buffer, plot_discrepancy,
-                           plot_ph, plot_removal, points_file, removal_plot_name, summary)
+from litmus.report import (CONSISTENCY_PLOT, calibration_file, discrepancy_plot_name, plot_buffer,
+                           plot_consistency, plot_discrepancy, plot_ph, plot_pka, plot_removal, points_file,
+                           removal_plot_name, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+
+
+def check_block(block, buffers, anchor):
+    """Fit one block on its own and check it (run in parallel over blocks)."""
+    f = fit([block], buffers, anchor)
+    return f, diagnose(block, f, buffers, anchor)
 
 
 def main(out):
@@ -43,10 +52,11 @@ def main(out):
             if extrapolated and any(l.split("_")[1] == anchor.buffer for l in b.shifts):
                 warnings.append(f"{b.name}: anchor pKa {value:.3f} is extrapolated beyond the anchor table")
 
-        print(f"[{solvent}] fitting {len(blocks)} blocks one at a time")
-        block_fits = [fit([b], buffers, anchor) for b in blocks]
-        print(f"[{solvent}] checking each block")
-        diagnoses = [diagnose(b, f, buffers, anchor) for b, f in zip(blocks, block_fits)]
+        print(f"[{solvent}] fitting and checking {len(blocks)} blocks one at a time")
+        with ProcessPoolExecutor() as pool:
+            checked = list(pool.map(check_block, blocks, repeat(buffers), repeat(anchor)))
+        block_fits = [f for f, _ in checked]
+        diagnoses = [d for _, d in checked]
 
         # starting values for the calibration: block-fit pH, averaged block-fit parameters
         start_pH = {(b.name, b.samples[s]): f.pH(0, s)[0]
@@ -86,9 +96,14 @@ def main(out):
         for f, d in zip(block_fits, diagnoses):
             plot_discrepancy(folder / discrepancy_plot_name(d.block), f, 0)
             plot_removal(folder / removal_plot_name(d.block), d)
+        if len(blocks) > 1:
+            plot_consistency(folder / "plots" / CONSISTENCY_PLOT, cal, block_fits)
         for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
             plots.append(folder / "plots" / f"{key}.png")
             plot_buffer(plots[-1], key, cal, block_fits)
+            if len(blocks) > 1:
+                plots.append(folder / "plots" / f"pKa-{key}.png")
+                plot_pka(plots[-1], key, cal, block_fits)
         (folder / "summary.md").write_text(summary(solvent, cal, block_fits, diagnoses, warnings, plots))
         points_file(folder / "points.csv", cal)
         calibration_file(folder / f"calibration-{solvent}.json", solvent, cal, sets)

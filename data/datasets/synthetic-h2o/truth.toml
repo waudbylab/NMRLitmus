@@ -1,0 +1,18 @@
+# True parameters used to make the synthetic data
+T0 = 298.15
+
+"formate 1" = { pKa0 = 3.75, dH = -0.2, dCp = 0.0, b = 0.15 }
+"acetate 1" = { pKa0 = 4.76, dH = -0.4, dCp = -0.14, b = 0.2 }
+"succinate 1" = { pKa0 = 4.21, dH = 3.0, dCp = 0.0, b = 0.2 }
+"succinate 2" = { pKa0 = 5.64, dH = -0.5, dCp = 0.0, b = 0.3 }
+"imid 1" = { pKa0 = 6.99, dH = 36.6, dCp = 0.0, b = 0.3 }
+"tris 1" = { pKa0 = 8.07, dH = 47.5, dCp = -0.06, b = 0.25 }
+"TFP 1" = { pKa0 = 7.3, dH = 25.0, dCp = 0.0, b = 0.2 }
+"piperazine 1" = { pKa0 = 5.33, dH = 31.1, dCp = 0.0, b = 0.35 }
+"piperazine 2" = { pKa0 = 9.73, dH = 42.9, dCp = 0.0, b = 0.2 }
+"gly 1" = { pKa0 = 2.35, dH = 4.0, dCp = 0.0, b = 0.05 }
+"gly 2" = { pKa0 = 9.78, dH = 44.2, dCp = 0.0, b = 0.2 }
+"DFHBA 1" = { pKa0 = 3.07, dH = 0.0, dCp = 0.0, b = 0.1 }
+"DFHBA 2" = { pKa0 = 8.58, dH = 20.0, dCp = 0.0, b = 0.4 }
+"phosphate 1" = { pKa0 = 2.15, dH = -8.0, dCp = 0.0, b = 0.0 }
+"phosphate 3" = { pKa0 = 12.35, dH = 16.0, dCp = 0.0, b = 0.0 }

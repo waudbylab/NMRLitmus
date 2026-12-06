@@ -1,0 +1,31 @@
+# SYNTHETIC DATA (analysis/tools/synthetic.py)
+# Analysis: peak tracking (1D)
+# Number of spectra: 24
+# Nucleus: 31P
+# Coordinates: Nominal pH
+# Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 1)
+plane,Nominal pH,P_phosphate_1 (ppm)
+1,11,2.695629
+2,10.61,2.698632
+3,10.22,2.695071
+4,9.83,2.694266
+5,9.43,2.687145
+6,9.04,2.670041
+7,8.65,2.623784
+8,8.26,2.568800
+9,7.87,2.389442
+10,7.48,2.125528
+11,7.09,1.506224
+12,6.7,0.841912
+13,6.3,0.544904
+14,5.91,0.293339
+15,5.52,0.204983
+16,5.13,0.139747
+17,4.74,0.108626
+18,4.35,0.100989
+19,3.96,0.095774
+20,3.57,0.101859
+21,3.17,0.093114
+22,2.78,0.096192
+23,2.39,0.091714
+24,2,0.082365

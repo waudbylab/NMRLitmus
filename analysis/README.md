@@ -32,6 +32,9 @@ scale through the indicators they share with other blocks.
 
 Each block is also fitted on its own. The plots overlay both fits (solid:
 calibration, dashed: block), so a block that disagrees with the rest shows up.
+Near the ends of a block's pH range, where only one or two indicators are
+sensitive, the block alone may not fix the pH well; the consistency plot shows
+this as large error bars rather than as a disagreement.
 
 ## Judging the fit without knowing the shift uncertainty
 
@@ -49,7 +52,7 @@ Absolute shift uncertainties are hard to know, so nothing depends on them:
   `WEIGHT_CAP_PPM` (1 ppm) have their noise scaled up in proportion.
 * **One change at a time.** A bad peak drags the pH scale and the pKa it shares
   with other peaks of its buffer, so the worst-fitting peaks are not always the
-  culprits. Each suspect peak is removed in turn and the block refitted; the one
+  culprits. When a block has outliers, each peak is removed in turn and the block refitted; the one
   whose removal most improves the *other* peaks (their mean pH discrepancy) is
   suggested first, with a ready-made `exclude` entry, either for the whole peak
   or only for the samples in its transition.
@@ -60,6 +63,11 @@ Absolute shift uncertainties are hard to know, so nothing depends on them:
   resonance, pKa parameters, and all plots.
 * `points.csv`: every shift with its residual, pH discrepancy and outlier flag.
 * `calibration-<solvent>.json`: the calibration, with validity ranges.
-* `plots/<buffer>.png`: shifts against pH with both fits and residuals.
-* `plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH, and block
-  fit against calibration pH.
+* `plots/<buffer>.png`: shifts against pH, one row per ionic strength, coloured
+  by temperature, with both fits and residuals (ppb).
+* `plots/pKa-<buffer>.png` (several blocks): apparent pKa of each site against
+  temperature, block-alone values as points, joint fit as lines.
+* `plots/consistency.png` (several blocks): pH from each block alone minus the
+  joint-fit pH.
+* `plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH.
+* `plots/check-<block>.png`, `plots/removal-<block>.png`: the per-block checks.

@@ -49,7 +49,6 @@ tube keeps its number at every temperature.
 | `solvent` | `"H2O"` (including 10% D2O) or `"D2O"` |
 | `referencing` | must be internal DSS for 1H, Xi for other nuclei (checked against the peaktrack headers) |
 | `temperature_calibration`, `pH_calibration`, `ionic_strength_control` | free-text notes |
-| `electrode_pH` | optional: one meter reading per sample, used only for comparison plots |
 | `[[block]]` | one per condition, see below |
 
 Each block:
@@ -60,6 +59,7 @@ Each block:
 | `ionic_strength_M` | the ionic strength of the series, stated and constant |
 | `shifts` | the peaktrack output folders for this block, one per nucleus |
 | `samples` | optional: which sample numbers the spectra are, in order (default 1, 2, 3, ...) |
+| `electrode_pH` | optional: meter readings, one per spectrum, used only for comparison plots (peaktrack's "Nominal pH" holds planned values, not readings) |
 | `exclude` | optional: list of entries, each with a `reason` and any of `label`, `sample` or `samples` (a list). `{ label = "F_TFP_2", samples = [9, 10, 11], reason = ... }` drops those points of one peak; `{ label = ... }` drops a whole peak; `{ sample = ... }` drops a whole sample |
 
 Each peaktrack folder must contain `referencedshifts.csv`. Multiplet lines
