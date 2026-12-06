@@ -27,6 +27,9 @@ def main(old_path, new_path):
     if not old.get("buffers"):
         print("\n".join(lines + ["No previous calibration to compare with.", ""]))
         return
+    if "T0_K" not in old:
+        print("\n".join(lines + ["The live calibration was made by the previous (Julia) pipeline, so it is not compared.", ""]))
+        return
     old_ids = {b["buffer_id"] for b in old["buffers"]}
     new_ids = {b["buffer_id"] for b in new["buffers"]}
     for label, ids in (("Added", new_ids - old_ids), ("Removed", old_ids - new_ids)):

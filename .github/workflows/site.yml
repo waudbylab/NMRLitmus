@@ -77,7 +77,8 @@ jobs:
       - name: Compare with the live calibration
         run: |
           curl -fsSL "$SITE/database/database.json" -o live-database.json || echo '{}' > live-database.json
-          python analysis/tools/compare.py live-database.json build/database.json > build/changes.md
+          python analysis/tools/compare.py live-database.json build/database.json > build/changes.md \
+            || echo "Comparison with the live calibration failed." > build/changes.md
 
       - run: npm ci
 
