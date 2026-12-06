@@ -18,8 +18,8 @@ from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
 from litmus.qc import diagnose
-from litmus.report import (calibration_file, check_plot_name, plot_buffer, plot_checks, plot_ph,
-                           points_file, summary)
+from litmus.report import (calibration_file, discrepancy_plot_name, plot_buffer, plot_discrepancy,
+                           plot_ph, points_file, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -58,22 +58,24 @@ def main(out):
                     collected[name].append(value)
         start = {name: float(np.mean(v)) for name, v in collected.items()}
 
-        print(f"[{solvent}] fitting all blocks together")
-        cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start)
+        if len(blocks) == 1:
+            cal = block_fits[0]      # with one block the joint fit is the block fit
+        else:
+            print(f"[{solvent}] fitting all blocks together")
+            cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start)
 
         for i, s in cal.undetermined_samples():
             warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH is undetermined")
         for k, site in ((n[1], n[2]) for n in cal.parameters.names if n[0] == "pKa0"):
             value, rough, err = cal.term(("pKa0", k, site))[0], buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
             if abs(value - rough) > 3 * err:
-                warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}. "
-                                "This usually means something else in the data is wrong.")
+                warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}; "
+                                "usually a sign that something else in the data is wrong.")
         for k, site, err in cal.restraint_dominated():
             value = cal.term(("pKa0", k, site))[0]
             rough, width = buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
-            warnings.append(f"{k} pKa {site}: not determined by the data. Fitted {value:.2f} ± {err:.2f} "
-                            f"(standard error), but this comes mainly from the restraint to its rough value "
-                            f"{rough} ± {width} in the buffer file. Usually the titration does not reach this pKa.")
+            warnings.append(f"{k} pKa {site}: poorly determined by the data ({value:.2f} ± {err:.2f}, "
+                            f"against the rough value {rough} ± {width} in the buffer file).")
 
         folder = out / solvent
         (folder / "plots").mkdir(parents=True, exist_ok=True)
@@ -81,8 +83,8 @@ def main(out):
         for d in sets:
             plots.append(folder / "plots" / f"pH-{d.name}.png")
             plot_ph(plots[-1], d, cal)
-        for d in diagnoses:
-            plot_checks(folder / check_plot_name(d.block), d)
+        for f, d in zip(block_fits, diagnoses):
+            plot_discrepancy(folder / discrepancy_plot_name(d.block), f, 0)
         for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
             plots.append(folder / "plots" / f"{key}.png")
             plot_buffer(plots[-1], key, cal, block_fits)
