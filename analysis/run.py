@@ -20,7 +20,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
-from litmus.fit import fit
+from litmus.fit import fit, undetermined_sites
 from litmus.report import (buffer_keys, database_entries, database_file, plot_buffer, plot_ph, plot_pka,
                            plot_shifts, points_file, report_index, report_page, summary)
 
@@ -66,11 +66,13 @@ def main(out):
                     collected[name].append(value)
         start = {name: float(np.mean(v)) for name, v in collected.items()}
 
+        simple = undetermined_sites(block_fits, buffers)
         if len(blocks) == 1:
             cal = block_fits[0]      # with one block the joint fit is the block fit
+            cal.simple = simple
         else:
             print(f"[{solvent}] fitting all blocks together")
-            cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start)
+            cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start, simple=simple)
 
         for i, s in cal.undetermined_samples():
             warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH is undetermined")
@@ -79,11 +81,10 @@ def main(out):
             if abs(value - rough) > 3 * err:
                 warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}; "
                                 "usually a sign that something else in the data is wrong.")
-        for (k, site), (lo, hi) in cal.outside.items():
-            warnings.append(f"{k} pKa {site}: its rough value {buffers[k].rough_pka[site - 1]} lies outside the "
-                            f"sampled pH range ({lo:.1f} to {hi:.1f}); only pKa0 is fitted, held by the restraint.")
+        for (k, site), note in cal.simple.items():
+            warnings.append(f"{k} pKa {site}: {note}, so only pKa0 is fitted, held by the restraint.")
         for k, site, err in cal.restraint_dominated():
-            if (k, site) in cal.outside:
+            if (k, site) in cal.simple:
                 continue
             value = cal.term(("pKa0", k, site))[0]
             rough, width = buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]

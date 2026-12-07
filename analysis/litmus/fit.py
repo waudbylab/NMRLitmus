@@ -89,10 +89,11 @@ def shift_terms(nT, nI):
     return ["delta0"] + (["aT"] if nT >= 2 else []) + (["aI"] if nI >= 2 else [])
 
 
-def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
-    """Fit blocks (all from one solvent). Returns a Fit. tolerance is passed to
-    scipy as ftol, xtol and gtol."""
-    start_pH, start = start_pH or {}, start or {}
+def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, tolerance=1e-8):
+    """Fit blocks (all from one solvent). Returns a Fit. simple maps (key, site)
+    to a note for sites that get only pKa0 (see undetermined_sites). tolerance is
+    passed to scipy as ftol, xtol and gtol."""
+    start_pH, start, simple = start_pH or {}, start or {}, simple or {}
     T0 = settings.T0
 
     # -- which buffers and resonances appear, and under which conditions ------
@@ -113,50 +114,36 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
     def is_anchor(key, site):
         return key == anchor.buffer and site == anchor.site
 
-    def guess_pH(b, s):
-        return start_pH.get((b.name, b.samples[s]), b.nominal_pH[s])
-
-    # -- sites whose rough pKa lies outside the sampled pH range -----------------
-    # Such a site never reaches one of its limiting states, so its pKa trades off
-    # against that state's shift. Only pKa0 is fitted for it (held by the
-    # restraint), and the unreached states get no T or I dependence. The range is
-    # taken from the nominal (electrode) pH, which does not depend on any fit; if
-    # there is none, every site counts as inside.
-    outside = {}      # (key, site) -> (lowest pH, highest pH)
-    unreached = {}    # key -> set of states never populated
-    for k in keys:
-        sampled = [blocks[i].nominal_pH[s] for i in blocks_with[k] for s in range(len(blocks[i].samples))
-                   if any(l.split("_")[1] == k and not np.isnan(v) for l, vs in blocks[i].shifts.items()
-                          for v in [vs[s]])]
-        sampled = [v for v in sampled if np.isfinite(v)]
-        unreached[k] = set()
+    # -- states never populated by sites that get only pKa0 ---------------------
+    # Such a site sits at or beyond one end of the sampled pH range, so the
+    # limiting states on the far side of it are barely reached and get no T or I
+    # dependence. Which side is judged from the rough pKa against the middle of
+    # the nominal (electrode) pH values.
+    unreached = {k: set() for k in keys}
+    for (k, site) in simple:
+        if k not in keys:
+            continue
+        sampled = [v for i in blocks_with[k] for v in blocks[i].nominal_pH if np.isfinite(v)]
         if not sampled:
             continue
-        lo, hi = min(sampled), max(sampled)
-        for site in range(1, buffers[k].nsites + 1):
-            if is_anchor(k, site):
-                continue
-            rough = buffers[k].rough_pka[site - 1]
-            if rough < lo:
-                outside[(k, site)] = (lo, hi)
-                unreached[k] |= set(range(0, site))
-            elif rough > hi:
-                outside[(k, site)] = (lo, hi)
-                unreached[k] |= set(range(site, buffers[k].nsites + 1))
+        if buffers[k].rough_pka[site - 1] < np.median(sampled):
+            unreached[k] |= set(range(0, site))
+        else:
+            unreached[k] |= set(range(site, buffers[k].nsites + 1))
 
     # -- parameters ------------------------------------------------------------
     p = Parameters()
     for i, b in enumerate(blocks):
         for s, sample in enumerate(b.samples):
             if any(not np.isnan(b.shifts[l][s]) and not b.excluded(l, sample) for l in b.shifts):
-                guess = guess_pH(b, s)
+                guess = start_pH.get((b.name, sample), b.nominal_pH[s])
                 p.add(("pH", i, s), guess if np.isfinite(guess) else 7.0)
     for k in keys:
         nT, nI = conditions(blocks_with[k])
         for site in range(1, buffers[k].nsites + 1):
             if is_anchor(k, site):
                 continue
-            for term in (["pKa0"] if (k, site) in outside else site_terms(nT, nI)):
+            for term in (["pKa0"] if (k, site) in simple else site_terms(nT, nI)):
                 name = (term, k, site)
                 p.add(name, start.get(name, buffers[k].rough_pka[site - 1] if term == "pKa0" else 0.0))
 
@@ -252,7 +239,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
     Jd, Jr = J[:ndata], J[ndata:]
     cov = np.linalg.pinv(Jd.T @ Jd / scale**2 + Jr.T @ Jr)
     return Fit(blocks, buffers, anchor, anchor_values, p, result.x, cov, scale, observations,
-               normalised, [slope(result.x, o) for o in observations], result, outside)
+               normalised, [slope(result.x, o) for o in observations], result, dict(simple))
 
 
 def _site_pka(p, x, buf, site, o, anchor_values, anchor_site, T0):
@@ -287,7 +274,7 @@ class Fit:
     normalised_residuals: list
     slopes: list             # d(delta)/d(pH) at each observation, ppm per pH unit
     result: object
-    outside: dict            # (key, site) -> sampled pH range, for sites whose rough pKa lies outside it
+    simple: dict             # (key, site) -> note, for sites fitted with pKa0 only
 
     def term(self, name):
         """(value, uncertainty) of a parameter, or None if it was not fitted.
@@ -379,9 +366,8 @@ class Fit:
 
     def site_note(self, key, site):
         """Short note for tables and plots on how well the data determine a site."""
-        if (key, site) in self.outside:
-            lo, hi = self.outside[(key, site)]
-            return f"outside the sampled pH range, {lo:.1f} to {hi:.1f}"
+        if (key, site) in self.simple:
+            return self.simple[(key, site)]
         if any((k, s) == (key, site) for k, s, _ in self.restraint_dominated()):
             return "poorly determined by data"
         return ""
@@ -394,3 +380,16 @@ class Fit:
                 if self.term(name)[1] > settings.UNDETERMINED_PH_ERR:
                     out.append((i, s))
         return out
+
+
+def undetermined_sites(block_fits, buffers):
+    """Sites that no single block determines to better than MAX_BLOCK_PKA_ERR,
+    as {(key, site): note}. These get only pKa0 in the joint fit."""
+    best = {}
+    for f in block_fits:
+        for name in f.parameters.names:
+            if name[0] == "pKa0":
+                _, k, site = name
+                best[(k, site)] = min(best.get((k, site), np.inf), f.term(name)[1])
+    return {ks: f"no single block determines it (best ± {err:.2f})"
+            for ks, err in best.items() if err > settings.MAX_BLOCK_PKA_ERR}

@@ -24,6 +24,13 @@ ROUGH_PKA_ERR = 0.5
 # for any sample the indicators cover it has no noticeable effect.
 PH_START_ERR = 3.0
 
+# A site gets dH, dCp and b (and its limiting states aT and aI) only if at least
+# one block on its own determines its pKa to better than this (pH units). A site
+# that no single block pins down, typically one whose pKa lies at or beyond the
+# end of the sampled pH range, cannot support terms describing how it changes
+# between blocks; fitting them anyway gives nonsense.
+MAX_BLOCK_PKA_ERR = 0.05
+
 # A sample whose fitted pH uncertainty exceeds this is reported as undetermined.
 UNDETERMINED_PH_ERR = 0.5
 

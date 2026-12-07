@@ -25,11 +25,12 @@ resonance and ionisation state, delta0 plus aT and aI likewise:
     delta(T, I) = delta0 + aT (T - T0) + aI I
     delta_obs   = sum over states of population x delta
 
-A site whose rough pKa lies outside the range of electrode pH values sampled
-with that buffer never reaches one of its limiting states, so its pKa and that
-state's shift trade off. For such a site only pKa0 is fitted (held by its
-restraint), and the unreached states get no aT or aI. The summary lists these
-sites.
+A site gets dH, dCp and b only if at least one block on its own determines its
+pKa to better than `MAX_BLOCK_PKA_ERR` (0.05). Otherwise (typically a pKa at or
+beyond the end of the sampled pH range) only pKa0 is fitted, held by its
+restraint, and the limiting states on the far side get no aT or aI. Terms that
+describe change between blocks mean nothing for a pKa that no block pins down.
+The summary lists these sites.
 
 The anchor site takes its value from the anchor table in every block that
 contains it, so it sets the pH scale. Blocks without the anchor are placed on the

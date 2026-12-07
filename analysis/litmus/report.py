@@ -224,8 +224,8 @@ def _block_points(calibration, block_fits, value_err):
 def plot_pka(path, key, calibration, block_fits):
     """Apparent pKa of each site (rows) against temperature (left, one colour per
     ionic strength) and against ionic strength (right, one colour per
-    temperature). Points: each block fitted alone (omitted for a site outside
-    the sampled pH range, where they only repeat the restraint); lines: joint fit."""
+    temperature). Points: each block fitted alone (omitted for a site that no
+    single block determines, where they only repeat the restraint); lines: joint fit."""
     cal = calibration
     buf = cal.buffers[key]
     temps = sorted({b.temperature for b in cal.blocks})
@@ -246,7 +246,7 @@ def plot_pka(path, key, calibration, block_fits):
             curve = lambda T, I: apparent_pka(pka0, dH, dCp, b, z, T, I, settings.T0)
 
         def alone(f, blk):
-            if anchored or (key, site) in cal.outside or ("pKa0", key, site) not in f.parameters.index:
+            if anchored or (key, site) in cal.simple or ("pKa0", key, site) not in f.parameters.index:
                 return None
             if not any(l.split("_")[1] == key for l in blk.shifts):
                 return None
