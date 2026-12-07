@@ -68,16 +68,6 @@ Each peaktrack folder must contain `referencedshifts.csv`. Multiplet lines
 
 ## Adding a dataset
 
-1. Make a branch in this repository (ask to be added as a collaborator; pull
-   requests from forks get no preview).
-2. Add `data/datasets/<name>/` with `dataset.toml` and the peaktrack output
-   folders. Peak labels must be defined in `data/buffers/`; a new buffer needs
-   a new buffer file.
-3. Push and open a pull request. CI fits everything again, and comments on the
-   PR with the report, the changes to the calibration, and a link to a preview
-   of the site using the new calibration.
-4. Read the checks in the report. Where a peak or points are clearly wrong in
-   the spectra, add an `exclude` entry with the reason (the report suggests
-   them) and push again.
-5. When the report is clean, the PR is reviewed and merged, and the live site
-   updates.
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for a step-by-step guide (no git
+knowledge needed), and `data/templates/` for templates of `dataset.toml` and of
+a buffer file.

@@ -1,0 +1,14 @@
+# Template for data/buffers/<key>.toml. The file name (<key>) is the middle part
+# of every peak label of this buffer: H_<key>_1, F_<key>_1, ...
+
+name = "MOPS"                                 # full name
+smiles = "OS(=O)(=O)CCCN1CCOCC1"              # structure (any valid SMILES)
+protonated_charge = 0                         # charge of the MOST protonated form considered
+rough_pKa = [7.2]                             # approximate pKa values, ascending
+rough_pKa_err = [0.5]                         # optional: how far off each might be
+notes = ""
+
+[resonances]
+# Every peak of this buffer that appears in the data, with its nucleus and what it is.
+H_MOPS_1 = { nucleus = "1H", description = "NCH2 (ring)" }
+H_MOPS_2 = { nucleus = "1H", description = "OCH2 (ring)" }

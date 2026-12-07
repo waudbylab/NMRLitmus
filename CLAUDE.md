@@ -15,7 +15,6 @@ analysis/             Python fitting (see analysis/README.md)
   litmus/model.py       the physical model: plain functions, one equation each
   litmus/data.py        reading and validating inputs
   litmus/fit.py         global least-squares fit per solvent
-  litmus/qc.py          per-block checks (pH discrepancy, removal test)
   litmus/report.py      summary, plots, database.json for the app, HTML report
   run.py                runs everything: python analysis/run.py build
   tools/                synthetic data, JS test vectors, calibration comparison
@@ -37,9 +36,9 @@ julia/                old pipeline, no longer used
 - `model.py` is the single statement of the model. If it changes, update
   `src/numerical/bufferModel.js` to match and re-run
   `python analysis/tools/test_vectors.py`; `npx vitest run` must pass.
-- Absolute shift uncertainties are not known; QC is judged in pH units
-  (pH discrepancy) and by what removing a peak does to the others, not by
-  chi-squared.
+- Absolute shift uncertainties are not known; possible outliers are judged
+  against the scatter of their own peak and in pH units (pH discrepancy), not
+  by chi-squared. Nothing is excluded automatically.
 - Write British English. Keep reports short; figures over text.
 
 ## Commands

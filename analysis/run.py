@@ -3,7 +3,7 @@
     python analysis/run.py [output folder]
 
 For each solvent:
-  1. fit every block on its own (quality control, and starting values);
+  1. fit every block on its own (starting values, and for comparison in plots);
   2. fit all blocks of that solvent together: the calibration;
   3. write a summary, plots and the calibration file.
 """
@@ -21,19 +21,16 @@ sys.path.insert(0, str(Path(__file__).parent))
 from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
 from litmus.fit import fit
-from litmus.qc import diagnose
-from litmus.report import (CONSISTENCY_PLOT, database_entries, database_file, discrepancy_plot_name, plot_buffer,
-                           plot_consistency, plot_discrepancy, plot_ph, plot_pka, plot_removal, points_file,
-                           removal_plot_name, report_index, report_page, summary)
+from litmus.report import (buffer_keys, database_entries, database_file, plot_buffer, plot_ph, plot_pka,
+                           plot_shifts, points_file, report_index, report_page, summary)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
 
-def check_block(block, buffers, anchor):
-    """Fit one block on its own and check it (run in parallel over blocks)."""
-    f = fit([block], buffers, anchor)
-    return f, diagnose(block, f, buffers, anchor)
+def fit_block(block, buffers, anchor):
+    """Fit one block on its own (run in parallel over blocks)."""
+    return fit([block], buffers, anchor)
 
 
 def main(out):
@@ -55,11 +52,9 @@ def main(out):
             if extrapolated and any(l.split("_")[1] == anchor.buffer for l in b.shifts):
                 warnings.append(f"{b.name}: anchor pKa {value:.3f} is extrapolated beyond the anchor table")
 
-        print(f"[{solvent}] fitting and checking {len(blocks)} blocks one at a time")
+        print(f"[{solvent}] fitting {len(blocks)} blocks one at a time")
         with ProcessPoolExecutor() as pool:
-            checked = list(pool.map(check_block, blocks, repeat(buffers), repeat(anchor)))
-        block_fits = [f for f, _ in checked]
-        diagnoses = [d for _, d in checked]
+            block_fits = list(pool.map(fit_block, blocks, repeat(buffers), repeat(anchor)))
 
         # starting values for the calibration: block-fit pH, averaged block-fit parameters
         start_pH = {(b.name, b.samples[s]): f.pH(0, s)[0]
@@ -92,22 +87,18 @@ def main(out):
 
         folder = out / solvent
         (folder / "plots").mkdir(parents=True, exist_ok=True)
-        plots = []
+        ph_plots, plots_by_buffer = [], {}
         for d in sets:
-            plots.append(folder / "plots" / f"pH-{d.name}.png")
-            plot_ph(plots[-1], d, cal)
-        for f, d in zip(block_fits, diagnoses):
-            plot_discrepancy(folder / discrepancy_plot_name(d.block), f, 0)
-            plot_removal(folder / removal_plot_name(d.block), d)
-        if len(blocks) > 1:
-            plot_consistency(folder / "plots" / CONSISTENCY_PLOT, cal, block_fits)
-        for key in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
-            plots.append(folder / "plots" / f"{key}.png")
-            plot_buffer(plots[-1], key, cal, block_fits)
+            ph_plots.append(folder / "plots" / f"pH-{d.name}.png")
+            plot_ph(ph_plots[-1], d, cal)
+        for key in buffer_keys(cal):
+            mine = plots_by_buffer.setdefault(key, [folder / "plots" / f"{key}.png"])
+            plot_buffer(mine[0], key, cal)
             if len(blocks) > 1:
-                plots.append(folder / "plots" / f"pKa-{key}.png")
-                plot_pka(plots[-1], key, cal, block_fits)
-        text = summary(solvent, cal, block_fits, diagnoses, warnings, plots)
+                mine += [folder / "plots" / f"pKa-{key}.png", folder / "plots" / f"shifts-{key}.png"]
+                plot_pka(mine[1], key, cal, block_fits)
+                plot_shifts(mine[2], key, cal, block_fits)
+        text = summary(solvent, cal, warnings, plots_by_buffer, ph_plots)
         (folder / "summary.md").write_text(text)
         report_page(folder / "index.html", text, f"Calibration: {solvent}")
         points_file(folder / "points.csv", cal)

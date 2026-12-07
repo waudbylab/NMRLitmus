@@ -31,21 +31,22 @@ UNDETERMINED_PH_ERR = 0.5
 # as restraint-dominated: the data barely determine it.
 RESTRAINT_RATIO = 0.5
 
-# Quality-control thresholds. Absolute shift uncertainties are hard to know, so
-# outliers are judged in two ways that do not depend on them:
-#   * pH discrepancy: a shift's residual divided by the local slope d(delta)/d(pH),
-#     i.e. how far (in pH units) this peak disagrees with the sample's fitted pH.
-#     Used only where the peak is pH-sensitive: |slope| at least
-#     SENSITIVE_FRACTION of that peak's largest slope in the block.
-#   * residual relative to the typical residual of that nucleus (robust scale),
-#     which also catches outliers on plateaus where the slope is small.
+# Possible outliers. Absolute shift uncertainties are hard to know, so a point is
+# judged against the scatter of its own peak: a shift is listed as a possible
+# outlier if its residual exceeds OUTLIER_SCALE times the typical residual of that
+# peak in that dataset (1.4826 x median |residual|, but never less than the
+# nominal noise of the nucleus above, so that a near-perfect peak does not flag
+# tiny residuals). Where the peak is pH-sensitive, its pH discrepancy (below)
+# must also exceed OUTLIER_PH: on a steep transition a residual that is large
+# against the plateau scatter can still be a negligible disagreement in pH.
+OUTLIER_SCALE = 5.0
+OUTLIER_PH = 0.03            # pH units
+
+# For information only, each point also gets a pH discrepancy: its residual
+# divided by the local slope d(delta)/d(pH), i.e. how far (in pH units) this peak
+# disagrees with the sample's fitted pH. It is given only where the peak is
+# pH-sensitive: |slope| at least SENSITIVE_FRACTION of that peak's largest slope.
 SENSITIVE_FRACTION = 0.1
-OUTLIER_PH = 0.05            # pH units
-OUTLIER_SCALE = 6.0          # multiples of the nucleus's typical residual
-BAD_RESONANCE_PH = 0.03      # median pH discrepancy above which a peak is suspect
-BAD_RESONANCE_FRACTION = 0.25  # fraction of outlying points above which a peak is suspect
-IMPROVEMENT = 0.1            # removing a peak must cut the other peaks' mean pH
-                             # discrepancy by this fraction before it is recommended
 
 # How many distinct temperatures / ionic strengths are needed before each term of
 # the temperature and ionic-strength model is fitted.

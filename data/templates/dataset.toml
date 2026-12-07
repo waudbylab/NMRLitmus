@@ -1,0 +1,47 @@
+# Template for data/datasets/<name>/dataset.toml. Copy it into your dataset
+# folder and fill it in. Lines starting with # are comments.
+#
+# One dataset = one solvent and one set of sample tubes, measured under one or
+# more conditions (blocks: a temperature and an ionic strength).
+
+title = "2026 H2O titration series"          # short and descriptive
+solvent = "H2O"                               # "H2O" (including 5-10% D2O) or "D2O"
+referencing = "Internal DSS for 1H; 19F and 31P referenced indirectly via Xi"
+date_measured = "2027-02-15"                  # first day of measurement (YYYY-MM-DD)
+spectrometer = "Bruker 600 MHz, TCI cryoprobe"
+temperature_calibration = "Methanol-d4 thermometer at each set temperature; calibrated values given below"
+pH_calibration = "Meter model, electrode model, calibration buffers (e.g. pH 4.01, 7.00, 10.01), meter temperature"
+ionic_strength_control = "NaCl added to 0, 150 or 300 mM"
+
+# Everything in the tubes, so that the ionic strength can be recomputed later.
+sample_composition = """
+Indicators: 1 mM each of ... (list them)
+DSS 0.1 mM
+NaCl 0 / 150 / 300 mM (one series each)
+Titrated with HCl from pH ... down to ...
+"""
+
+[[authors]]
+name = "Your Name"
+email = "your.name.25@ucl.ac.uk"
+orcid = "0000-0000-0000-0000"               # if you have one (free at orcid.org)
+affiliation = "UCL School of Pharmacy"
+
+[[authors]]
+name = "Chris Waudby"
+email = "c.waudby@ucl.ac.uk"
+orcid = "0000-0001-7810-3753"
+affiliation = "UCL School of Pharmacy"
+
+# One [[block]] per temperature and ionic strength. Copy and edit for each.
+[[block]]
+temperature_K = 298.4                         # CALIBRATED sample temperature, not the set value
+ionic_strength_M = 0.03                       # ionic strength of the series (agree this with Chris)
+shifts = ["1H-298K-0mM", "19F-298K-0mM", "31P-298K-0mM"]   # the peaktrack folders, one per nucleus
+samples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]     # sample (tube) numbers of the spectra, in order
+electrode_pH = [10.95, 10.51, 9.98, 9.52, 9.03, 8.49, 8.01, 7.52, 7.01, 6.48]
+                                              # meter reading for each spectrum, as displayed
+                                              # (in D2O: the uncorrected reading, pH*)
+# exclude = [
+#   { label = "F_TFP_2", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]

@@ -292,38 +292,46 @@ class Fit:
         return (shift_slope if slope else observed_shift)(pH, pkas, deltas)
 
     def points(self):
-        """One record per shift used in the fit, with scale-free quality measures.
+        """One record per shift used in the fit.
 
         residual   observed - fitted shift (ppm)
+        typical    typical residual of this peak in this dataset (robust, ppm)
+        outlier    |residual| > OUTLIER_SCALE x typical, and, where the peak is
+                   pH-sensitive, |dpH| > OUTLIER_PH
         dpH        residual / slope: how far, in pH units, this peak disagrees with
                    the sample's fitted pH (nan where the peak is not pH-sensitive)
-        typical    robust scale of the residuals of this nucleus in this fit (ppm)
-        outlier    |dpH| > OUTLIER_PH, or |residual| > OUTLIER_SCALE x typical
         """
         residuals = [r * o.noise for o, r in zip(self.observations, self.normalised_residuals)]
-        by_nucleus = {}
-        for o, r in zip(self.observations, residuals):
-            nucleus = self.blocks[o.block[0]].nucleus[o.label]
-            by_nucleus.setdefault(nucleus, []).append(r)
-        typical = {n: 1.4826 * float(np.median(np.abs(np.concatenate(rs)))) for n, rs in by_nucleus.items()}
+
+        # typical residual of each peak in each dataset
+        collected = {}
+        for o, res in zip(self.observations, residuals):
+            for i in sorted(set(o.block)):
+                key = (self.blocks[i].dataset, o.label)
+                collected.setdefault(key, []).append(res[o.block == i])
+        typical = {}
+        for (dataset, label), rs in collected.items():
+            nucleus = next(b.nucleus[label] for b in self.blocks if label in b.nucleus)
+            robust = 1.4826 * float(np.median(np.abs(np.concatenate(rs))))
+            typical[(dataset, label)] = max(robust, settings.NOISE_PPM[nucleus])
 
         records = []
         for o, res, g in zip(self.observations, residuals, self.slopes):
-            nucleus = self.blocks[o.block[0]].nucleus[o.label]
             for i in sorted(set(o.block)):
                 keep = o.block == i
                 b = self.blocks[i]
+                nucleus = b.nucleus[o.label]
+                t = typical[(b.dataset, o.label)]
                 pH = self.x[o.ph_index[keep]]
                 grid = np.linspace(pH.min(), pH.max(), 200)
                 steepest = np.max(np.abs(self.curve(o.label, grid, b.temperature, b.ionic_strength, slope=True)))
                 for s, r, gi, ph in zip(o.spectrum[keep], res[keep], g[keep], pH):
                     sensitive = abs(gi) >= settings.SENSITIVE_FRACTION * steepest
-                    dpH = r / gi if sensitive else np.nan
-                    outlier = (sensitive and abs(dpH) > settings.OUTLIER_PH) or \
-                              abs(r) > settings.OUTLIER_SCALE * typical[nucleus]
-                    records.append(dict(block=i, sample=b.samples[s], label=o.label, nucleus=nucleus,
-                                        pH=float(ph), residual=float(r), dpH=float(dpH),
-                                        typical=typical[nucleus], outlier=bool(outlier)))
+                    dpH = r / gi if sensitive else float("nan")
+                    outlier = abs(r) > settings.OUTLIER_SCALE * t and (not sensitive or abs(dpH) > settings.OUTLIER_PH)
+                    records.append(dict(block=i, dataset=b.dataset, sample=b.samples[s], label=o.label,
+                                        nucleus=nucleus, pH=float(ph), residual=float(r), dpH=float(dpH),
+                                        typical=t, outlier=bool(outlier)))
         return records
 
     def restraint_dominated(self):

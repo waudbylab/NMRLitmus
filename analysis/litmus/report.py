@@ -7,14 +7,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
-
 from . import settings
+from .model import apparent_pka
 
 COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 OUTLIER = "#ec4647"
-# diverging: blue (peak implies lower pH) - white - orange (peak implies higher pH)
-DISCREPANCY = LinearSegmentedColormap.from_list("discrepancy", ["#1757ac", "#84b9f3", "#f7f7f7", "#f7a77d", "#c2461a"])
 
 
 def _style(ax):
@@ -48,88 +45,77 @@ def _ranges(samples):
     return ", ".join(out)
 
 
-CONSISTENCY_PLOT = "consistency.png"
+def buffer_keys(calibration):
+    return sorted({o.label.split("_")[1] for o in calibration.observations}, key=str.lower)
 
 
-def discrepancy_plot_name(block):
-    return f"plots/check-{block.dataset}-{block.temperature:g}K-{block.ionic_strength:g}M.png"
+def outlier_section(key, calibration, points):
+    """Markdown: table of possible outliers of one buffer, and the lines that would
+    exclude them, grouped by dataset and block."""
+    cal = calibration
+    mine = [p for p in points if p["outlier"] and p["label"].split("_")[1] == key]
+    if not mine:
+        return ["No possible outliers.", ""]
+    flagged_in_spectrum = {}
+    for p in points:
+        if p["outlier"]:
+            flagged_in_spectrum.setdefault((p["block"], p["sample"]), set()).add(p["label"].split("_")[1])
+    mine.sort(key=lambda p: (p["dataset"], cal.blocks[p["block"]].temperature,
+                             cal.blocks[p["block"]].ionic_strength, p["label"], p["sample"]))
+    lines = ["| dataset | T (K) | I (M) | sample | peak | pH | residual (ppb) | × typical | pH discrepancy | other buffers flagged in this sample |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for p in mine:
+        b = cal.blocks[p["block"]]
+        others = sorted(flagged_in_spectrum[(p["block"], p["sample"])] - {key})
+        dpH = f"{p['dpH']:+.3f}" if np.isfinite(p["dpH"]) else ""
+        lines.append(f"| {p['dataset']} | {b.temperature:g} | {b.ionic_strength:g} | {p['sample']} | {p['label']} | "
+                     f"{p['pH']:.2f} | {1000 * p['residual']:+.1f} | {abs(p['residual']) / p['typical']:.0f} | {dpH} | "
+                     f"{', '.join(others)} |")
+    lines.append("")
+
+    # exclusion lines, grouped by dataset and block
+    snippet = []
+    groups = {}
+    for p in mine:
+        groups.setdefault((p["dataset"], p["block"]), {}).setdefault(p["label"], []).append(p["sample"])
+    for (dataset, i), by_label in groups.items():
+        b = cal.blocks[i]
+        snippet.append(f"# data/datasets/{dataset}/dataset.toml, block {b.temperature:g} K, {b.ionic_strength:g} M")
+        for label, samples in sorted(by_label.items()):
+            snippet.append(f'  {{ label = "{label}", samples = {sorted(samples)}, reason = "..." }},')
+    lines += ["<details><summary>Lines to exclude these points (only after checking the spectra)</summary>", "",
+              "Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.", "",
+              "```toml"] + snippet + ["```", "", "</details>", ""]
+    return lines
 
 
-def removal_plot_name(block):
-    return f"plots/removal-{block.dataset}-{block.temperature:g}K-{block.ionic_strength:g}M.png"
-
-
-# ---------------------------------------------------------------------------
-# Summary
-# ---------------------------------------------------------------------------
-
-def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
+def summary(solvent, calibration, warnings, plots_by_buffer, ph_plots):
     """Markdown summary: short text, the figures carry the detail."""
     cal = calibration
     points = cal.points()
-    several = len(cal.blocks) > 1
     lines = [f"# Calibration: {solvent}", "",
              f"Anchor: {cal.anchor.buffer} pKa {cal.anchor.site} (source: {cal.anchor.source or 'not given'}).", ""]
 
-    # -- blocks -----------------------------------------------------------------
-    lines += ["## Blocks", "", "| block | anchored | shifts | outliers | median pH discrepancy |", "|---|---|---|---|---|"]
+    lines += ["## Blocks", "", "| block | shifts | possible outliers | median pH discrepancy |", "|---|---|---|---|"]
     for i, b in enumerate(cal.blocks):
         mine = [p for p in points if p["block"] == i]
-        lines.append(f"| {b.name} | {'yes' if i in cal.anchor_values else 'no'} | {len(mine)} | "
-                     f"{sum(p['outlier'] for p in mine)} | {_median_abs([p['dpH'] for p in mine]):.3f} |")
-    lines += ["", "pH discrepancy: how far, in pH units, a peak disagrees with its sample's fitted pH "
-              f"(residual ÷ dδ/dpH). Outlier: pH discrepancy above {settings.OUTLIER_PH}, or residual "
-              f"above {settings.OUTLIER_SCALE:g}x the typical residual of that nucleus.", ""]
-    if several:
-        lines += [f"![consistency](plots/{CONSISTENCY_PLOT})", "",
-                  "Each block fitted alone, compared with the joint fit. Points far from zero with small error "
-                  "bars mean the block disagrees with the others; large error bars at the ends of the pH range "
-                  "mean the block alone cannot fix the pH there.", ""]
-
-    # -- checks ----------------------------------------------------------------
-    lines += ["## Checks", ""]
-    for d in diagnoses:
-        b = d.block
-        lines += [f"### {b.name}", "", f"![check]({discrepancy_plot_name(b)})", ""]
-        if d.trials:
-            lines += [f"![removal]({removal_plot_name(b)})", ""]
-        entries = []
-        if d.recommended:
-            lines.append(f"**Check {d.recommended} first.** It is the only peak whose removal clearly improves the "
-                         "others, so outliers in other peaks may just be its side effects. Fix it, then re-run.")
-            if d.transition:
-                entries.append(f'  {{ label = "{d.recommended}", samples = {d.transition}, reason = "..." }},'
-                               f'  # transition only, samples {_ranges(d.transition)}')
-                entries.append(f'  # {{ label = "{d.recommended}", reason = "..." }},  # or the whole peak')
-            else:
-                entries.append(f'  {{ label = "{d.recommended}", reason = "..." }},')
-        elif d.samples or d.points:
-            lines.append("No single peak stands out. Outlying points are ringed in the figure; check them "
-                         "in the spectra.")
-            for sample, _ in d.samples:
-                entries.append(f'  # {{ sample = {sample}, reason = "..." }},  # peaks of several buffers outlying')
-            by_label = {}
-            for p in d.points:
-                by_label.setdefault(p["label"], []).append(p["sample"])
-            for label, samples in sorted(by_label.items()):
-                entries.append(f'  # {{ label = "{label}", samples = {sorted(samples)}, reason = "..." }},')
-        else:
-            lines.append("No problems found.")
-        lines.append("")
-        if entries:
-            lines += [f"To exclude, add to this block in `data/datasets/{b.dataset}/dataset.toml` "
-                      "(uncomment what you have checked, and give the reason):", "",
-                      "```toml", "exclude = ["] + entries + ["]", "```", ""]
+        lines.append(f"| {b.name} | {len(mine)} | {sum(p['outlier'] for p in mine)} | "
+                     f"{_median_abs([p['dpH'] for p in mine]):.3f} |")
+    lines += ["", f"Possible outlier: a residual more than {settings.OUTLIER_SCALE:g} times the typical residual of "
+              f"that peak in its dataset and, where the peak is pH-sensitive, a pH discrepancy above "
+              f"{settings.OUTLIER_PH}. pH discrepancy: residual ÷ dδ/dpH, how far in pH units a peak disagrees "
+              "with its sample's fitted pH. If several buffers are flagged in the same sample, the sample, not the "
+              "peaks, is the likely problem.", ""]
+    lines += [f"![{Path(p).stem}](plots/{Path(p).name})" for p in ph_plots] + [""]
 
     if warnings:
         lines += ["## Warnings", ""] + [f"- {w}" for w in warnings] + [""]
 
-    # -- parameters ------------------------------------------------------------------
     lines += ["## pKa parameters", "",
               "| buffer | site | pKa0 (T0, I = 0) | dH (kJ/mol) | dCp (kJ/mol/K) | b (1/M) | |",
               "|---|---|---|---|---|---|---|"]
     poor = {(k, s) for k, s, _ in cal.restraint_dominated()}
-    for k in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
+    for k in buffer_keys(cal):
         for site in range(1, cal.buffers[k].nsites + 1):
             if k == cal.anchor.buffer and site == cal.anchor.site:
                 lines.append(f"| {k} | {site} | anchor | | | | |")
@@ -139,11 +125,13 @@ def summary(solvent, calibration, block_fits, diagnoses, warnings, plots):
                          + f" | {note} |")
     lines += ["", f"T0 = {settings.T0} K. Uncertainties use the observed scatter of the residuals.", ""]
 
-    if plots:
-        caption = "Points: observed shifts at the fitted pH; outliers in red. Lines: fit."
-        if several:
-            caption = "Points: observed shifts at the joint-fit pH; outliers in red. Solid: joint fit. Dashed: each block alone."
-        lines += ["## Plots", "", caption, ""] + [f"![{Path(p).stem}](plots/{Path(p).name})" for p in plots] + [""]
+    lines += ["## Buffers", ""]
+    for k in buffer_keys(cal):
+        lines += [f"### {cal.buffers[k].name} ({k})", ""]
+        lines += [f"![{Path(p).stem}](plots/{Path(p).name})" for p in plots_by_buffer.get(k, [])] + [""]
+        lines += outlier_section(k, cal, points)
+    lines += ["Curves: points are observed shifts at their fitted pH, possible outliers in red; lines are the fit. "
+              "pKa and limiting-shift plots: points are each block fitted on its own, lines the joint fit.", ""]
     return "\n".join(lines)
 
 
@@ -161,74 +149,6 @@ def points_file(path, calibration):
 # Plots
 # ---------------------------------------------------------------------------
 
-def plot_discrepancy(path, fit, block):
-    """Map of pH discrepancies for one block: one row per peak, one column per
-    sample. Colour: pH implied by that peak minus the sample's fitted pH. Grey:
-    the peak is not pH-sensitive there. Ringed: outlier."""
-    b = fit.blocks[block]
-    pts = [p for p in fit.points() if p["block"] == block]
-    labels = sorted({p["label"] for p in pts}, key=lambda l: (l.split("_")[1].lower(), l))
-    samples = b.samples
-    grid = np.full((len(labels), len(samples)), np.nan)
-    insensitive = np.zeros_like(grid, dtype=bool)
-    rows, cols = {l: r for r, l in enumerate(labels)}, {s: c for c, s in enumerate(samples)}
-    for p in pts:
-        r, c = rows[p["label"]], cols[p["sample"]]
-        grid[r, c] = p["dpH"]
-        insensitive[r, c] = not np.isfinite(p["dpH"])
-
-    limit = 0.1
-    norm = matplotlib.colors.Normalize(-limit, limit)
-    image = np.ones((len(labels), len(samples), 4))                       # white: no shift
-    image[insensitive] = matplotlib.colors.to_rgba("#d4d4d4")             # grey: not pH-sensitive
-    sensitive = np.isfinite(grid)
-    image[sensitive] = DISCREPANCY(norm(np.clip(grid[sensitive], -limit, limit)))
-    fig, ax = plt.subplots(figsize=(0.26 * len(samples) + 2.8, 0.24 * len(labels) + 1.6))
-    ax.imshow(image, aspect="auto", interpolation="nearest")
-    for p in pts:
-        if p["outlier"]:
-            ax.plot(cols[p["sample"]], rows[p["label"]], "o", ms=7, mfc="none", mec="black", mew=1.2)
-    ax.set_yticks(range(len(labels)), labels, fontsize=7)
-    ax.set_xticks(range(len(samples)), samples, fontsize=7)
-    ax.set_xlabel("sample", fontsize=8)
-    ax.tick_params(length=0)
-    for side in ax.spines.values():
-        side.set_visible(False)
-    bar = fig.colorbar(matplotlib.cm.ScalarMappable(norm, DISCREPANCY), ax=ax, fraction=0.03, pad=0.02, extend="both")
-    bar.set_label("pH from this peak − fitted pH", fontsize=8)
-    bar.ax.tick_params(labelsize=7)
-    ax.set_title(f"{b.name}   (grey: not pH-sensitive; white: no peak; ringed: outlier)", fontsize=9, loc="left")
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
-def plot_removal(path, diagnosis):
-    """One bar per peak: how much better the other peaks agree when this peak is
-    removed and the block refitted (fall in their mean pH discrepancy, %).
-
-    A single clear bar means that peak drags the pH scale or a shared pKa, and
-    outliers in other peaks may only be side effects of it."""
-    d = diagnosis
-    if not d.trials:
-        return
-    trials = sorted(d.trials, key=lambda t: 1 - t[2] / t[1])
-    labels = [t[0] for t in trials]
-    gain = [100 * (1 - t[2] / t[1]) for t in trials]
-    colours = [COLOURS[1] if l == d.recommended else (COLOURS[0] if g > 0 else "#bbbbbb")
-               for l, g in zip(labels, gain)]
-    fig, ax = plt.subplots(figsize=(6, 0.22 * len(labels) + 1.3))
-    ax.barh(labels, gain, color=colours, height=0.7)
-    ax.axvline(0, color="#555", lw=0.8)
-    ax.set_xlabel("improvement in the other peaks when this peak is removed (%)", fontsize=8)
-    ax.set_title(f"{d.block.name}: which peak is distorting the others?", fontsize=9, loc="left")
-    _style(ax)
-    ax.tick_params(axis="y", labelsize=7)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
 def _temperature_colours(blocks):
     """One colour per temperature, cool to warm (sequential, no red, which marks outliers)."""
     temps = sorted({b.temperature for b in blocks})
@@ -236,11 +156,10 @@ def _temperature_colours(blocks):
     return {t: ramp(0.85 * n / max(1, len(temps) - 1)) for n, t in enumerate(temps)}
 
 
-def plot_buffer(path, key, calibration, block_fits):
+def plot_buffer(path, key, calibration):
     """Shifts against pH for every resonance of a buffer (columns). One row of
     curves per ionic strength, coloured by temperature, and residuals (ppb) for
-    all blocks in the bottom row. Outliers are drawn in red. With several
-    blocks, dashed lines show each block fitted alone."""
+    all blocks in the bottom row. Possible outliers are drawn in red."""
     cal = calibration
     obs = [o for o in cal.observations if o.label.split("_")[1] == key]
     if not obs:
@@ -268,8 +187,6 @@ def plot_buffer(path, key, calibration, block_fits):
             top.plot(pH[~bad], o.value[keep][~bad], "o", ms=3, color=colour)
             top.plot(pH[bad], o.value[keep][bad], "o", ms=4.5, color=OUTLIER)
             top.plot(grid, cal.curve(o.label, grid, b.temperature, b.ionic_strength), "-", lw=1.2, color=colour)
-            if several:
-                top.plot(grid, block_fits[i].curve(o.label, grid, b.temperature, b.ionic_strength), "--", lw=0.9, color=colour)
             bottom.plot(pH[~bad], res[~bad], "o", ms=2.5, color=colour)
             bottom.plot(pH[bad], res[bad], "o", ms=4, color=OUTLIER)
         bottom.axhline(0, color="#999", lw=0.8)
@@ -290,71 +207,130 @@ def plot_buffer(path, key, calibration, block_fits):
     plt.close(fig)
 
 
+def _site_terms(fit, key, site):
+    """(pKa0, dH, dCp, b) of a fitted site, missing terms as 0."""
+    return [(fit.term((t, key, site)) or (0.0, 0.0))[0] for t in ("pKa0", "dH", "dCp", "b")]
+
+
+def _block_points(calibration, block_fits, value_err):
+    """[(block, value, err)] from each block fitted alone; value_err(block_fit) -> (v, e) or None."""
+    out = []
+    for b, f in zip(calibration.blocks, block_fits):
+        ve = value_err(f, b)
+        if ve is not None:
+            out.append((b, ve[0], ve[1]))
+    return out
+
+
 def plot_pka(path, key, calibration, block_fits):
-    """Apparent pKa of each site against temperature: points from each block
-    fitted alone (with uncertainties), lines from the joint fit, coloured by
-    ionic strength. Shows whether the fitted T and I dependence describes the
-    blocks. Only drawn when there are several blocks."""
+    """Apparent pKa of each site (rows) against temperature (left, one colour per
+    ionic strength) and against ionic strength (right, one colour per
+    temperature). Points: each block fitted alone; lines: joint fit. Dashed, on
+    the right: the joint fit without the empirical b term (Davies only)."""
     cal = calibration
     buf = cal.buffers[key]
+    temps = sorted({b.temperature for b in cal.blocks})
     strengths = sorted({b.ionic_strength for b in cal.blocks})
-    temps = [b.temperature for b in cal.blocks]
-    grid = np.linspace(min(temps) - 3, max(temps) + 3, 100)
+    T_grid = np.linspace(min(temps) - 3, max(temps) + 3, 100)
+    I_grid = np.linspace(0, max(strengths) * 1.05, 100)
+    t_colour = _temperature_colours(cal.blocks)
+    i_colour = {I: COLOURS[n % 7] for n, I in enumerate(strengths)}
     poor = {(k, s) for k, s, _ in cal.restraint_dominated()}
-    fig, axes = plt.subplots(1, buf.nsites, figsize=(3.4 * buf.nsites, 3.2), squeeze=False)
-    for site, ax in zip(range(1, buf.nsites + 1), axes[0]):
+    fig, axes = plt.subplots(buf.nsites, 2, figsize=(7.6, 3.0 * buf.nsites), squeeze=False)
+    for row, site in enumerate(range(1, buf.nsites + 1)):
         anchored = key == cal.anchor.buffer and site == cal.anchor.site
-        for n, I in enumerate(strengths):
-            colour = COLOURS[n % 7]
-            ax.plot(grid, [cal.site_pka(key, site, T, I) for T in grid], "-", lw=1.2, color=colour, label=f"{I:g} M")
-            if anchored:
-                continue
-            for i, b in enumerate(cal.blocks):
-                f = block_fits[i]
-                if b.ionic_strength != I or ("pKa0", key, site) not in f.parameters.index:
-                    continue
-                if not any(l.split("_")[1] == key for l in b.shifts):
-                    continue
-                ax.errorbar(b.temperature, f.site_pka(key, site, b.temperature, I),
-                            yerr=f.term(("pKa0", key, site))[1], fmt="o", ms=3.5, lw=0.8, color=colour)
+        left, right = axes[row]
+        if anchored:
+            curve = lambda T, I: cal.anchor.pka(T, I)[0]
+            davies = None
+        else:
+            pka0, dH, dCp, b = _site_terms(cal, key, site)
+            z = buf.site_charge(site)
+            curve = lambda T, I: apparent_pka(pka0, dH, dCp, b, z, T, I, settings.T0)
+            davies = lambda T, I: apparent_pka(pka0, dH, dCp, 0.0, z, T, I, settings.T0)
+
+        def alone(f, blk):
+            if anchored or ("pKa0", key, site) not in f.parameters.index:
+                return None
+            if not any(l.split("_")[1] == key for l in blk.shifts):
+                return None
+            return f.site_pka(key, site, blk.temperature, blk.ionic_strength), f.term(("pKa0", key, site))[1]
+        pts = _block_points(cal, block_fits, alone)
+
+        for I in strengths:
+            left.plot(T_grid, [curve(T, I) for T in T_grid], "-", lw=1.2, color=i_colour[I], label=f"{I:g} M")
+        for blk, v, e in pts:
+            left.errorbar(blk.temperature, v, yerr=e, fmt="o", ms=3.5, lw=0.8, color=i_colour[blk.ionic_strength])
+        for T in temps:
+            right.plot(I_grid, [curve(T, I) for I in I_grid], "-", lw=1.2, color=t_colour[T], label=f"{T:g} K")
+            if davies is not None:
+                right.plot(I_grid, [davies(T, I) for I in I_grid], "--", lw=0.8, color=t_colour[T])
+        for blk, v, e in pts:
+            right.errorbar(blk.ionic_strength, v, yerr=e, fmt="o", ms=3.5, lw=0.8, color=t_colour[blk.temperature])
+
         note = " (anchor table)" if anchored else " (poorly determined by data)" if (key, site) in poor else ""
-        ax.set_title(f"site {site}{note}", fontsize=9)
-        ax.set_xlabel("T (K)", fontsize=8)
-        ax.set_ylabel("apparent pKa", fontsize=8)
-        _style(ax)
+        left.set_title(f"site {site}{note}: against T", fontsize=9)
+        right.set_title(f"site {site}: against I", fontsize=9)
+        left.set_xlabel("T (K)", fontsize=8)
+        right.set_xlabel("ionic strength (M)", fontsize=8)
+        left.set_ylabel("apparent pKa", fontsize=8)
+        for ax in (left, right):
+            _style(ax)
     axes[0, 0].legend(fontsize=7, frameon=False)
-    fig.suptitle(f"{buf.name}: points, each block alone; lines, joint fit", fontsize=10)
+    if not (key == cal.anchor.buffer and buf.nsites == 1):
+        axes[0, 1].plot([], [], "--", color="#777", lw=0.8, label="without b")
+    axes[0, 1].legend(fontsize=7, frameon=False, loc="best")
+    fig.suptitle(f"{buf.name}: pKa. Points, each block alone; lines, joint fit", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
-def plot_consistency(path, calibration, block_fits):
-    """For each block: its pH fitted alone minus its pH in the joint fit, against
-    the joint-fit pH. One panel per block, rows by ionic strength, columns by
-    temperature. Error bars: uncertainty of the block-alone pH."""
+def plot_shifts(path, key, calibration, block_fits):
+    """Limiting shifts against ionic strength: one row per resonance, one column
+    per ionisation state, coloured by temperature. Shown as the change from the
+    joint fit's value at T0 and I = 0 (ppb). Points: each block fitted alone
+    (omitted where that block barely reaches the state); lines: joint fit."""
     cal = calibration
+    buf = cal.buffers[key]
+    labels = sorted({o.label for o in cal.observations if o.label.split("_")[1] == key})
     temps = sorted({b.temperature for b in cal.blocks})
     strengths = sorted({b.ionic_strength for b in cal.blocks})
-    fig, axes = plt.subplots(len(strengths), len(temps), figsize=(2.6 * len(temps) + 0.6, 2.0 * len(strengths) + 0.8),
-                             squeeze=False, sharex=True, sharey=True)
-    for i, b in enumerate(cal.blocks):
-        ax = axes[strengths.index(b.ionic_strength), temps.index(b.temperature)]
-        both = [(cal.pH(i, s), block_fits[i].pH(0, s)) for s in range(len(b.samples))]
-        both = [(joint, own) for joint, own in both if joint is not None and own is not None]
-        x = np.array([j[0] for j, _ in both])
-        y = np.array([o[0] - j[0] for j, o in both])
-        e = np.array([o[1] for _, o in both])
-        ax.axhline(0, color="#999", lw=0.8)
-        ax.errorbar(x, np.clip(y, -0.5, 0.5), yerr=np.minimum(e, 1), fmt="o", ms=3, lw=0.8, color=COLOURS[0])
-        ax.set_title(f"{b.temperature:g} K, {b.ionic_strength:g} M", fontsize=8)
-        _style(ax)
-    for ax in axes[:, 0]:
-        ax.set_ylabel("alone − joint", fontsize=8)
-    for ax in axes[-1, :]:
-        ax.set_xlabel("joint-fit pH", fontsize=8)
-    axes[0, 0].set_ylim(-0.5, 0.5)
-    fig.suptitle("pH from each block alone minus joint fit (clipped at ±0.5)", fontsize=10)
+    I_grid = np.linspace(0, max(strengths) * 1.05, 50)
+    t_colour = _temperature_colours(cal.blocks)
+    states = buf.nsites + 1
+    fig, axes = plt.subplots(len(labels), states, figsize=(2.7 * states + 0.6, 2.3 * len(labels) + 0.6),
+                             squeeze=False, sharex=True)
+    for r, label in enumerate(labels):
+        for j in range(states):
+            ax = axes[r, j]
+            d0 = cal.term(("delta0", label, j))[0]
+            aT = (cal.term(("aT", label, j)) or (0.0, 0.0))[0]
+            aI = (cal.term(("aI", label, j)) or (0.0, 0.0))[0]
+            for T in temps:
+                ax.plot(I_grid, 1000 * (aT * (T - settings.T0) + aI * I_grid), "-", lw=1.2, color=t_colour[T])
+            errs = []
+            for blk, f in zip(cal.blocks, block_fits):
+                term = f.term(("delta0", label, j)) if label in blk.shifts else None
+                if term is not None:
+                    errs.append((blk, 1000 * (term[0] - d0), 1000 * term[1]))
+            if errs:
+                typical = np.median([e for _, _, e in errs])
+                for blk, v, e in errs:
+                    if e <= max(5 * typical, 2.0):
+                        ax.errorbar(blk.ionic_strength, v, yerr=e, fmt="o", ms=3, lw=0.8, color=t_colour[blk.temperature])
+            ax.axhline(0, color="#ccc", lw=0.6)
+            if r == 0:
+                ax.set_title(f"state {j}", fontsize=9)
+            if j == 0:
+                ax.set_ylabel(f"{label}\nΔδ (ppb)", fontsize=8)
+            if r == len(labels) - 1:
+                ax.set_xlabel("ionic strength (M)", fontsize=8)
+            _style(ax)
+    for T, colour in t_colour.items():
+        axes[0, 0].plot([], [], "-", color=colour, label=f"{T:g} K")
+    axes[0, 0].legend(fontsize=7, frameon=False)
+    fig.suptitle(f"{buf.name}: limiting shifts, change from T0 and I = 0. State 0 is the most protonated.", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
