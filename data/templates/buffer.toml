@@ -1,5 +1,7 @@
 # Template for data/buffers/<key>.toml. The file name (<key>) is the middle part
-# of every peak label of this buffer: H_<key>_1, F_<key>_1, ...
+# of every peak label of this buffer: <element>_<key>_<atom name>. Atom names
+# come from the compound's PDB Chemical Component Dictionary entry (see
+# CONTRIBUTING.md, section 2).
 
 name = "MOPS"                                 # full name
 smiles = "OS(=O)(=O)CCCN1CCOCC1"              # structure (any valid SMILES)
@@ -9,6 +11,6 @@ rough_pKa_err = [0.5]                         # optional: how far off each might
 notes = ""
 
 [resonances]
-# Every peak of this buffer that appears in the data, with its nucleus and what it is.
-H_MOPS_1 = { nucleus = "1H", description = "NCH2 (ring)" }
-H_MOPS_2 = { nucleus = "1H", description = "OCH2 (ring)" }
+# Every peak of this buffer that appears in the data, with its nucleus and a
+# description of which atoms it is. Replace ATOMS with the agreed atom names.
+H_MOPS_ATOMS = { nucleus = "1H", description = "ring NCH2 protons, next to the nitrogen" }

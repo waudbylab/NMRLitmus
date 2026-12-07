@@ -15,12 +15,13 @@ report is clean, Chris reviews and accepts ("merges") it.
 Contents:
 
 1. [One-off setup](#1-one-off-setup)
-2. [Prepare your data](#2-prepare-your-data)
-3. [Describe your dataset: dataset.toml](#3-describe-your-dataset-datasettoml)
-4. [Send it to GitHub](#4-send-it-to-github)
-5. [Read the report and fix problems](#5-read-the-report-and-fix-problems)
-6. [The phosphate anchor table](#6-the-phosphate-anchor-table)
-7. [Checklist](#7-checklist)
+2. [Buffers and atom names (agree these first)](#2-buffers-and-atom-names-agree-these-first)
+3. [Prepare your data](#3-prepare-your-data)
+4. [Describe your dataset: dataset.toml](#4-describe-your-dataset-datasettoml)
+5. [Send it to GitHub](#5-send-it-to-github)
+6. [Read the report and fix problems](#6-read-the-report-and-fix-problems)
+7. [The phosphate anchor table](#7-the-phosphate-anchor-table)
+8. [Checklist](#8-checklist)
 
 ---
 
@@ -49,7 +50,65 @@ Contents:
 You now have your own working copy. Nothing you do on your branch affects
 anyone else until it is merged.
 
-## 2. Prepare your data
+## 2. Buffers and atom names (agree these first)
+
+Every peak in the data has a label saying which buffer and which atom(s) it
+comes from, and every label is defined, with a description, in that buffer's
+file in `data/buffers/`. These labels go into the published calibration and
+into any deposition of the data, so they must name atoms, not just number
+peaks.
+
+**This is a change from before.** Most existing buffer files still use numbered
+labels such as `H_imid_1` and `F_TFP_2`, and several have no description at
+all. Those are not acceptable for deposition. Before either of you submits
+data, the labels of every buffer you use must be replaced with atom names, and
+every resonance must have a description.
+
+**Agree the names between you.** The buffer files are shared: the H₂O and D₂O
+datasets use the same file for each buffer, and so the same labels. So the two
+of you should agree every label together, put them in the buffer files, and
+send that as one pull request (section 5), before your data pull requests. If
+the same atom ends up with different names in H₂O and D₂O, the two datasets
+can't be compared.
+
+**Use the buffers that are already there.** Look in `data/buffers/` before
+making a new file. If a buffer exists, use its file (and its key, the middle
+part of its labels) and rename its labels; don't make a second file for the
+same compound. Make a new file (from `data/templates/buffer.toml`) only for a
+buffer that isn't there.
+
+**How to name a peak.** A label has three parts separated by underscores:
+
+  `<element>_<buffer key>_<atom name>`
+
+* `<element>` is `H`, `F`, `P`, `C` or `N`, matching the nucleus.
+* `<buffer key>` is the buffer's file name: `imid`, `TFP`, `tris`, ...
+* `<atom name>` is the name of the atom the peak belongs to, taken from the
+  compound's entry in the PDB Chemical Component Dictionary (search for the
+  compound at <https://www.rcsb.org>; the atom names are listed on its ligand
+  page). These are the names the BMRB uses. For a compound with no entry, use
+  IUPAC numbering. Use letters and digits only: no spaces, slashes or hyphens.
+* Where several equivalent atoms give one peak (a methyl group, symmetric
+  CH₂ groups, ring positions averaged by fast exchange), agree one way of
+  naming the group, for example joining the atom names (`H_imid_H4H5`,
+  `F_TFP_F2F6`), and use it for every buffer.
+
+For example, imidazole's two peaks would become `H_imid_H2` and
+`H_imid_H4H5`, and TFP's `F_TFP_F4`, `F_TFP_F2F6` and `H_TFP_H3H5`, with the
+atom names checked against the dictionary entries.
+
+**Describe every peak.** The `description` says, in words, which atoms they
+are, e.g. `"H4 and H5 (ring CH), averaged by tautomer exchange"` or
+`"CH2 groups adjacent to the sulfonate"`. Someone reading the file must be
+able to find the peak in a spectrum without asking you.
+
+**Renaming changes existing data.** The 2025 datasets in `data/datasets/` use
+the current labels, so the column headings of their `referencedshifts.csv`
+files have to be renamed to match, in the same pull request; otherwise the
+check fails. Say in the pull request which labels you renamed, and ask Chris
+if you're unsure.
+
+## 3. Prepare your data
 
 ### How the data are organised
 
@@ -73,19 +132,13 @@ in tube order. Each run gives an output folder; the calibration reads
    calibration checks the header lines of `referencedshifts.csv` for this, so
    use the referencing options in peaktrack rather than shifting values
    afterwards.
-2. **Peak names.** Each tracked peak must be named with its label from
-   `data/buffers/`. For example imidazole's peaks are `H_imid_1` (H2) and
-   `H_imid_2` (H4/H5); open `data/buffers/imid.toml` to see them. The labels
-   and what each one is are listed in every buffer file. If you named peaks
-   differently, rename the column headings in the header row of
-   `referencedshifts.csv` (e.g. `H_imid_1 (ppm)`); change only the names, never
-   the numbers. Multiplet lines can be tracked separately as `H_x_1[1]`,
-   `H_x_1[2]`, ...; they are averaged.
-3. **A buffer that isn't there yet** needs a buffer file. Copy
-   `data/templates/buffer.toml` to `data/buffers/<key>.toml` and fill it in.
-   The key is the middle part of its labels: `data/buffers/MOPS.toml` holds
-   `H_MOPS_1`, `H_MOPS_2`, ...
-4. **Missing peaks** (overlapped, too broad) should be `NA`, not left out or set
+2. **Peak names.** Name each tracked peak with its label as agreed in section
+   2 and written in the buffer file, e.g. `H_imid_H2`. If you named peaks
+   differently in peaktrack, rename the column headings in the header row of
+   `referencedshifts.csv` (e.g. `H_imid_H2 (ppm)`); change only the names,
+   never the numbers. Multiplet lines can be tracked separately as
+   `H_imid_H2[1]`, `H_imid_H2[2]`, ...; they are averaged.
+3. **Missing peaks** (overlapped, too broad) should be `NA`, not left out or set
    to 0.
 
 ### Folders
@@ -108,7 +161,7 @@ data/datasets/2026-h2o/
 
 Look at `data/datasets/2025-mitala-h2o/` for a complete example.
 
-## 3. Describe your dataset: dataset.toml
+## 4. Describe your dataset: dataset.toml
 
 Copy `data/templates/dataset.toml` into your dataset folder and fill it in. Each
 line is explained in the template. The important points:
@@ -127,7 +180,7 @@ line is explained in the template. The important points:
   Electrode readings are used only for comparison plots, never in the fit, so
   just record them carefully, with the meter temperature in `pH_calibration`.
 
-## 4. Send it to GitHub
+## 5. Send it to GitHub
 
 1. **Commit.** GitHub Desktop lists all your new files on the left. At the
    bottom left, write a short summary such as `Add 2026 H2O dataset` and click
@@ -142,7 +195,7 @@ line is explained in the template. The important points:
 From now on, every time you commit and push to your branch, the pull request
 updates and the calibration is refitted.
 
-## 5. Read the report and fix problems
+## 6. Read the report and fix problems
 
 After a few minutes the checks at the bottom of the pull request finish.
 
@@ -190,7 +243,7 @@ Rules: never change shift values by hand; re-pick if picking was wrong;
 exclude only what you have checked; always give a reason. Excluded points stay
 in the data, so the decision can be revisited.
 
-## 6. The phosphate anchor table
+## 7. The phosphate anchor table
 
 NMR shifts alone only give pH *differences* between indicators. The absolute
 scale comes from one reference, the second pKa of phosphate, given as a table
@@ -274,11 +327,13 @@ pull request:
 
 The report on that pull request shows how every pKa in the calibration moves.
 
-## 7. Checklist
+## 8. Checklist
 
 Before asking Chris to review:
 
 - [ ] The pull request is against `calibration-v2`.
+- [ ] Every peak label names its atom(s), as agreed between you, and every
+      resonance in the buffer files you use has a description.
 - [ ] The check passes (green tick).
 - [ ] Every block has a calibrated temperature and the agreed ionic strength.
 - [ ] `samples` numbers tubes consistently across temperatures, and on across
