@@ -416,3 +416,28 @@ sub {
   color: var(--color-text-secondary);
   margin-top: 0.15rem;
 }
+
+/* Phones: match the app's front page (one scrolling line of links, compact header) */
+@media (max-width: 600px) {
+  .page-container { padding: var(--spacing-sm); }
+
+  .app-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    white-space: nowrap;
+    font-size: var(--font-size-sm);
+    scrollbar-width: none;
+  }
+  .app-nav::-webkit-scrollbar { display: none; }
+  .nav-right { margin-left: 0; gap: var(--spacing-md); }
+
+  .app-header { padding: var(--spacing-md); margin-bottom: var(--spacing-md); }
+  .app-header h1 { font-size: var(--font-size-xl); }
+  .app-header .subtitle { font-size: var(--font-size-sm); }
+
+  section { padding: var(--spacing-md); }
+  main h1 { font-size: var(--font-size-xl); }
+}

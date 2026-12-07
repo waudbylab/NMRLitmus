@@ -483,7 +483,7 @@ _PAGE = """<!DOCTYPE html>
 <style>
   main {{ max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }}
   main img {{ max-width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }}
-  main table {{ border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; }}
+  main table {{ border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; display: block; overflow-x: auto; }}
   main th, main td {{ border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: left; }}
   main pre {{ background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }}
   .build {{ color: #666; font-size: 0.85rem; }}

@@ -42,8 +42,9 @@
     <h3>pH-Dependent Chemical Shifts</h3>
 
     <p>
-      The observed chemical shift of a buffer resonance depends on the population-weighted average
-      of the limiting chemical shifts for each ionisation state:
+      Protonation and deprotonation are fast on the NMR timescale, so the observed chemical shift of a
+      buffer resonance is the population-weighted average of the limiting chemical shifts of its
+      ionisation states:
     </p>
 
     <div class="equation">
@@ -68,15 +69,16 @@
     </div>
 
     <p>
-      With several pKa values, state \(j\) (number of protons lost) has population
-      \(f_j \propto 10^{\sum_{k \le j} (\mathrm{pH} - \mathrm{p}K_k)}\).
+      With several pKa values, state \(j\) (the number of protons lost, so state 0 is the most
+      protonated) has population \(f_j \propto 10^{\sum_{k \le j} (\mathrm{pH} - \mathrm{p}K_k)}\).
     </p>
 
     <h3>Temperature and ionic strength</h3>
 
     <p>
-      pH is the operational (electrode) scale, so each pKa is a mixed constant. Its value at temperature
-      \(T\) and ionic strength \(I\) is
+      pH here is \(-\log a_{\mathrm{H^+}}\), on the scale fixed by the phosphate anchor (below), while the
+      buffer species enter as concentrations; each pKa is therefore a mixed constant. Its value at
+      temperature \(T\) and ionic strength \(I\) (in mol/L, taken as constant through a titration series) is
     </p>
 
     <div class="equation">
@@ -92,13 +94,16 @@
     <p>
       where \(\mathrm{p}K_0\) is the value at \(T_0 = 298.15\) K and \(I = 0\), \(z\) is the charge of the
       protonated form, \(A(T)\) is the Debye–Hückel constant of water (0.511 at 25 °C) and \(b\) is an
-      empirical correction to the Davies equation. H<sup>+</sup> does not appear in the charge term because
-      pH is defined through its activity. \(\Delta H\) is fitted only where data cover at least two
-      temperatures, \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero.
+      empirical, buffer-specific correction to the Davies equation. H<sup>+</sup> does not appear in the
+      charge term because pH is defined through its activity. \(\Delta H\) and \(\Delta C_p\) are the
+      values at \(T_0\). \(\Delta H\) is fitted only where the data cover at least two temperatures,
+      \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero. The same \(A(T)\) is
+      used in D<sub>2</sub>O, an approximation.
     </p>
 
     <p>
-      Each limiting shift depends linearly on temperature and ionic strength:
+      Each limiting shift depends linearly on temperature and ionic strength (each term again fitted
+      only where the data cover at least two values):
     </p>
 
     <div class="equation">
@@ -109,9 +114,18 @@
 
     <p>
       NMR shifts alone fix pH only relative to the indicators' pKa values. The scale is set by one anchor:
-      the second pKa of phosphate, taken from a table of literature values at several temperatures and
-      ionic strengths (interpolated linearly in \(1/T\) and \(D(I)\)). Every other indicator is calibrated
-      against it, in H<sub>2</sub>O and D<sub>2</sub>O separately.
+      the apparent second pKa of phosphate, given as a table of values at several temperatures and
+      ionic strengths (interpolated linearly in \(1/T\) and \(D(I)\), and extrapolated, with a warning,
+      outside it). Every other indicator is calibrated against it, in H<sub>2</sub>O and D<sub>2</sub>O
+      separately.
+    </p>
+
+    <p>
+      <strong>The current anchor tables are provisional.</strong> They are being replaced with tables
+      calculated from the literature: for H<sub>2</sub>O from the emf measurements of Bates and Acree
+      (1943) as re-evaluated by Partanen and Minkkinen (2005), and for D<sub>2</sub>O from Paabo and
+      Bates (1970), on the pD scale. Every pKa in the calibration, and every pH from the app, may shift
+      when they are.
     </p>
 
     <h3>Calibration</h3>
@@ -119,7 +133,8 @@
     <p>
       The calibration is fitted in the repository, from the raw peak positions in every dataset, by one
       global least-squares fit per solvent: all sample pH values and all indicator parameters together.
-      Each block of samples (one temperature and ionic strength) is also fitted on its own as a check.
+      Each block of samples (one temperature and ionic strength) is also fitted on its own, and shown
+      against the global fit in the report.
       The code, data and fitting report are on
       <a href="https://github.com/waudbylab/NMRLitmus">GitHub</a>; see the
       <a href="../report/index.html">calibration report</a>.
@@ -130,8 +145,17 @@
     <p>
       In the app, the indicator parameters are fixed and the pH of your sample is fitted to your observed
       shifts by nonlinear least squares, optionally refining temperature, ionic strength and chemical shift
-      referencing. Peaks are assigned automatically to the nearest predicted resonance. Uncertainties are
-      estimated from the Jacobian at the solution.
+      referencing. Peaks are assigned automatically to the nearest predicted resonance. If more than one
+      assignment explains the shifts equally well, every possible pH is shown; adding a label after a
+      shift (e.g. <code>3.40 gly</code>) fixes its assignment.
+    </p>
+
+    <p>
+      Uncertainties are estimated from the Jacobian at the solution, combining the uncertainties of the
+      shifts and of the indicator parameters. They are statistical: they don't include errors in the
+      anchor table, or the systematic differences seen between independent calibration datasets
+      (about 0.02 pH units in the middle of the range, more at the ends), and they can underestimate
+      the error near the ends of an indicator's range.
     </p>
 
     </section>
