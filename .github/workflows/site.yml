@@ -13,10 +13,8 @@
 # run summary and an artifact but no preview or comment.
 #
 # Plots in the run summary and PR comments are read from the gh-pages branch
-# directly, so they work whatever Pages is serving. The site previews need
-# Repository settings: Pages -> Source: Deploy from a branch -> gh-pages, / (root).
-# Until main has this workflow, sync-main keeps the gh-pages root built from
-# main by main's own pipeline, so making that switch leaves the live site as it is.
+# directly. Repository settings: Pages -> Source: Deploy from a branch ->
+# gh-pages, / (root).
 name: Calibration and site
 
 on:
@@ -149,68 +147,6 @@ jobs:
           # comments are limited to 65536 characters
           head -c 60000 report.md > comment.md
           gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md --edit-last --create-if-none
-
-  sync-main:
-    # Until main has this workflow, keep the gh-pages root in step with main,
-    # built by main's own (Julia) pipeline exactly as its deploy.yml does. Then
-    # Pages can be switched to the gh-pages branch, so that previews are served,
-    # without changing the live site.
-    if: >-
-      github.event_name != 'delete' && github.event.action != 'closed' && github.ref_name != 'main'
-      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Is the root out of date?
-        id: check
-        run: |
-          git fetch -q --depth 1 origin main
-          main=$(git rev-parse FETCH_HEAD)
-          live=$( (git fetch -q --depth 1 origin gh-pages && git show FETCH_HEAD:.main-sha) 2>/dev/null || true)
-          has_site=$(git cat-file -e "$main:.github/workflows/site.yml" 2>/dev/null && echo yes || echo no)
-          echo "sha=$main" >> "$GITHUB_OUTPUT"
-          if [ "$has_site" = yes ]; then
-            echo "main publishes itself"; echo "needed=false" >> "$GITHUB_OUTPUT"
-          elif [ "$main" = "$live" ]; then
-            echo "root already built from main $main"; echo "needed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "root built from '${live:-nothing}', main is $main"; echo "needed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - uses: actions/checkout@v6
-        if: steps.check.outputs.needed == 'true'
-        with:
-          ref: ${{ steps.check.outputs.sha }}
-          path: main-site
-
-      - uses: actions/setup-node@v6
-        if: steps.check.outputs.needed == 'true'
-        with:
-          node-version: "20"
-
-      - uses: julia-actions/setup-julia@v2
-        if: steps.check.outputs.needed == 'true'
-        with:
-          version: "1.12"
-
-      - uses: julia-actions/cache@v2
-        if: steps.check.outputs.needed == 'true'
-
-      - name: Build main's site with main's pipeline
-        if: steps.check.outputs.needed == 'true'
-        working-directory: main-site
-        run: |
-          julia --project=julia -e 'using Pkg; Pkg.instantiate()'
-          VERSION=$(node -p "require('./package.json').version")
-          julia --project=julia julia/fit-and-build.jl "$VERSION"
-          npm ci
-          npm run build
-          echo "${{ steps.check.outputs.sha }}" > dist/.main-sha
-
-      - name: Publish to the root
-        if: steps.check.outputs.needed == 'true'
-        run: bash .github/scripts/publish.sh main-site/dist ""
 
   remove-preview:
     if: >-

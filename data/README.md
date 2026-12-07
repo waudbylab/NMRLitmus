@@ -15,10 +15,10 @@ data/
 ## Buffers: `buffers/<key>.toml`
 
 The file name is the buffer key used in peak labels. A label is
-`<element>_<key>_<atom name>`, e.g. `H_imid_H2` belongs to `imid.toml`; atom
-names follow the PDB Chemical Component Dictionary and every resonance has a
-description (see [CONTRIBUTING.md](../CONTRIBUTING.md), section 2). Some files
-still use the older numbered labels (`H_imid_1`) until they are renamed.
+`<element>_<key>` for a buffer with one signal of that nucleus (`H_acetate`),
+otherwise `<element>_<key>_<short name>` (`F_TFP_ortho`), and every resonance
+has a description (see [CONTRIBUTING.md](../CONTRIBUTING.md), section 2). Some
+files still use the older numbered labels (`H_imid_1`) until they are renamed.
 
 | field | meaning |
 |---|---|

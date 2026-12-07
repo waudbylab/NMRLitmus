@@ -10,12 +10,13 @@ request* (a proposed change). GitHub then automatically refits the whole
 calibration with your data included, posts a report on the pull request, and
 builds a preview of the web app using the new calibration. You read the
 report, fix anything it shows up, and send the fixes the same way. When the
-report is clean, Chris reviews and accepts ("merges") it.
+report is clean, Chris reviews and accepts ("merges") it, and the live site
+updates.
 
 Contents:
 
 1. [One-off setup](#1-one-off-setup)
-2. [Buffers and atom names (agree these first)](#2-buffers-and-atom-names-agree-these-first)
+2. [Buffers and peak names (agree these first)](#2-buffers-and-peak-names-agree-these-first)
 3. [Prepare your data](#3-prepare-your-data)
 4. [Describe your dataset: dataset.toml](#4-describe-your-dataset-datasettoml)
 5. [Send it to GitHub](#5-send-it-to-github)
@@ -40,29 +41,26 @@ Contents:
 4. **Get a copy of the repository.** In GitHub Desktop: *File → Clone
    repository → URL*, enter `https://github.com/waudbylab/NMRLitmus`, choose a
    folder on your computer (not inside OneDrive or Dropbox), and click *Clone*.
-5. **Switch to the development branch.** At the top of GitHub Desktop, click
-   *Current branch* and choose `calibration-v2`. Everything below starts from
-   this branch, not from `main`.
-6. **Make your own branch.** Click *Current branch → New branch*. Name it after
-   your dataset, e.g. `data/2026-h2o` or `data/2026-d2o`, and make sure it is
-   based on `calibration-v2`. Click *Create branch*.
+5. **Make your own branch.** At the top of GitHub Desktop, click *Current
+   branch → New branch*. Name it after your dataset, e.g. `data/2026-h2o` or
+   `data/2026-d2o`, and make sure it is based on `main`. Click *Create branch*.
 
 You now have your own working copy. Nothing you do on your branch affects
 anyone else until it is merged.
 
-## 2. Buffers and atom names (agree these first)
+## 2. Buffers and peak names (agree these first)
 
 Every peak in the data has a label saying which buffer and which atom(s) it
 comes from, and every label is defined, with a description, in that buffer's
 file in `data/buffers/`. These labels go into the published calibration and
-into any deposition of the data, so they must name atoms, not just number
-peaks.
+into any deposition of the data, so they must say which atoms a peak belongs
+to, not just number the peaks.
 
 **This is a change from before.** Most existing buffer files still use numbered
 labels such as `H_imid_1` and `F_TFP_2`, and several have no description at
 all. Those are not acceptable for deposition. Before either of you submits
-data, the labels of every buffer you use must be replaced with atom names, and
-every resonance must have a description.
+data, the labels of every buffer you use must say which atoms they are (as
+below), and every resonance must have a description.
 
 **Agree the names between you.** The buffer files are shared: the H₂O and D₂O
 datasets use the same file for each buffer, and so the same labels. So the two
@@ -77,25 +75,18 @@ part of its labels) and rename its labels; don't make a second file for the
 same compound. Make a new file (from `data/templates/buffer.toml`) only for a
 buffer that isn't there.
 
-**How to name a peak.** A label has three parts separated by underscores:
+**How to name a peak.** A label is the element, the buffer key and, if needed,
+a short name for the atoms, separated by underscores:
 
-  `<element>_<buffer key>_<atom name>`
+  `<element>_<buffer key>` or `<element>_<buffer key>_<name>`
 
 * `<element>` is `H`, `F`, `P`, `C` or `N`, matching the nucleus.
 * `<buffer key>` is the buffer's file name: `imid`, `TFP`, `tris`, ...
-* `<atom name>` is the name of the atom the peak belongs to, taken from the
-  compound's entry in the PDB Chemical Component Dictionary (search for the
-  compound at <https://www.rcsb.org>; the atom names are listed on its ligand
-  page). These are the names the BMRB uses. For a compound with no entry, use
-  IUPAC numbering. Use letters and digits only: no spaces, slashes or hyphens.
-* Where several equivalent atoms give one peak (a methyl group, symmetric
-  CH₂ groups, ring positions averaged by fast exchange), agree one way of
-  naming the group, for example joining the atom names (`H_imid_H4H5`,
-  `F_TFP_F2F6`), and use it for every buffer.
-
-For example, imidazole's two peaks would become `H_imid_H2` and
-`H_imid_H4H5`, and TFP's `F_TFP_F4`, `F_TFP_F2F6` and `H_TFP_H3H5`, with the
-atom names checked against the dictionary entries.
+* If the buffer gives only one signal for that nucleus, that's the whole
+  label: `H_acetate`, `P_phosphate`, `H_tris`.
+* If it gives more than one, add a short descriptive name for the atoms:
+  `F_TFP_ortho`, `F_TFP_para`, `H_TFP_meta`, `H_imid_H2`, `H_imid_H4H5`. Use
+  letters and digits only (no spaces, slashes or hyphens), and keep it short.
 
 **Describe every peak.** The `description` says, in words, which atoms they
 are, e.g. `"H4 and H5 (ring CH), averaged by tautomer exchange"` or
@@ -133,9 +124,9 @@ in tube order. Each run gives an output folder; the calibration reads
    use the referencing options in peaktrack rather than shifting values
    afterwards.
 2. **Peak names.** Name each tracked peak with its label as agreed in section
-   2 and written in the buffer file, e.g. `H_imid_H2`. If you named peaks
+   2 and written in the buffer file, e.g. `F_TFP_para`. If you named peaks
    differently in peaktrack, rename the column headings in the header row of
-   `referencedshifts.csv` (e.g. `H_imid_H2 (ppm)`); change only the names,
+   `referencedshifts.csv` (e.g. `F_TFP_para (ppm)`); change only the names,
    never the numbers. Multiplet lines can be tracked separately as
    `H_imid_H2[1]`, `H_imid_H2[2]`, ...; they are averaged.
 3. **Missing peaks** (overlapped, too broad) should be `NA`, not left out or set
@@ -188,9 +179,9 @@ line is explained in the template. The important points:
    your computer.
 2. **Publish.** Click *Publish branch* (later: *Push origin*). This uploads it.
 3. **Open the pull request.** Click *Create Pull Request* (or *Preview Pull
-   Request*). This opens the GitHub website. **Set "base" to `calibration-v2`**
-   (it may default to `main`), check that "compare" is your branch, give it a
-   title, write a few lines about the dataset, and click *Create pull request*.
+   Request*). This opens the GitHub website. Check that "base" is `main` and
+   "compare" is your branch, give it a title, write a few lines about the
+   dataset, and click *Create pull request*.
 
 From now on, every time you commit and push to your branch, the pull request
 updates and the calibration is refitted.
@@ -331,9 +322,10 @@ The report on that pull request shows how every pKa in the calibration moves.
 
 Before asking Chris to review:
 
-- [ ] The pull request is against `calibration-v2`.
-- [ ] Every peak label names its atom(s), as agreed between you, and every
-      resonance in the buffer files you use has a description.
+- [ ] The pull request is against `main`.
+- [ ] Every peak label says which atoms it is (or is just element and buffer
+      for a single signal), as agreed between you, and every resonance in the
+      buffer files you use has a description.
 - [ ] The check passes (green tick).
 - [ ] Every block has a calibrated temperature and the agreed ionic strength.
 - [ ] `samples` numbers tubes consistently across temperatures, and on across

@@ -247,7 +247,7 @@ def read_dataset(folder, buffers):
             nspectra = n
             nominal = nom if nominal is None else nominal
             for label, values in s.items():
-                key = label.split("_")[1] if label.count("_") >= 2 else None
+                key = label.split("_")[1] if "_" in label else None
                 if key not in buffers or label not in buffers[key].resonances:
                     problems.append(f"{sub}: peak {label} is not defined in data/buffers")
                     continue
