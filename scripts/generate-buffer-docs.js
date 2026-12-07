@@ -36,9 +36,13 @@ function smilesToSVG(smiles, width, height) {
   }
 }
 
+// A [value, uncertainty] pair is shown to two significant figures of the
+// uncertainty; a bare number to the given decimals.
 function formatValue(val, decimals = 2) {
   if (Array.isArray(val)) {
-    return `${val[0].toFixed(decimals)} ± ${val[1].toFixed(decimals)}`;
+    const [v, e] = val;
+    const d = e > 0 ? Math.min(8, Math.max(0, 1 - Math.floor(Math.log10(e)))) : decimals;
+    return `${v.toFixed(d)} ± ${e.toFixed(d)}`;
   }
   return typeof val === 'number' ? val.toFixed(decimals) : val;
 }
@@ -102,7 +106,6 @@ let html = `<!DOCTYPE html>
     }
     .info-block h4 {
       font-size: var(--font-size-sm);
-      text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--color-text-secondary);
       margin-bottom: var(--spacing-sm);
@@ -147,6 +150,16 @@ let html = `<!DOCTYPE html>
     }
     .buffer-structure-inline canvas {
       display: block;
+    }
+    /* keep shaded boxes beside the floated structure rather than under it */
+    .buffer-entry .buffer-meta { display: flow-root; }
+    .buffer-entry .buffer-meta + h3 { clear: both; }
+    @media (max-width: 640px) {
+      .buffer-structure-inline {
+        float: none;
+        width: fit-content;
+        margin: 0 auto var(--spacing-md);
+      }
     }
     .back-links {
       display: flex;
@@ -393,8 +406,7 @@ for (const buffer of db.buffers) {
       </div>
 
       <div class="buffer-meta">
-        <strong>Solvent:</strong> ${sample ? sample.solvent : 'Unknown'} ·
-        <strong>Dataset:</strong> <a href="${backToSampleHref}">${sampleTitle}</a> ·
+        <strong>Calibration:</strong> <a href="${backToSampleHref}">${sample ? (SOLVENTS[sample.solvent] || sample.solvent) : sampleTitle}</a> ·
         <strong>T<sub>ref</sub>:</strong> ${sample?.reference_temperature_K || 298} K ·
         <strong>Ionisation states:</strong> ${buffer.ionisation_states}
       </div>
@@ -411,7 +423,7 @@ for (const buffer of db.buffers) {
     html += `        <div class="pka-item">
           <strong>pKa${pka.pKa_index}:</strong> ${pka.anchor ? `anchor (${pka.anchor.source || 'table'})` : formatValue(pka.pKa)}
 `;
-    if (pka.poorly_determined) html += `          <span class="pka-line">poorly determined by data</span>\n`;
+    if (pka.poorly_determined) html += `          <span class="pka-line">${pka.note || 'poorly determined by data'}</span>\n`;
     if (dH  != null) html += `          <span class="pka-line">ΔH = ${formatValue(dH, 1)} kJ/mol</span>\n`;
     if (dCp != null) html += `          <span class="pka-line">ΔCp = ${formatValue(dCp, 3)} kJ/(mol·K)</span>\n`;
     if (b   != null) html += `          <span class="pka-line">b = ${formatValue(b, 3)} M⁻¹</span>\n`;
@@ -486,7 +498,8 @@ for (const buffer of db.buffers) {
   // Plots from the calibration report (public/report/<solvent>/plots/), if built
   const plots = [
     { file: `${buffer.shorthand_name}.png`, caption: 'Shifts against pH' },
-    { file: `pKa-${buffer.shorthand_name}.png`, caption: 'pKa against temperature' },
+    { file: `pKa-${buffer.shorthand_name}.png`, caption: 'pKa against temperature and ionic strength' },
+    { file: `shifts-${buffer.shorthand_name}.png`, caption: 'Limiting shifts against ionic strength' },
   ].filter(p => existsSync(join(rootDir, 'public/report', sample?.solvent ?? '', 'plots', p.file)));
   if (plots.length > 0) {
     html += `      <div class="buffer-plots">
@@ -506,7 +519,7 @@ for (const buffer of db.buffers) {
 
   html += `      <div class="back-links">
         <a href="#top">↑ Back to top</a>
-        <a href="${backToSampleHref}">↑ Back to ${sampleTitle}</a>
+        <a href="${backToSampleHref}">↑ Back to the ${sample ? (SOLVENTS[sample.solvent] || sample.solvent) : sampleTitle} calibration</a>
       </div>
     </div>
 `;

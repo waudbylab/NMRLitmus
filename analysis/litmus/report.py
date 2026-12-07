@@ -114,13 +114,12 @@ def summary(solvent, calibration, warnings, plots_by_buffer, ph_plots):
     lines += ["## pKa parameters", "",
               "| buffer | site | pKa0 (T0, I = 0) | dH (kJ/mol) | dCp (kJ/mol/K) | b (1/M) | |",
               "|---|---|---|---|---|---|---|"]
-    poor = {(k, s) for k, s, _ in cal.restraint_dominated()}
     for k in buffer_keys(cal):
         for site in range(1, cal.buffers[k].nsites + 1):
             if k == cal.anchor.buffer and site == cal.anchor.site:
                 lines.append(f"| {k} | {site} | anchor | | | | |")
                 continue
-            note = "poorly determined by data" if (k, site) in poor else ""
+            note = cal.site_note(k, site)
             lines.append(f"| {k} | {site} | " + " | ".join(_fmt(cal.term((t, k, site))) for t in ("pKa0", "dH", "dCp", "b"))
                          + f" | {note} |")
     lines += ["", f"T0 = {settings.T0} K. Uncertainties use the observed scatter of the residuals.", ""]
@@ -225,8 +224,8 @@ def _block_points(calibration, block_fits, value_err):
 def plot_pka(path, key, calibration, block_fits):
     """Apparent pKa of each site (rows) against temperature (left, one colour per
     ionic strength) and against ionic strength (right, one colour per
-    temperature). Points: each block fitted alone; lines: joint fit. Dashed, on
-    the right: the joint fit without the empirical b term (Davies only)."""
+    temperature). Points: each block fitted alone (omitted for a site outside
+    the sampled pH range, where they only repeat the restraint); lines: joint fit."""
     cal = calibration
     buf = cal.buffers[key]
     temps = sorted({b.temperature for b in cal.blocks})
@@ -235,22 +234,19 @@ def plot_pka(path, key, calibration, block_fits):
     I_grid = np.linspace(0, max(strengths) * 1.05, 100)
     t_colour = _temperature_colours(cal.blocks)
     i_colour = {I: COLOURS[n % 7] for n, I in enumerate(strengths)}
-    poor = {(k, s) for k, s, _ in cal.restraint_dominated()}
     fig, axes = plt.subplots(buf.nsites, 2, figsize=(7.6, 3.0 * buf.nsites), squeeze=False)
     for row, site in enumerate(range(1, buf.nsites + 1)):
         anchored = key == cal.anchor.buffer and site == cal.anchor.site
         left, right = axes[row]
         if anchored:
             curve = lambda T, I: cal.anchor.pka(T, I)[0]
-            davies = None
         else:
             pka0, dH, dCp, b = _site_terms(cal, key, site)
             z = buf.site_charge(site)
             curve = lambda T, I: apparent_pka(pka0, dH, dCp, b, z, T, I, settings.T0)
-            davies = lambda T, I: apparent_pka(pka0, dH, dCp, 0.0, z, T, I, settings.T0)
 
         def alone(f, blk):
-            if anchored or ("pKa0", key, site) not in f.parameters.index:
+            if anchored or (key, site) in cal.outside or ("pKa0", key, site) not in f.parameters.index:
                 return None
             if not any(l.split("_")[1] == key for l in blk.shifts):
                 return None
@@ -263,12 +259,11 @@ def plot_pka(path, key, calibration, block_fits):
             left.errorbar(blk.temperature, v, yerr=e, fmt="o", ms=3.5, lw=0.8, color=i_colour[blk.ionic_strength])
         for T in temps:
             right.plot(I_grid, [curve(T, I) for I in I_grid], "-", lw=1.2, color=t_colour[T], label=f"{T:g} K")
-            if davies is not None:
-                right.plot(I_grid, [davies(T, I) for I in I_grid], "--", lw=0.8, color=t_colour[T])
         for blk, v, e in pts:
             right.errorbar(blk.ionic_strength, v, yerr=e, fmt="o", ms=3.5, lw=0.8, color=t_colour[blk.temperature])
 
-        note = " (anchor table)" if anchored else " (poorly determined by data)" if (key, site) in poor else ""
+        note = "anchor table" if anchored else cal.site_note(key, site)
+        note = f" ({note})" if note else ""
         left.set_title(f"site {site}{note}: against T", fontsize=9)
         right.set_title(f"site {site}: against I", fontsize=9)
         left.set_xlabel("T (K)", fontsize=8)
@@ -277,8 +272,6 @@ def plot_pka(path, key, calibration, block_fits):
         for ax in (left, right):
             _style(ax)
     axes[0, 0].legend(fontsize=7, frameon=False)
-    if not (key == cal.anchor.buffer and buf.nsites == 1):
-        axes[0, 1].plot([], [], "--", color="#777", lw=0.8, label="without b")
     axes[0, 1].legend(fontsize=7, frameon=False, loc="best")
     fig.suptitle(f"{buf.name}: pKa. Points, each block alone; lines, joint fit", fontsize=10)
     fig.tight_layout()
@@ -413,7 +406,6 @@ def database_entries(solvent, calibration, datasets):
                                "ionic_strength_M": _range(blocks_I)},
         "raw_data_repository": {"url": "https://github.com/waudbylab/NMRLitmus/tree/main/data/datasets"},
     }
-    poor = {(k, site) for k, site, _ in cal.restraint_dominated()}
     buffers = []
     for k in sorted({o.label.split("_")[1] for o in cal.observations}, key=str.lower):
         buf = cal.buffers[k]
@@ -434,7 +426,9 @@ def database_entries(solvent, calibration, datasets):
                 for term, key in (("dH", "dH_kJ_mol"), ("dCp", "dCp_kJ_mol_K"), ("b", "b_per_M")):
                     if cal.term((term, k, site)) is not None:
                         entry[key] = _pair(cal.term((term, k, site)))
-                entry["poorly_determined"] = (k, site) in poor
+                entry["poorly_determined"] = cal.site_note(k, site) != ""
+                if entry["poorly_determined"]:
+                    entry["note"] = cal.site_note(k, site)
             sites.append(entry)
         shifts = {}
         for label in sorted({o.label for o in mine}):

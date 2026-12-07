@@ -25,6 +25,12 @@ resonance and ionisation state, delta0 plus aT and aI likewise:
     delta(T, I) = delta0 + aT (T - T0) + aI I
     delta_obs   = sum over states of population x delta
 
+A site whose rough pKa lies outside the range of electrode pH values sampled
+with that buffer never reaches one of its limiting states, so its pKa and that
+state's shift trade off. For such a site only pKa0 is fitted (held by its
+restraint), and the unreached states get no aT or aI. The summary lists these
+sites.
+
 The anchor site takes its value from the anchor table in every block that
 contains it, so it sets the pH scale. Blocks without the anchor are placed on the
 scale through the indicators they share with other blocks.
@@ -68,6 +74,6 @@ Absolute shift uncertainties are hard to know, so nothing depends on them:
 * `<solvent>/plots/<buffer>.png`: shifts against pH, one row per ionic strength,
   coloured by temperature, with residuals (ppb).
 * `<solvent>/plots/pKa-<buffer>.png` (several blocks): apparent pKa of each site
-  against temperature and against ionic strength; dashed, the fit without b.
+  against temperature and against ionic strength.
 * `<solvent>/plots/shifts-<buffer>.png` (several blocks): limiting shifts
   against ionic strength, as the change from T0 and I = 0.

@@ -739,7 +739,6 @@ section {
   font-size: var(--font-size-base);
   color: var(--color-success);
   font-weight: 500;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
@@ -1149,7 +1148,6 @@ section {
 .stat-label {
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-  text-transform: uppercase;
 }
 
 .stat-value {
@@ -1186,7 +1184,6 @@ section {
   background: var(--color-bg-muted);
   font-weight: 600;
   font-size: var(--font-size-sm);
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--color-text-secondary);
 }
@@ -1285,7 +1282,6 @@ section {
   background: var(--color-bg-muted);
   font-weight: 600;
   font-size: var(--font-size-sm);
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--color-text-secondary);
 }

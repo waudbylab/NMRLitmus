@@ -79,7 +79,12 @@ def main(out):
             if abs(value - rough) > 3 * err:
                 warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}; "
                                 "usually a sign that something else in the data is wrong.")
+        for (k, site), (lo, hi) in cal.outside.items():
+            warnings.append(f"{k} pKa {site}: its rough value {buffers[k].rough_pka[site - 1]} lies outside the "
+                            f"sampled pH range ({lo:.1f} to {hi:.1f}); only pKa0 is fitted, held by the restraint.")
         for k, site, err in cal.restraint_dominated():
+            if (k, site) in cal.outside:
+                continue
             value = cal.term(("pKa0", k, site))[0]
             rough, width = buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
             warnings.append(f"{k} pKa {site}: poorly determined by the data ({value:.2f} ± {err:.2f}, "

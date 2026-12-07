@@ -258,7 +258,6 @@ th {
   background: var(--color-bg-muted);
   font-weight: 600;
   font-size: var(--font-size-sm);
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--color-text-secondary);
 }
