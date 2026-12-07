@@ -39,7 +39,7 @@ RENAME = {
     ("formate", "1H(H,s)"): "H_formate_1",
     ("imidazole", "1H(Ha,s)"): "H_imid_2",
     ("imidazole", "1H(Hb,s)"): "H_imid_1",
-    ("maleate", "1H(H,s)"): "H_malate_1",
+    ("maleate", "1H(H,s)"): "H_maleate_1",
     ("phosphate", "31P(P,s)"): "P_phosphate_1",
     ("piperazine", "1H(H_piperazine,s)"): "H_piperazine_1",
     ("tfp", "19F(F_ortho)"): "F_TFP_1",

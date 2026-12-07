@@ -3,7 +3,7 @@
 # Nucleus: 1H
 # Coordinates: Nominal pH
 # Referenced to DSS, placed at 0.0 ppm
-plane,Nominal pH,H_TFP_1 (ppm),H_acetate_1 (ppm),H_caco_1 (ppm),H_formate_1 (ppm),H_imid_1 (ppm),H_imid_2 (ppm),H_malate_1 (ppm),H_piperazine_1 (ppm),H_tris_1 (ppm)
+plane,Nominal pH,H_TFP_1 (ppm),H_acetate_1 (ppm),H_caco_1 (ppm),H_formate_1 (ppm),H_imid_1 (ppm),H_imid_2 (ppm),H_maleate_1 (ppm),H_piperazine_1 (ppm),H_tris_1 (ppm)
 1,11.04,6.695578,1.900030,1.590937,8.445671,7.768493,7.130029,5.982760,2.790439,3.503257
 2,10.54,6.695578,1.899416,1.590937,8.445056,7.769108,7.129415,5.982145,2.899205,3.505101
 3,10.01,6.696193,1.900030,1.591552,8.445671,7.770951,7.130644,5.982760,3.004284,3.511246

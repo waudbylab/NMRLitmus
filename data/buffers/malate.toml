@@ -1,8 +1,0 @@
-name = "Maleate"
-smiles = "OC(=O)/C=C\\C(=O)O"
-protonated_charge = 0
-rough_pKa = [1.85, 6.02]
-notes = "Peak labels currently say malate; the compound is maleate. Rename when the input labels are fixed."
-
-[resonances]
-H_malate_1 = { nucleus = "1H", description = "CH=CH" }
