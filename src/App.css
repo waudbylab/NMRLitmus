@@ -346,17 +346,28 @@ section {
 
 /* Responsive tooltip positioning for small screens */
 @media (max-width: 768px) {
+  /* Anchor the tooltip to the full-width row rather than to the small icon,
+     so it always spans the row and cannot run off either edge of the screen. */
+  .condition-row {
+    position: relative;
+  }
+
+  .help-icon {
+    position: static;
+  }
+
   .help-icon[data-tooltip]::before {
-    left: auto;
+    left: 0;
     right: 0;
+    bottom: 100%;
     transform: none;
-    max-width: 240px;
+    width: auto;
+    max-width: none;
+    box-sizing: border-box;
   }
 
   .help-icon[data-tooltip]::after {
-    left: auto;
-    right: 10px;
-    transform: none;
+    display: none;
   }
 }
 
