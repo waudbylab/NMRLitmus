@@ -39,7 +39,8 @@ export function DatabaseLoader({ children, databaseUrl = DATABASE_URL }) {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(databaseUrl);
+        // always ask the server, so a newly published calibration shows at once
+        const response = await fetch(databaseUrl, { cache: 'no-cache' });
         if (!response.ok) {
           throw new Error(`Failed to load database: ${response.status} ${response.statusText}`);
         }
