@@ -43,5 +43,5 @@ electrode_pH = [10.95, 10.51, 9.98, 9.52, 9.03, 8.49, 8.01, 7.52, 7.01, 6.48]
                                               # meter reading for each spectrum, as displayed
                                               # (in D2O: the uncorrected reading, pH*)
 # exclude = [
-#   { label = "F_TFP_2", samples = [9, 10], reason = "overlaps with impurity peak" },
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
 # ]

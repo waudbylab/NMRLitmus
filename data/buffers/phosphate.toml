@@ -6,4 +6,4 @@ rough_pKa_err = [0.1, 0.5, 0.1]
 notes = "pKa 2 is the anchor (see data/anchors). pKa 1 and 3 are barely determined by the 31P shifts within the titration range, so they are held near their literature values to stop them drifting into the pKa 2 transition."
 
 [resonances]
-P_phosphate_1 = { nucleus = "31P", description = "" }
+P_phosphate = { nucleus = "31P", description = "" }

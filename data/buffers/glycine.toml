@@ -4,4 +4,4 @@ protonated_charge = 1
 rough_pKa = [2.42, 9.71]
 
 [resonances]
-H_gly_1 = { nucleus = "1H", description = "CH2" }
+H_glycine = { nucleus = "1H", description = "CH2" }

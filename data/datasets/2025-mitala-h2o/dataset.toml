@@ -1,5 +1,5 @@
-# Converted from data/valarie_group1_h2o/ on main by analysis/tools/convert_2025_yaml.py
-# (see that script for the decisions made in the conversion).
+# Metadata converted from the 2025 YAML files by analysis/tools/convert_2025_yaml.py.
+# Peak lists re-picked with NMRAnalysis.jl 0.5.0 (peak tracking, 1D).
 
 title = "Mitala & Waudby 2025 - 10% D₂O"
 solvent = "H2O"

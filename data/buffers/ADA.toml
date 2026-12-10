@@ -1,0 +1,9 @@
+name = "N-(2-Acetamido)iminodiacetic acid (ADA)"
+smiles = "NC(=O)CN(CC(=O)O)CC(=O)O"
+protonated_charge = 0
+rough_pKa = [2.3, 6.6]
+notes = "Rough pKa values to be checked. The first carboxyl group (pKa below 2) is not included. Which CH2 signal is which has not been assigned."
+
+[resonances]
+H_ADA_1 = { nucleus = "1H", description = "CH2, unassigned (larger titration shift)" }
+H_ADA_2 = { nucleus = "1H", description = "CH2, unassigned (smaller titration shift)" }

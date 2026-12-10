@@ -260,6 +260,9 @@ def read_dataset(folder, buffers):
         electrode = np.array(b["electrode_pH"], dtype=float) if "electrode_pH" in b else None
         if electrode is not None and len(electrode) != nspectra:
             problems.append(f"block at {b['temperature_K']} K: {len(electrode)} electrode readings for {nspectra} spectra")
+        elif electrode is not None:
+            # without a "Nominal pH" column, start the fit from the meter readings
+            nominal = np.where(np.isfinite(nominal), nominal, electrode)
         blocks.append(Block(folder.name, float(b["temperature_K"]), float(b["ionic_strength_M"]),
                             samples, shifts, nucleus, nominal, b.get("exclude", []), electrode))
     if problems:

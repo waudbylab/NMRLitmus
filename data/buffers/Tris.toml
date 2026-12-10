@@ -4,4 +4,4 @@ protonated_charge = 1
 rough_pKa = [8.14]
 
 [resonances]
-H_tris_1 = { nucleus = "1H", description = "CH2" }
+H_Tris = { nucleus = "1H", description = "CH2" }

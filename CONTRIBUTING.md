@@ -57,7 +57,7 @@ into any deposition of the data, so they must say which atoms a peak belongs
 to, not just number the peaks.
 
 **This is a change from before.** Most existing buffer files still use numbered
-labels such as `H_imid_1` and `F_TFP_2`, and several have no description at
+labels such as `H_BTP_1` and `H_bAla_2`, and several have no description at
 all. Those are not acceptable for deposition. Before either of you submits
 data, the labels of every buffer you use must say which atoms they are (as
 below), and every resonance must have a description.
@@ -81,11 +81,11 @@ a short name for the atoms, separated by underscores:
   `<element>_<buffer key>` or `<element>_<buffer key>_<name>`
 
 * `<element>` is `H`, `F`, `P`, `C` or `N`, matching the nucleus.
-* `<buffer key>` is the buffer's file name: `imid`, `TFP`, `tris`, ...
+* `<buffer key>` is the buffer's file name: `imidazole`, `TFP`, `Tris`, ...
 * If the buffer gives only one signal for that nucleus, that's the whole
-  label: `H_acetate`, `P_phosphate`, `H_tris`.
+  label: `H_acetate`, `P_phosphate`, `H_Tris`.
 * If it gives more than one, add a short descriptive name for the atoms:
-  `F_TFP_ortho`, `F_TFP_para`, `H_TFP_meta`, `H_imid_H2`, `H_imid_H4H5`. Use
+  `F_TFP_ortho`, `F_TFP_para`, `H_MOPS_NCH2`, `H_MOPS_OCH2`. Use
   letters and digits only (no spaces, slashes or hyphens), and keep it short.
 
 **Describe every peak.** The `description` says, in words, which atoms they
@@ -128,7 +128,7 @@ in tube order. Each run gives an output folder; the calibration reads
    differently in peaktrack, rename the column headings in the header row of
    `referencedshifts.csv` (e.g. `F_TFP_para (ppm)`); change only the names,
    never the numbers. Multiplet lines can be tracked separately as
-   `H_imid_H2[1]`, `H_imid_H2[2]`, ...; they are averaged.
+   `H_acetate[1]`, `H_acetate[2]`, ...; they are averaged.
 3. **Missing peaks** (overlapped, too broad) should be `NA`, not left out or set
    to 0.
 
@@ -225,7 +225,7 @@ replace `"..."` with the reason:
 
 ```toml
 exclude = [
-  { label = "F_TFP_2", samples = [9, 10], reason = "overlaps with an impurity at -125.3 ppm" },
+  { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with an impurity at -125.3 ppm" },
   { sample = 31, reason = "spectrum acquired before temperature equilibrated" },
 ]
 ```

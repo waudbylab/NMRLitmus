@@ -4,6 +4,6 @@ protonated_charge = 0
 rough_pKa = [7.3]
 
 [resonances]
-H_TFP_1 = { nucleus = "1H", description = "H3/H5" }
-F_TFP_1 = { nucleus = "19F", description = "F2/F6 (ortho)" }
-F_TFP_2 = { nucleus = "19F", description = "F4 (para)" }
+H_TFP = { nucleus = "1H", description = "H3/H5" }
+F_TFP_ortho = { nucleus = "19F", description = "F2/F6 (ortho)" }
+F_TFP_para = { nucleus = "19F", description = "F4 (para)" }
