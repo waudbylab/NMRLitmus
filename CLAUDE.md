@@ -24,7 +24,6 @@ public/docs/          static theory / reference / contributing pages
 scripts/generate-buffer-docs.js  builds public/docs/buffers.html from database.json
 .github/workflows/site.yml       fit, test, build and publish (main + previews)
 .github/scripts/publish.sh       writes a build into a folder of gh-pages
-julia/                old pipeline, no longer used
 ```
 
 ## Principles

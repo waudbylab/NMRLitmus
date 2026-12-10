@@ -1,4 +1,4 @@
-# Metadata converted from the 2025 YAML files by analysis/tools/convert_2025_yaml.py.
+# Metadata converted from the 2025 YAML files (see git history).
 # Peak lists re-picked with NMRAnalysis.jl 0.5.0 (peak tracking, 1D).
 
 title = "Mitala & Waudby 2025 - 10% D₂O"

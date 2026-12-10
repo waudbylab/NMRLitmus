@@ -1,4 +1,4 @@
-name = "N-(2-Acetamido)iminodiacetic acid (ADA)"
+name = "ADA (N-(2-Acetamido)iminodiacetic acid)"
 smiles = "NC(=O)CN(CC(=O)O)CC(=O)O"
 protonated_charge = 0
 rough_pKa = [2.3, 6.6]
