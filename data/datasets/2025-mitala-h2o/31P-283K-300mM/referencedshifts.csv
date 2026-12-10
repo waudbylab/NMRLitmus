@@ -1,33 +1,62 @@
-# Converted from data/valarie_group1_h2o/ on main by analysis/tools/convert_2025_yaml.py
+# NMRAnalysis.jl 0.5.0
+# Analysis: peak tracking (1D)
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/543/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/552/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/561/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/570/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/579/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/588/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/597/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/606/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/615/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/624/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/633/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/642/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/651/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/660/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/669/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/678/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/687/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/696/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/705/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/714/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/723/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/732/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/741/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/750/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/759/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/768/fid
+# Source: /Users/chris/NMR/crick-701/28112025-waudbyc/777/fid
 # Number of spectra: 27
 # Nucleus: 31P
-# Coordinates: Nominal pH
-# Referenced indirectly to DSS on the IUPAC unified scale (Xi)
-plane,Nominal pH,P_phosphate_1 (ppm)
-1,10.2,2.659584
-2,9.75,2.570157
-3,9.42,2.553065
-4,9.14,2.542688
-5,8.98,2.538722
-6,8.71,2.526514
-7,8.44,2.511254
-8,8.25,2.494773
-9,8,2.454485
-10,7.75,2.375742
-11,7.47,2.250607
-12,7.28,2.116927
-13,7.03,1.850786
-14,6.77,1.552904
-15,6.52,1.200999
-16,6.3,0.915325
-17,6.01,0.594858
-18,5.75,0.400746
-19,5.54,0.301249
-20,5.29,0.216397
-21,5,0.159936
-22,4.61,0.124225
-23,4.48,0.117817
-24,4.25,0.109575
-25,4.03,0.104999
-26,3.7,0.100726
-27,3.43,0.098284
+# Coordinates: x
+# Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+# Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+plane,x,P-phosphate (ppm)
+1,10.2,2.6591454849178575
+2,9.75,2.5703063455395636
+3,9.42,2.5530810794371916
+4,9.14,2.5427925476328994
+5,8.98,2.5383571142789663
+6,8.71,2.5265418464037737
+7,8.44,2.5109758983177244
+8,8.25,2.494894895566091
+9,8.0,2.454141232677287
+10,7.75,2.3759732556971613
+11,7.47,2.2505955119545007
+12,7.28,2.116861394174663
+13,7.03,1.8510575658936546
+14,6.77,1.5527280428084822
+15,6.52,1.2013161281299034
+16,6.3,0.9150821715930846
+17,6.01,0.5948666186306184
+18,5.75,0.40069523210561897
+19,5.54,0.3012465723539748
+20,5.29,0.21656332216402063
+21,5.0,0.1599389649609151
+22,4.61,0.12419180928091578
+23,4.48,0.1178686290792541
+24,4.25,0.10968422636814523
+25,4.03,0.10524741922424141
+26,3.7,0.10081354440139023
+27,3.43,0.09839042136583487

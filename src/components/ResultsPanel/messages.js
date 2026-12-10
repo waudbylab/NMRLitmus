@@ -2,7 +2,7 @@
  * Warnings and errors about a fit, shown in the results and the PDF report.
  */
 
-/** Short label that picks out a resonance's buffer in the shift box, e.g. H_gly_1 -> "gly". */
+/** Short label that picks out a resonance's buffer in the shift box, e.g. H_glycine -> "glycine". */
 function bufferKey(resonanceId) {
   return resonanceId.split('_')[1] ?? resonanceId;
 }

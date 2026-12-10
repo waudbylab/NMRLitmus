@@ -18,7 +18,7 @@ The file name is the buffer key used in peak labels. A label is
 `<element>_<key>` for a buffer with one signal of that nucleus (`H_acetate`),
 otherwise `<element>_<key>_<short name>` (`F_TFP_ortho`), and every resonance
 has a description (see [CONTRIBUTING.md](../CONTRIBUTING.md), section 2). Some
-files still use the older numbered labels (`H_imid_1`) until they are renamed.
+files still use the older numbered labels (`H_BTP_1`) until they are renamed.
 
 | field | meaning |
 |---|---|
@@ -63,11 +63,12 @@ Each block:
 | `shifts` | the peaktrack output folders for this block, one per nucleus |
 | `samples` | optional: which sample numbers the spectra are, in order (default 1, 2, 3, ...) |
 | `electrode_pH` | optional: meter readings, one per spectrum, used only for comparison plots (peaktrack's "Nominal pH" holds planned values, not readings) |
-| `exclude` | optional: list of entries, each with a `reason` and any of `label`, `sample` or `samples` (a list). `{ label = "F_TFP_2", samples = [9, 10, 11], reason = ... }` drops those points of one peak; `{ label = ... }` drops a whole peak; `{ sample = ... }` drops a whole sample |
+| `exclude` | optional: list of entries, each with a `reason` and any of `label`, `sample` or `samples` (a list). `{ label = "F_TFP_para", samples = [9, 10, 11], reason = ... }` drops those points of one peak; `{ label = ... }` drops a whole peak; `{ sample = ... }` drops a whole sample |
 
 Each peaktrack folder must contain `referencedshifts.csv`. Multiplet lines
 (`label[1]`, `label[2]`) are averaged; a centre is missing if any line is. The
-"Nominal pH" coordinate is used only as a starting value for the fit.
+"Nominal pH" coordinate is used only as a starting value for the fit; where it
+is absent, `electrode_pH` is used instead.
 
 ## Adding a dataset
 

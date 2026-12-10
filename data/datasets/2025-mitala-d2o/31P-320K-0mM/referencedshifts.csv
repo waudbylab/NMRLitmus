@@ -1,36 +1,70 @@
-# Converted from data/valarie_d2o/ on main by analysis/tools/convert_2025_yaml.py
-# Number of spectra: 30
+# NMRAnalysis.jl 0.5.0
+# Analysis: peak tracking (1D)
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/11/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/23/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/35/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/47/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/59/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/71/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/83/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/95/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/107/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/119/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/131/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/143/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/155/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/167/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/179/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/191/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/203/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/215/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/227/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/239/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/251/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/263/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/275/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/287/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/299/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/311/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/323/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/335/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/347/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/359/fid
+# Source: /Users/chris/NMR/crick-701/23122025-waudbyc/371/fid
+# Number of spectra: 31
 # Nucleus: 31P
-# Coordinates: Nominal pH
-# Referenced indirectly to DSS on the IUPAC unified scale (Xi)
-plane,Nominal pH,P_phosphate_1 (ppm)
-1,11.28,2.899939
-2,10.71,2.841950
-3,10.18,2.832179
-4,9.91,2.825465
-5,9.58,2.799827
-6,9.25,2.775411
-7,8.98,2.729019
-8,8.78,2.706434
-9,8.51,2.640509
-10,8.25,2.559935
-11,8.05,2.461048
-12,7.77,2.251061
-13,7.57,2.047797
-14,7.27,1.657743
-15,7.04,1.317128
-16,6.79,0.945386
-17,6.52,0.632854
-18,6.29,0.427751
-19,6.03,0.273931
-20,5.64,0.147575
-21,5.46,0.119492
-22,5.09,0.087751
-23,4.94,0.081651
-24,4.63,0.072490
-25,4.32,0.067611
-26,4.13,0.065780
-27,3.9,0.062728
-28,3.59,0.060286
-29,3.23,0.055403
-30,2.63,0.049299
+# Coordinates: x
+# Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+# Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+plane,x,P-phosphate (ppm)
+1,11.28,2.8998801464563684
+2,10.71,2.841876968862067
+3,10.18,2.8323845360223032
+4,9.91,2.8252478629919864
+5,9.58,2.800184008000528
+6,9.25,2.775467673910015
+7,8.98,2.7290119357648024
+8,8.78,2.706521182060939
+9,8.51,2.6400737378473593
+10,8.25,2.559962787085368
+11,8.05,2.4608547175564155
+12,7.77,2.2512287698450706
+13,7.57,2.0472917239278132
+14,7.27,1.6574220931264705
+15,7.04,1.317525953892229
+16,6.79,0.9452692675271379
+17,6.52,0.6328191926030513
+18,6.29,0.42777452891051837
+19,6.03,0.27373634314820094
+20,5.64,0.147225863722511
+21,5.46,0.11982031655755065
+22,5.09,0.08769047665779794
+23,4.94,0.08122280736877485
+24,4.63,0.07259973267004227
+25,4.32,0.06748483127871907
+26,4.13,0.06544783603956716
+27,3.9,0.06276410657868325
+28,3.59,0.06014626396932954
+29,3.23,0.05497410215937748
+30,2.63,0.04939552722404983
+31,2.0,0.035324754454890694
