@@ -1,0 +1,741 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2011\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2131\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2251\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2371\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2491\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2611\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2731\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2851\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2041\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2161\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2281\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2401\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2521\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2641\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2761\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2881\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2071\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2191\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2311\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2431\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2551\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2671\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2791\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2911\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2101\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2221\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2341\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2461\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2581\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2701\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2821\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2941\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Coordinates: Nominal pH
+# Referenced to reference, placed at 0.0 ppm
+label,reference,line,plane,shift (ppm)
+reference,true,1,1,0.06378709188872789
+reference,true,1,2,0.06402508390646418
+reference,true,1,3,0.06416484562300258
+reference,true,1,4,0.06395707647781325
+reference,true,1,5,0.06409963531858094
+reference,true,1,6,0.06401782237883386
+reference,true,1,7,0.06402620981501682
+reference,true,1,8,0.06394935716867513
+reference,true,1,9,0.06405913392236838
+reference,true,1,10,0.06434128210207436
+reference,true,1,11,0.06429998374451441
+reference,true,1,12,0.06449758013633865
+reference,true,1,13,0.06450461694009953
+reference,true,1,14,0.06491718322998662
+reference,true,1,15,0.06522003087650309
+reference,true,1,16,0.06500610401117057
+reference,true,1,17,0.06501419886146657
+reference,true,1,18,0.06516223343420643
+reference,true,1,19,0.06521185707894663
+reference,true,1,20,0.06524855980307688
+reference,true,1,21,0.0652946862792226
+reference,true,1,22,0.06514969778490233
+reference,true,1,23,0.0653917339531241
+reference,true,1,24,0.06519848555056182
+reference,true,1,25,0.06528391608864394
+reference,true,1,26,0.06517727177238798
+reference,true,1,27,0.06517686048087111
+reference,true,1,28,0.06491081041423405
+reference,true,1,29,0.06488857037690476
+reference,true,1,30,0.0648131634903814
+reference,true,1,31,0.06444732085748847
+reference,true,1,32,0.06392732636682917
+imidazole,false,1,1,7.826939604733973
+imidazole,false,1,2,7.828560155813397
+imidazole,false,1,3,7.831157933380903
+imidazole,false,1,4,7.83206653033716
+imidazole,false,1,5,7.836975077643067
+imidazole,false,1,6,7.842932449254302
+imidazole,false,1,7,7.853019080167149
+imidazole,false,1,8,7.85814377302726
+imidazole,false,1,9,7.86379104522189
+imidazole,false,1,10,7.889250004900097
+imidazole,false,1,11,7.928669998614274
+imidazole,false,1,12,8.013144348819838
+imidazole,false,1,13,8.136948270899692
+imidazole,false,1,14,8.307214930617832
+imidazole,false,1,15,8.465847098895289
+imidazole,false,1,16,8.438221001904015
+imidazole,false,1,17,8.577585138048718
+imidazole,false,1,18,8.665841157240784
+imidazole,false,1,19,8.688387439482392
+imidazole,false,1,20,8.705316546520628
+imidazole,false,1,21,8.724673635096694
+imidazole,false,1,22,8.731478453896885
+imidazole,false,1,23,8.74130952144899
+imidazole,false,1,24,8.743249871567313
+imidazole,false,1,25,8.741369666537846
+imidazole,false,1,26,8.746331263848441
+imidazole,false,1,27,8.746350944684835
+imidazole,false,1,28,8.746879147600676
+imidazole,false,1,29,8.74784109193907
+imidazole,false,1,30,8.74652996567019
+imidazole,false,1,31,8.74701281240932
+imidazole,false,1,32,8.747197666396895
+formate,false,1,1,8.50808839366978
+formate,false,1,2,8.508106555497553
+formate,false,1,3,8.50844831996019
+formate,false,1,4,8.508371850587118
+formate,false,1,5,8.508378137553363
+formate,false,1,6,8.508527897013423
+formate,false,1,7,8.508276394501426
+formate,false,1,8,8.508420848290042
+formate,false,1,9,8.508421648542058
+formate,false,1,10,8.508763572079221
+formate,false,1,11,8.508445345960808
+formate,false,1,12,8.508734694706998
+formate,false,1,13,8.508849269086129
+formate,false,1,14,8.50883748245137
+formate,false,1,15,8.509331780839142
+formate,false,1,16,8.509027838374893
+formate,false,1,17,8.508895193361006
+formate,false,1,18,8.5078702101573
+formate,false,1,19,8.50754800228307
+formate,false,1,20,8.506507136064963
+formate,false,1,21,8.503470632549167
+formate,false,1,22,8.501166333586058
+formate,false,1,23,8.488293031354445
+formate,false,1,24,8.477798047974607
+formate,false,1,25,8.493706940385142
+formate,false,1,26,8.441608127325496
+formate,false,1,27,8.398739296971314
+formate,false,1,28,8.36084607180184
+formate,false,1,29,8.329503193121297
+formate,false,1,30,8.313890077193676
+formate,false,1,31,8.303894682430586
+formate,false,1,32,8.296805132872246
+imidazole 2,false,1,1,7.189765173160976
+imidazole 2,false,1,2,7.18925869385128
+imidazole 2,false,1,3,7.190283677840798
+imidazole 2,false,1,4,7.190960445638218
+imidazole 2,false,1,5,7.192702509820894
+imidazole 2,false,1,6,7.196939579549299
+imidazole 2,false,1,7,7.199260407061284
+imidazole 2,false,1,8,7.203167719954562
+imidazole 2,false,1,9,7.204615242800403
+imidazole 2,false,1,10,7.214907477671761
+imidazole 2,false,1,11,7.229853811349576
+imidazole 2,false,1,12,7.262074132751084
+imidazole 2,false,1,13,7.309192088191337
+imidazole 2,false,1,14,7.374585501730055
+imidazole 2,false,1,15,7.434656069635023
+imidazole 2,false,1,16,7.423906856372177
+imidazole 2,false,1,17,7.47779864647134
+imidazole 2,false,1,18,7.511786010483624
+imidazole 2,false,1,19,7.519368797519199
+imidazole 2,false,1,20,7.527161244783838
+imidazole 2,false,1,21,7.534925207718935
+imidazole 2,false,1,22,7.53651910218349
+imidazole 2,false,1,23,7.540183428111048
+imidazole 2,false,1,24,7.541560825192573
+imidazole 2,false,1,25,7.5388641461811305
+imidazole 2,false,1,26,7.54102302123747
+imidazole 2,false,1,27,7.541623671326327
+imidazole 2,false,1,28,7.542176296202607
+imidazole 2,false,1,29,7.542064848396594
+imidazole 2,false,1,30,7.542676867050403
+imidazole 2,false,1,31,7.542564510315013
+imidazole 2,false,1,32,7.540893798879506
+methylimidazole,false,1,1,7.027681745531602
+methylimidazole,false,1,2,7.028641859065781
+methylimidazole,false,1,3,7.034752424262107
+methylimidazole,false,1,4,7.038653997972721
+methylimidazole,false,1,5,7.046727610189697
+methylimidazole,false,1,6,7.063175255389855
+methylimidazole,false,1,7,7.082279675583836
+methylimidazole,false,1,8,7.09385059079586
+methylimidazole,false,1,9,7.102261861657998
+methylimidazole,false,1,10,7.138298590376456
+methylimidazole,false,1,11,7.179190100085492
+methylimidazole,false,1,12,7.233780870419569
+methylimidazole,false,1,13,7.276652917981833
+methylimidazole,false,1,14,7.30817785593169
+methylimidazole,false,1,15,7.325460843154648
+methylimidazole,false,1,16,7.32274506214856
+methylimidazole,false,1,17,7.333798201333733
+methylimidazole,false,1,18,7.338862923630289
+methylimidazole,false,1,19,7.340150484410342
+methylimidazole,false,1,20,7.341135133765897
+methylimidazole,false,1,21,7.342082921935432
+methylimidazole,false,1,22,7.342164785920866
+methylimidazole,false,1,23,7.342849608992681
+methylimidazole,false,1,24,7.342808962796395
+methylimidazole,false,1,25,7.342663407069826
+methylimidazole,false,1,26,7.342797454234999
+methylimidazole,false,1,27,7.342890765780467
+methylimidazole,false,1,28,7.342818797720178
+methylimidazole,false,1,29,7.342842571679593
+methylimidazole,false,1,30,7.342891885284027
+methylimidazole,false,1,31,7.342562519204227
+methylimidazole,false,1,32,7.342002788530217
+tfp,false,1,1,6.753207185113563
+tfp,false,1,2,6.753043332040665
+tfp,false,1,3,6.754262063391561
+tfp,false,1,4,6.754688503027721
+tfp,false,1,5,6.756102874461319
+tfp,false,1,6,6.758798795586117
+tfp,false,1,7,6.76192386561286
+tfp,false,1,8,6.764525874493233
+tfp,false,1,9,6.766002822903633
+tfp,false,1,10,6.774754020531345
+tfp,false,1,11,6.787287271404965
+tfp,false,1,12,6.811627744095452
+tfp,false,1,13,6.84161450907736
+tfp,false,1,14,6.877063662979693
+tfp,false,1,15,6.9018464953630865
+tfp,false,1,16,6.896815585178805
+tfp,false,1,17,6.91586233664526
+tfp,false,1,18,6.925669075734773
+tfp,false,1,19,6.928327877423121
+tfp,false,1,20,6.9303244193653155
+tfp,false,1,21,6.932226841447942
+tfp,false,1,22,6.932891772377497
+tfp,false,1,23,6.933970297614876
+tfp,false,1,24,6.9339545415856945
+tfp,false,1,25,6.933219378032578
+tfp,false,1,26,6.934186758934242
+tfp,false,1,27,6.934091189837743
+tfp,false,1,28,6.934347802771487
+tfp,false,1,29,6.933962293608394
+tfp,false,1,30,6.933748880431324
+tfp,false,1,31,6.933456544990552
+tfp,false,1,32,6.933229957642559
+dfhba,false,1,1,6.159687596330657
+dfhba,false,1,2,6.163174584113739
+dfhba,false,1,3,6.181428276112564
+dfhba,false,1,4,6.192955315824039
+dfhba,false,1,5,6.215747088375102
+dfhba,false,1,6,6.256886469338904
+dfhba,false,1,7,6.299540618535256
+dfhba,false,1,8,6.322578985091887
+dfhba,false,1,9,6.337690726410836
+dfhba,false,1,10,6.395193992019156
+dfhba,false,1,11,6.447849227985217
+dfhba,false,1,12,6.50151318281908
+dfhba,false,1,13,6.534994485407466
+dfhba,false,1,14,6.555551117636942
+dfhba,false,1,15,6.5657129733328565
+dfhba,false,1,16,6.564055342422291
+dfhba,false,1,17,6.569856611416383
+dfhba,false,1,18,6.572655626435805
+dfhba,false,1,19,6.573779331075872
+dfhba,false,1,20,6.574062202457441
+dfhba,false,1,21,6.574972478785976
+dfhba,false,1,22,6.574916442675919
+dfhba,false,1,23,6.576089156050735
+dfhba,false,1,24,6.577041247341989
+dfhba,false,1,25,6.575752527129562
+dfhba,false,1,26,6.580322653181061
+dfhba,false,1,27,6.586756007511221
+dfhba,false,1,28,6.5965445235384115
+dfhba,false,1,29,6.611388652323965
+dfhba,false,1,30,6.6243380916900945
+dfhba,false,1,31,6.63602492009324
+dfhba,false,1,32,6.646578409564945
+dfhba,false,2,1,6.142500755331564
+dfhba,false,2,2,6.146063950002831
+dfhba,false,2,3,6.164570220412094
+dfhba,false,2,4,6.171968015405599
+dfhba,false,2,5,6.199191888415822
+dfhba,false,2,6,6.242154619426958
+dfhba,false,2,7,6.283809453886555
+dfhba,false,2,8,6.307109314719373
+dfhba,false,2,9,6.322552337636634
+dfhba,false,2,10,6.380025262657372
+dfhba,false,2,11,6.433087084615637
+dfhba,false,2,12,6.487844255873104
+dfhba,false,2,13,6.5214443371306166
+dfhba,false,2,14,6.542500620753902
+dfhba,false,2,15,6.552485994840442
+dfhba,false,2,16,6.5506827659496425
+dfhba,false,2,17,6.5565375201430856
+dfhba,false,2,18,6.559305283126429
+dfhba,false,2,19,6.56024526917969
+dfhba,false,2,20,6.560774842531322
+dfhba,false,2,21,6.5616483239892425
+dfhba,false,2,22,6.561463029230799
+dfhba,false,2,23,6.562756943789445
+dfhba,false,2,24,6.563515819162181
+dfhba,false,2,25,6.562336984162112
+dfhba,false,2,26,6.566701198727912
+dfhba,false,2,27,6.572933228164605
+dfhba,false,2,28,6.582643426365934
+dfhba,false,2,29,6.597176683667027
+dfhba,false,2,30,6.609729838054921
+dfhba,false,2,31,6.621271640728314
+dfhba,false,2,32,6.631616993692808
+maleate,false,1,1,6.037190942439969
+maleate,false,1,2,6.037136423229435
+maleate,false,1,3,6.037543056730553
+maleate,false,1,4,6.037492925478572
+maleate,false,1,5,6.037742710219506
+maleate,false,1,6,6.038135090030615
+maleate,false,1,7,6.038684149063887
+maleate,false,1,8,6.039092091126887
+maleate,false,1,9,6.0395320682987155
+maleate,false,1,10,6.041524159812072
+maleate,false,1,11,6.043887694134402
+maleate,false,1,12,6.049967633174672
+maleate,false,1,13,6.061336081587414
+maleate,false,1,14,6.085934844641117
+maleate,false,1,15,6.124847735124654
+maleate,false,1,16,6.114739012174276
+maleate,false,1,17,6.173472450097174
+maleate,false,1,18,6.246498410098803
+maleate,false,1,19,6.273158074981699
+maleate,false,1,20,6.300934501307417
+maleate,false,1,21,6.336933354478517
+maleate,false,1,22,6.350308393209679
+maleate,false,1,23,6.37338061240594
+maleate,false,1,24,6.3788257034750515
+maleate,false,1,25,6.367849023664482
+maleate,false,1,26,6.385560779797375
+maleate,false,1,27,6.389135542268439
+maleate,false,1,28,6.3925632881451335
+maleate,false,1,29,6.398608702873785
+maleate,false,1,30,6.406297517497306
+maleate,false,1,31,6.4176094712147576
+maleate,false,1,32,6.435875040290576
+sodium cacodylate,false,1,1,1.6517952424199551
+sodium cacodylate,false,1,2,1.651886798564923
+sodium cacodylate,false,1,3,1.6523344955942254
+sodium cacodylate,false,1,4,1.6523535064917656
+sodium cacodylate,false,1,5,1.6527607978262688
+sodium cacodylate,false,1,6,1.6535395213510855
+sodium cacodylate,false,1,7,1.654538606219504
+sodium cacodylate,false,1,8,1.6552382257103666
+sodium cacodylate,false,1,9,1.655782805430867
+sodium cacodylate,false,1,10,1.65885644898885
+sodium cacodylate,false,1,11,1.6633991297370825
+sodium cacodylate,false,1,12,1.6748113614988627
+sodium cacodylate,false,1,13,1.6952456851935414
+sodium cacodylate,false,1,14,1.7364353290563828
+sodium cacodylate,false,1,15,1.7948239536399497
+sodium cacodylate,false,1,16,1.7814799937812842
+sodium cacodylate,false,1,17,1.8582809593743481
+sodium cacodylate,false,1,18,1.93496746138395
+sodium cacodylate,false,1,19,1.9587580755592757
+sodium cacodylate,false,1,20,1.981447782589159
+sodium cacodylate,false,1,21,2.0083859076842625
+sodium cacodylate,false,1,22,2.017722051560538
+sodium cacodylate,false,1,23,2.0331194062780833
+sodium cacodylate,false,1,24,2.036532412489106
+sodium cacodylate,false,1,25,2.029432890606381
+sodium cacodylate,false,1,26,2.041190079603372
+sodium cacodylate,false,1,27,2.0443077448382345
+sodium cacodylate,false,1,28,2.0479984484547042
+sodium cacodylate,false,1,29,2.0558973182963953
+sodium cacodylate,false,1,30,2.066873926922181
+sodium cacodylate,false,1,31,2.0848316969079934
+sodium cacodylate,false,1,32,2.120760604864427
+btp,false,1,1,1.7109192163853084
+btp,false,1,2,1.7211664729127014
+btp,false,1,3,1.7637338737745905
+btp,false,1,4,1.7850157128636583
+btp,false,1,5,1.8180527014239196
+btp,false,1,6,1.8590394726100747
+btp,false,1,7,1.8887512628437388
+btp,false,1,8,1.9012702336559506
+btp,false,1,9,1.9090950853832775
+btp,false,1,10,1.934978279484349
+btp,false,1,11,1.9586952390563825
+btp,false,1,12,1.9931249766426944
+btp,false,1,13,2.033696099423522
+btp,false,1,14,2.0877230162312244
+btp,false,1,15,2.1418155549420934
+btp,false,1,16,2.1324131849214143
+btp,false,1,17,2.1860395422880905
+btp,false,1,18,2.226249352246059
+btp,false,1,19,2.2368778682853616
+btp,false,1,20,2.2463295048367877
+btp,false,1,21,2.2569206303961775
+btp,false,1,22,2.2603614653723128
+btp,false,1,23,2.2659461161773873
+btp,false,1,24,2.266956067862263
+btp,false,1,25,2.2646684693211334
+btp,false,1,26,2.2683872281712194
+btp,false,1,27,2.268937132503517
+btp,false,1,28,2.268899241522749
+btp,false,1,29,2.269076417546968
+btp,false,1,30,2.2690625961564144
+btp,false,1,31,2.2687187414355057
+btp,false,1,32,2.2684464856423907
+sodium acetate,false,1,1,1.9623464101192938
+sodium acetate,false,1,2,1.962402821696497
+sodium acetate,false,1,3,1.9626633112522618
+sodium acetate,false,1,4,1.9624613048371984
+sodium acetate,false,1,5,1.9625854586047602
+sodium acetate,false,1,6,1.9625106793238973
+sodium acetate,false,1,7,1.9625463961025007
+sodium acetate,false,1,8,1.962538927280175
+sodium acetate,false,1,9,1.9626092063392613
+sodium acetate,false,1,10,1.9629602356263536
+sodium acetate,false,1,11,1.9629395136974905
+sodium acetate,false,1,12,1.9632960684803928
+sodium acetate,false,1,13,1.963713558691941
+sodium acetate,false,1,14,1.9649499116499596
+sodium acetate,false,1,15,1.9669862080232796
+sodium acetate,false,1,16,1.966326550731191
+sodium acetate,false,1,17,1.9697448858574764
+sodium acetate,false,1,18,1.977366897720405
+sodium acetate,false,1,19,1.982273019956151
+sodium acetate,false,1,20,1.989822262490281
+sodium acetate,false,1,22,2.0212008451517476
+sodium acetate,false,1,23,2.065687044136073
+sodium acetate,false,1,24,2.085747905057204
+sodium acetate,false,1,25,2.050428770853581
+sodium acetate,false,1,26,2.119561662101782
+sodium acetate,false,1,27,2.1357835394691174
+sodium acetate,false,1,28,2.1429602563606274
+sodium acetate,false,1,29,2.146914196308962
+sodium acetate,false,1,30,2.1483385281771574
+sodium acetate,false,1,31,2.148862723123721
+sodium acetate,false,1,32,2.1489258882527964
+methylimidazole 2,false,1,1,2.409124239824924
+methylimidazole 2,false,1,2,2.4101617641713493
+methylimidazole 2,false,1,3,2.415205054548737
+methylimidazole 2,false,1,4,2.418357761708963
+methylimidazole 2,false,1,5,2.4251634440946495
+methylimidazole 2,false,1,6,2.4389998051625588
+methylimidazole 2,false,1,7,2.4631871715086806
+methylimidazole 2,false,1,8,2.464464870683877
+methylimidazole 2,false,1,9,2.471526122091077
+methylimidazole 2,false,1,10,2.5016062830213515
+methylimidazole 2,false,1,11,2.535839637127752
+methylimidazole 2,false,1,12,2.581331689801391
+methylimidazole 2,false,1,13,2.616567570476069
+methylimidazole 2,false,1,14,2.6425778515518554
+methylimidazole 2,false,1,15,2.6563559250974165
+methylimidazole 2,false,1,16,2.6543085444755494
+methylimidazole 2,false,1,17,2.6628823360147553
+methylimidazole 2,false,1,18,2.6670859614137723
+methylimidazole 2,false,1,19,2.6680416978319816
+methylimidazole 2,false,1,20,2.668839335098592
+methylimidazole 2,false,1,21,2.6696220356034592
+methylimidazole 2,false,1,22,2.669723099407468
+methylimidazole 2,false,1,23,2.6702540432337774
+methylimidazole 2,false,1,24,2.670183857496379
+methylimidazole 2,false,1,25,2.6701035392438364
+methylimidazole 2,false,1,26,2.6733515338471827
+methylimidazole 2,false,1,27,2.6702532213273122
+methylimidazole 2,false,1,28,2.670099587811074
+methylimidazole 2,false,1,29,2.6700691709334046
+methylimidazole 2,false,1,30,2.6700062881390116
+methylimidazole 2,false,1,31,2.669645367174845
+methylimidazole 2,false,1,32,2.6692540790577888
+sodium succinate,false,1,1,2.448718329434048
+sodium succinate,false,1,2,2.4488746653349787
+sodium succinate,false,1,3,2.449070203121968
+sodium succinate,false,1,4,2.4489752673671807
+sodium succinate,false,1,5,2.449070682708229
+sodium succinate,false,1,6,2.449066701730771
+sodium succinate,false,1,7,2.4491386420730596
+sodium succinate,false,1,8,2.449156358711245
+sodium succinate,false,1,9,2.449234883976908
+sodium succinate,false,1,10,2.449697543472376
+sodium succinate,false,1,11,2.4499518616327745
+sodium succinate,false,1,12,2.4508539392222333
+sodium succinate,false,1,13,2.452307881724165
+sodium succinate,false,1,14,2.45604886201862
+sodium succinate,false,1,15,2.462549100474871
+sodium succinate,false,1,16,2.460610987481547
+sodium succinate,false,1,17,2.472219913316147
+sodium succinate,false,1,18,2.494029408809663
+sodium succinate,false,1,19,2.5055598825149334
+sodium succinate,false,1,20,2.520846274025236
+sodium succinate,false,1,21,2.5496033888472818
+sodium succinate,false,1,22,2.5650829750491013
+sodium succinate,false,1,23,2.6096195178624613
+sodium succinate,false,1,24,2.6299572067150403
+sodium succinate,false,1,25,2.5948263329322354
+sodium succinate,false,1,26,2.6733515338471827
+sodium succinate,false,1,27,2.7029746629593134
+sodium succinate,false,1,28,2.7196804932774254
+sodium succinate,false,1,29,2.7299980610263783
+sodium succinate,false,1,30,2.734100492180514
+sodium succinate,false,1,31,2.736199997593277
+sodium succinate,false,1,32,2.737263120712178
+b-alanine,false,1,1,2.516957283011547
+b-alanine,false,1,2,2.535269143714441
+b-alanine,false,1,3,2.570208864419383
+b-alanine,false,1,4,2.578232509788517
+b-alanine,false,1,5,2.5864674862601413
+b-alanine,false,1,6,2.592737367181236
+b-alanine,false,1,7,2.5954691441029207
+b-alanine,false,1,8,2.596433350337171
+b-alanine,false,1,9,2.597018682307206
+b-alanine,false,1,10,2.598605301771509
+b-alanine,false,1,11,2.5995006514947288
+b-alanine,false,1,12,2.6002447576772383
+b-alanine,false,1,13,2.600601615369674
+b-alanine,false,1,14,2.6013490051196007
+b-alanine,false,1,15,2.601862705007513
+b-alanine,false,1,16,2.6015943272215485
+b-alanine,false,1,17,2.6021279795430594
+b-alanine,false,1,18,2.6031212886412547
+b-alanine,false,1,19,2.6038900105075182
+b-alanine,false,1,20,2.6049457971382703
+b-alanine,false,1,21,2.6080125040122155
+b-alanine,false,1,22,2.610442420446398
+b-alanine,false,1,23,2.624257105661548
+b-alanine,false,1,24,2.6353712642679477
+b-alanine,false,1,25,2.6185009838055526
+b-alanine,false,1,26,2.6864403358748303
+b-alanine,false,1,27,2.7290845891545237
+b-alanine,false,1,28,2.777446225768102
+b-alanine,false,1,29,2.8195063029923197
+b-alanine,false,1,30,2.8408564647850163
+b-alanine,false,1,31,2.854006587083009
+b-alanine,false,1,32,2.8628609285173243
+btp 2,false,1,1,2.734027506482247
+btp 2,false,1,2,2.74980863155871
+btp 2,false,1,3,2.8154232902929954
+btp 2,false,1,4,2.8481242660515695
+btp 2,false,1,5,2.8985924691247824
+btp 2,false,1,6,2.9676641189374253
+btp 2,false,1,7,3.00492641081779
+btp 2,false,1,8,3.022792370366275
+btp 2,false,1,9,3.033654768559833
+btp 2,false,1,10,3.0674475133403605
+btp 2,false,1,11,3.0946235701044578
+btp 2,false,1,12,3.127805464224732
+btp 2,false,1,13,3.1622303836919325
+btp 2,false,1,14,3.2059255878431165
+btp 2,false,1,15,3.249273820856899
+btp 2,false,1,16,3.2419002186892865
+btp 2,false,1,17,3.2851929601134935
+btp 2,false,1,18,3.3177509496283855
+btp 2,false,1,19,3.3265223723693196
+btp 2,false,1,20,3.334269146817266
+btp 2,false,1,21,3.342903670880913
+btp 2,false,1,22,3.345634526940287
+btp 2,false,1,23,3.350217814085789
+btp 2,false,1,24,3.3511069039989967
+btp 2,false,1,25,3.3491830385259678
+btp 2,false,1,26,3.352158790908105
+btp 2,false,1,27,3.352530964711894
+btp 2,false,1,28,3.35252737136922
+btp 2,false,1,29,3.352710889286462
+btp 2,false,1,30,3.352670925313042
+btp 2,false,1,31,3.352286583106647
+btp 2,false,1,32,3.351921699872177
+piperazine,false,1,1,2.9574771359689196
+piperazine,false,1,2,2.991318615365129
+piperazine,false,1,3,3.0733773464110534
+piperazine,false,1,4,3.096758294309146
+piperazine,false,1,5,3.1220907112440752
+piperazine,false,1,6,3.1434285236394466
+piperazine,false,1,7,3.1537104708331616
+piperazine,false,1,8,3.1574611563172015
+piperazine,false,1,9,3.1595948111196615
+piperazine,false,1,10,3.165949880637938
+piperazine,false,1,11,3.170641746009503
+piperazine,false,1,12,3.176784104951605
+piperazine,false,1,13,3.184220597351623
+piperazine,false,1,14,3.1968133203710845
+piperazine,false,1,15,3.216725347865066
+piperazine,false,1,16,3.212462393806213
+piperazine,false,1,17,3.2464180746053484
+piperazine,false,1,18,3.3083021907035333
+piperazine,false,1,19,3.3401522485687662
+piperazine,false,1,20,3.3822253408713365
+piperazine,false,1,21,3.458454594806216
+piperazine,false,1,22,3.497224319517526
+piperazine,false,1,23,3.579473771307383
+piperazine,false,1,24,3.603367790795338
+piperazine,false,1,25,3.5579188165593223
+piperazine,false,1,26,3.6332018009055753
+piperazine,false,1,27,3.6441827852780446
+piperazine,false,1,28,3.6485652985793604
+piperazine,false,1,29,3.6509634771035793
+piperazine,false,1,30,3.6518426250836793
+piperazine,false,1,31,3.6520836290344114
+piperazine,false,1,32,3.6523260343538877
+b-alanine 2,false,1,1,3.0957002367933826
+b-alanine 2,false,1,2,3.126262922771728
+b-alanine 2,false,1,3,3.184560724410078
+b-alanine 2,false,1,4,3.1981120434520505
+b-alanine 2,false,1,5,3.2118091067690018
+b-alanine 2,false,1,6,3.222361104484407
+b-alanine 2,false,1,7,3.2269516149043893
+b-alanine 2,false,1,8,3.2286049259716405
+b-alanine 2,false,1,9,3.229516150507303
+b-alanine 2,false,1,10,3.2321646747178328
+b-alanine 2,false,1,11,3.2334563451757625
+b-alanine 2,false,1,12,3.234632228875837
+b-alanine 2,false,1,13,3.2352406668860865
+b-alanine 2,false,1,14,3.235978999572528
+b-alanine 2,false,1,15,3.2373121639691402
+b-alanine 2,false,1,16,3.2365235163257853
+b-alanine 2,false,1,17,3.2368487994257356
+b-alanine 2,false,1,18,3.23727462478401
+b-alanine 2,false,1,19,3.237625473655737
+b-alanine 2,false,1,20,3.2380864683403816
+b-alanine 2,false,1,21,3.239346509685529
+b-alanine 2,false,1,22,3.240219524299743
+b-alanine 2,false,1,23,3.2458214882229908
+b-alanine 2,false,1,24,3.2501210629936264
+b-alanine 2,false,1,25,3.2434670170552975
+b-alanine 2,false,1,26,3.2663394729373514
+b-alanine 2,false,1,27,3.2869141905436337
+b-alanine 2,false,1,28,3.305832020700276
+b-alanine 2,false,1,29,3.32229234312208
+b-alanine 2,false,1,30,3.3307062153686577
+b-alanine 2,false,1,31,3.336119865942217
+b-alanine 2,false,1,32,3.339963769178727
+btp 3,false,1,1,3.639617822216246
+btp 3,false,1,2,3.643720032587881
+btp 3,false,1,3,3.6608153002312687
+btp 3,false,1,4,3.6691901239825477
+btp 3,false,1,5,3.6823645857171807
+btp 3,false,1,6,3.6990604107212537
+btp 3,false,1,7,3.7102751398285445
+btp 3,false,1,8,3.7151594318260885
+btp 3,false,1,9,3.718173881236126
+btp 3,false,1,10,3.7281830576465156
+btp 3,false,1,11,3.7368969887335983
+btp 3,false,1,12,3.749196742102222
+btp 3,false,1,13,3.7630201155628713
+btp 3,false,1,14,3.7824730956146424
+btp 3,false,1,15,3.80203612406944
+btp 3,false,1,16,3.7985887231293534
+btp 3,false,1,17,3.8179241015447642
+btp 3,false,1,18,3.832442903330977
+btp 3,false,1,19,3.836389900954224
+btp 3,false,1,20,3.839843903461513
+btp 3,false,1,21,3.843714760983941
+btp 3,false,1,22,3.844893666741746
+btp 3,false,1,23,3.84701497944158
+btp 3,false,1,24,3.8473521368046324
+btp 3,false,1,25,3.8465702144822798
+btp 3,false,1,26,3.847852051750639
+btp 3,false,1,27,3.848007700686648
+btp 3,false,1,28,3.8479399710595885
+btp 3,false,1,29,3.8479861220744978
+btp 3,false,1,30,3.847927091663244
+btp 3,false,1,31,3.847610133389033
+btp 3,false,1,32,3.84724592430515
+tris,false,1,1,3.568590959804385
+tris,false,1,2,3.5698892652691363
+tris,false,1,3,3.576692644408042
+tris,false,1,4,3.5808827368253064
+tris,false,1,5,3.5897121171723145
+tris,false,1,6,3.6066072880918454
+tris,false,1,7,3.6252308556781703
+tris,false,1,8,3.635847225182491
+tris,false,1,9,3.6433536547875636
+tris,false,1,10,3.673264848868423
+tris,false,1,11,3.703455416453498
+tris,false,1,12,3.7384305081617275
+tris,false,1,15,3.7869831021731017
+tris,false,1,16,3.785626039915297
+tris,false,1,17,3.790723954989279
+tris,false,1,18,3.793136407088885
+tris,false,1,19,3.793789605471052
+tris,false,1,20,3.794212692184423
+tris,false,1,21,3.7946835337722775
+tris,false,1,22,3.7947130279360692
+tris,false,1,23,3.7950561088494417
+tris,false,1,24,3.795010388286524
+tris,false,1,25,3.7950012216477136
+tris,false,1,26,3.795031785257385
+tris,false,1,27,3.7950269720359655
+tris,false,1,28,3.794904984509433
+tris,false,1,29,3.7948999893398487
+tris,false,1,30,3.794773451317883
+tris,false,1,31,3.7944607396076213
+tris,false,1,32,3.7940201051946
+glycine,false,1,1,3.350869464417562
+glycine,false,1,2,3.3852586147220576
+glycine,false,1,3,3.4771481849645327
+glycine,false,1,4,3.5061589988301316
+glycine,false,1,5,3.539399127734859
+glycine,false,1,6,3.5681163727789458
+glycine,false,1,7,3.5824534694715298
+glycine,false,1,8,3.587516994169857
+glycine,false,1,9,3.5903299938912085
+glycine,false,1,10,3.59810657355222
+glycine,false,1,11,3.60243752848997
+glycine,false,1,12,3.605827512985504
+glycine,false,1,13,3.6074681570080234
+glycine,false,1,14,3.6086646324276943
+glycine,false,1,15,3.609609879818732
+glycine,false,1,16,3.6093160451316697
+glycine,false,1,17,3.609699457168889
+glycine,false,1,18,3.609897400896082
+glycine,false,1,19,3.6100921211849033
+glycine,false,1,20,3.6102179457154184
+glycine,false,1,21,3.610566197492278
+glycine,false,1,22,3.61062900987612
+glycine,false,1,23,3.61188489239136
+glycine,false,1,24,3.612785677990003
+glycine,false,1,25,3.6114260213093443
+glycine,false,1,26,3.6174428391105713
+glycine,false,1,27,3.6267237730783948
+glycine,false,1,28,3.6431249628808997
+glycine,false,1,29,3.675328655908914
+glycine,false,1,30,3.713406766234388
+glycine,false,1,31,3.7609959195563
+glycine,false,1,32,3.8227926878436
+chloroacetate,false,1,1,4.101221225867403
+chloroacetate,false,1,2,4.101214105063835
+chloroacetate,false,1,3,4.101481116636501
+chloroacetate,false,1,4,4.1013391619443675
+chloroacetate,false,1,5,4.101422609562379
+chloroacetate,false,1,6,4.101358515697686
+chloroacetate,false,1,7,4.101334944327471
+chloroacetate,false,1,8,4.101414643958759
+chloroacetate,false,1,9,4.101428047366844
+chloroacetate,false,1,10,4.10182521247503
+chloroacetate,false,1,11,4.101656381576484
+chloroacetate,false,1,12,4.101823364775744
+chloroacetate,false,1,13,4.101940467498808
+chloroacetate,false,1,14,4.102218010058666
+chloroacetate,false,1,15,4.102851146321042
+chloroacetate,false,1,16,4.102512710652962
+chloroacetate,false,1,17,4.102750493281906
+chloroacetate,false,1,18,4.102938484055237
+chloroacetate,false,1,19,4.103115502252709
+chloroacetate,false,1,20,4.103296730951533
+chloroacetate,false,1,21,4.1037698301163426
+chloroacetate,false,1,22,4.104055931781944
+chloroacetate,false,1,23,4.1061883293566135
+chloroacetate,false,1,24,4.107996135694357
+chloroacetate,false,1,25,4.105289427694845
+chloroacetate,false,1,26,4.116064729374596
+chloroacetate,false,1,27,4.131444951411959
+chloroacetate,false,1,28,4.155182692202525
+chloroacetate,false,1,29,4.193744416757507
+chloroacetate,false,1,30,4.228182269769061
+chloroacetate,false,1,31,4.260764829499515
+chloroacetate,false,1,32,4.291240929904711
