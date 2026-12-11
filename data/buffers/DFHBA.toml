@@ -4,5 +4,5 @@ protonated_charge = 0
 rough_pKa = [3.0, 8.4]
 
 [resonances]
-H_DFHBA = { nucleus = "1H", description = "" }
-F_DFHBA = { nucleus = "19F", description = "" }
+H_DFHBA = { nucleus = "1H", description = "H3/H5 aromatic protons" }
+F_DFHBA = { nucleus = "19F", description = "F2/F6 aromatic fluorines" }
