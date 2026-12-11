@@ -4,5 +4,5 @@ protonated_charge = 1
 rough_pKa = [7.06]
 
 [resonances]
-H_imidazole_1 = { nucleus = "1H", description = "H2" }
-H_imidazole_2 = { nucleus = "1H", description = "H4/H5" }
+H_imidazole_H2 = { nucleus = "1H", description = "H2" }
+H_imidazole_H4H5 = { nucleus = "1H", description = "H4/H5" }
