@@ -127,6 +127,8 @@ export function buildReferencingConfig(nuclei, protonReferencing, dssShift, spec
         const h1Offset = protonReferencing === 'dss' ? (dssShift ?? 0) : -waterRef;
         config.nucleusConfigs[nucleus] = { mode: 'linked' };
         config.referenceOffsets[nucleus] = h1Offset;
+        // the fit derives linked offsets from 1H, so set it even with no 1H shifts
+        config.referenceOffsets['1H'] = h1Offset;
         config.refineReferences[nucleus] = false;
         config.linkedToProton.push(nucleus);
       }

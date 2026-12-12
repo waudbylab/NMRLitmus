@@ -5,4 +5,4 @@ rough_pKa = [1.85, 6.02]
 notes = ""
 
 [resonances]
-H_maleate_1 = { nucleus = "1H", description = "CH=CH" }
+H_maleate = { nucleus = "1H", description = "CH=CH" }

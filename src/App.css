@@ -346,17 +346,28 @@ section {
 
 /* Responsive tooltip positioning for small screens */
 @media (max-width: 768px) {
+  /* Anchor the tooltip to the full-width row rather than to the small icon,
+     so it always spans the row and cannot run off either edge of the screen. */
+  .condition-row {
+    position: relative;
+  }
+
+  .help-icon {
+    position: static;
+  }
+
   .help-icon[data-tooltip]::before {
-    left: auto;
+    left: 0;
     right: 0;
+    bottom: 100%;
     transform: none;
-    max-width: 240px;
+    width: auto;
+    max-width: none;
+    box-sizing: border-box;
   }
 
   .help-icon[data-tooltip]::after {
-    left: auto;
-    right: 10px;
-    transform: none;
+    display: none;
   }
 }
 
@@ -997,52 +1008,6 @@ section {
   font-family: var(--font-family-mono);
   font-weight: 500;
   color: var(--color-success);
-}
-
-/* Calculate Button */
-.calculate-button-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-border-lighter);
-}
-
-.calculate-button {
-  padding: var(--spacing-3quarter) var(--spacing-xl);
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  background: var(--color-accent);
-  color: white;
-  border: none;
-  border-radius: var(--radius-md);
-}
-
-.calculate-button:hover:not(:disabled) {
-  background: var(--color-accent-hover);
-}
-
-.calculate-button.loading {
-  opacity: 0.8;
-}
-
-.calculate-button .spinner {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin-right: var(--spacing-sm);
-  vertical-align: middle;
-}
-
-.disabled-reason {
-  margin-top: var(--spacing-sm);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-base);
 }
 
 /* Results Panel */

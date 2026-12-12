@@ -59,9 +59,9 @@ export function ConditionsPanel({
               data-tooltip="Ionic strength is calculated as I = 0.5 × Σ(ci × zi²) where ci is the molar concentration and zi is the charge of each ion.
 
 Examples:
-• 50 mM HEPES, 100 mM NaCl: I ≈ 0.10 M
-• 100 mM phosphate buffer (pH 7): I ≈ 0.15 M
-• 20 mM Tris, 150 mM NaCl: I ≈ 0.15 M"
+• 50 mM HEPES, 100 mM NaCl (pH 7.5): I ≈ 0.13 M
+• 100 mM sodium phosphate (pH 7): I ≈ 0.18 M
+• 20 mM Tris-HCl, 150 mM NaCl (pH 7.5): I ≈ 0.17 M"
               tabIndex="0"
               role="button"
               aria-label="Ionic strength information"

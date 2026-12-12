@@ -4,6 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { fitWithReassignment } from './fitting.js';
 import { predictShift, getBufferPKaValues } from './bufferModel.js';
+import { buildReferencingConfig, calculateWaterReference } from '../components/ReferencingPanel.jsx';
 
 // A one-site buffer with one 19F resonance, in the database format.
 const buffer = {
@@ -79,4 +80,24 @@ describe('ambiguous assignments', () => {
     expect(r.parameters.pH.value).toBeCloseTo(7.0, 2);
     expect(r.solutions).toBeUndefined();
   });
+});
+
+describe('referencing without 1H shifts', () => {
+  // 19F is referenced from 1H via Xi, so the 1H correction applies even when no
+  // 1H shift is entered. Offsets are what the spectrum is out by.
+  const cases = [
+    ['dss', 0.2, 0.2],
+    ['water', 0, -calculateWaterReference(conditions.temperature)],
+  ];
+  for (const [mode, dssShift, offset] of cases) {
+    it(`applies the ${mode} correction to 19F`, () => {
+      const ref = buildReferencingConfig(['19F'], mode, dssShift, {}, conditions.temperature);
+      const r = fitWithReassignment({ '19F': [shiftAt(7.0) + offset] }, [buffer], samplesMap,
+        { ...conditions, referenceOffsets: ref.referenceOffsets },
+        { linkedToProton: ref.linkedToProton, protonFrequency: ref.protonFrequency });
+      expect(r.success).toBe(true);
+      expect(r.parameters.ref_19F_linked.value).toBeCloseTo(offset, 6);
+      expect(r.parameters.pH.value).toBeCloseTo(7.0, 3);
+    });
+  }
 });

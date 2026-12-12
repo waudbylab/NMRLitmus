@@ -4,4 +4,4 @@ protonated_charge = 0
 rough_pKa = [2.8]
 
 [resonances]
-H_chloroacetate_1 = { nucleus = "1H", description = "CH2" }
+H_chloroacetate = { nucleus = "1H", description = "CH2" }

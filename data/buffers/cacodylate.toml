@@ -4,4 +4,4 @@ protonated_charge = 1
 rough_pKa = [1.85, 6.2]
 
 [resonances]
-H_caco_1 = { nucleus = "1H", description = "CH3" }
+H_cacodylate = { nucleus = "1H", description = "CH3" }
