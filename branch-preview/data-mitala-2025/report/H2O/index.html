@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration: H2O</title>
+<link rel="stylesheet" href="../../docs/shared.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+  main img { max-width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }
+  main table { border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; }
+  main th, main td { border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: left; }
+  main pre { background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }
+  .build { color: #666; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="page-container">
+<nav class="app-nav">
+  <a href="../../">Home</a>
+  <a href="../../docs/index.html">Theory</a>
+  <a href="../../docs/buffers.html">Reference data</a>
+  <a href="../../report/index.html" class="active">Calibration report</a>
+  <a href="../../docs/contribute.html">Contributing</a>
+</nav>
+<main>
+<h1>Calibration: H2O</h1>
+<p>Anchor: phosphate pKa 2 (source: PLACEHOLDER (computed, not a literature table)).</p>
+<h2>Blocks</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>shifts</th>
+<th>possible outliers</th>
+<th>median pH discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o 283 K 0.03 M</td>
+<td>428</td>
+<td>2</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 298 K 0.03 M</td>
+<td>428</td>
+<td>2</td>
+<td>0.006</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 310 K 0.03 M</td>
+<td>427</td>
+<td>5</td>
+<td>0.006</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 283 K 0.18 M</td>
+<td>429</td>
+<td>4</td>
+<td>0.006</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 298 K 0.18 M</td>
+<td>429</td>
+<td>3</td>
+<td>0.007</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 310 K 0.18 M</td>
+<td>425</td>
+<td>1</td>
+<td>0.006</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 283 K 0.33 M</td>
+<td>430</td>
+<td>0</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 298 K 0.33 M</td>
+<td>427</td>
+<td>3</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o 310 K 0.33 M</td>
+<td>423</td>
+<td>3</td>
+<td>0.005</td>
+</tr>
+</tbody>
+</table>
+<p>Possible outlier: a residual more than 5 times the typical residual of that peak in its dataset and, where the peak is pH-sensitive, a pH discrepancy above 0.03. pH discrepancy: residual ÷ dδ/dpH, how far in pH units a peak disagrees with its sample's fitted pH. If several buffers are flagged in the same sample, the sample, not the peaks, is the likely problem.</p>
+<p><img alt="pH-2025-mitala-h2o" src="plots/pH-2025-mitala-h2o.png" /></p>
+<h2>Warnings</h2>
+<ul>
+<li>caco pKa 1: poorly determined by the data (1.81 ± 0.50, against the rough value 1.85 ± 0.5 in the buffer file).</li>
+<li>malate pKa 1: poorly determined by the data (1.85 ± 0.50, against the rough value 1.85 ± 0.5 in the buffer file).</li>
+<li>phosphate pKa 1: poorly determined by the data (2.15 ± 0.10, against the rough value 2.15 ± 0.1 in the buffer file).</li>
+<li>phosphate pKa 3: poorly determined by the data (12.30 ± 0.10, against the rough value 12.3 ± 0.1 in the buffer file).</li>
+</ul>
+<h2>pKa parameters</h2>
+<table>
+<thead>
+<tr>
+<th>buffer</th>
+<th>site</th>
+<th>pKa0 (T0, I = 0)</th>
+<th>dH (kJ/mol)</th>
+<th>dCp (kJ/mol/K)</th>
+<th>b (1/M)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acetate</td>
+<td>1</td>
+<td>4.81 ± 0.0033</td>
+<td>0.5093 ± 0.28</td>
+<td></td>
+<td>0.4481 ± 0.016</td>
+<td></td>
+</tr>
+<tr>
+<td>caco</td>
+<td>1</td>
+<td>1.805 ± 0.5</td>
+<td>-40.62 ± 8.2</td>
+<td></td>
+<td>-29.76 ± 31</td>
+<td>poorly determined by data</td>
+</tr>
+<tr>
+<td>caco</td>
+<td>2</td>
+<td>6.275 ± 0.0019</td>
+<td>-1.723 ± 0.16</td>
+<td></td>
+<td>0.4772 ± 0.0086</td>
+<td></td>
+</tr>
+<tr>
+<td>formate</td>
+<td>1</td>
+<td>3.824 ± 0.012</td>
+<td>-0.2149 ± 0.54</td>
+<td></td>
+<td>0.6295 ± 0.062</td>
+<td></td>
+</tr>
+<tr>
+<td>HEPES</td>
+<td>1</td>
+<td>3.08 ± 0.046</td>
+<td>4.938 ± 0.7</td>
+<td></td>
+<td>1.241 ± 0.055</td>
+<td></td>
+</tr>
+<tr>
+<td>HEPES</td>
+<td>2</td>
+<td>7.554 ± 0.0018</td>
+<td>20.67 ± 0.15</td>
+<td></td>
+<td>0.8816 ± 0.0081</td>
+<td></td>
+</tr>
+<tr>
+<td>imid</td>
+<td>1</td>
+<td>6.999 ± 0.0017</td>
+<td>37.47 ± 0.15</td>
+<td></td>
+<td>0.6578 ± 0.0078</td>
+<td></td>
+</tr>
+<tr>
+<td>malate</td>
+<td>1</td>
+<td>1.85 ± 0.5</td>
+<td>522.4 ± 0.043</td>
+<td></td>
+<td>-352.9 ± 0.079</td>
+<td>poorly determined by data</td>
+</tr>
+<tr>
+<td>malate</td>
+<td>2</td>
+<td>6.305 ± 0.002</td>
+<td>-3.021 ± 0.17</td>
+<td></td>
+<td>0.1175 ± 0.009</td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>1</td>
+<td>2.15 ± 0.1</td>
+<td>1976 ± 0.0002</td>
+<td></td>
+<td>-874.3 ± 0.00046</td>
+<td>poorly determined by data</td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>2</td>
+<td>anchor</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>3</td>
+<td>12.3 ± 0.1</td>
+<td>14.22 ± 7.7</td>
+<td></td>
+<td>3.778 ± 1.1</td>
+<td>poorly determined by data</td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>1</td>
+<td>5.4 ± 0.002</td>
+<td>32.35 ± 0.17</td>
+<td></td>
+<td>0.7466 ± 0.0089</td>
+<td></td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>2</td>
+<td>9.468 ± 0.038</td>
+<td>39.94 ± 1.6</td>
+<td></td>
+<td>1.093 ± 0.12</td>
+<td></td>
+</tr>
+<tr>
+<td>TFP</td>
+<td>1</td>
+<td>7.23 ± 0.0021</td>
+<td>13.68 ± 0.18</td>
+<td></td>
+<td>0.4549 ± 0.0094</td>
+<td></td>
+</tr>
+<tr>
+<td>tris</td>
+<td>1</td>
+<td>8.097 ± 0.0028</td>
+<td>48.27 ± 0.22</td>
+<td></td>
+<td>0.6108 ± 0.012</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>T0 = 298.15 K. Uncertainties use the observed scatter of the residuals.</p>
+<h2>Buffers</h2>
+<h3>Acetate (acetate)</h3>
+<p><img alt="acetate" src="plots/acetate.png" />
+<img alt="pKa-acetate" src="plots/pKa-acetate.png" />
+<img alt="shifts-acetate" src="plots/shifts-acetate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>23</td>
+<td>H_acetate_1</td>
+<td>5.28</td>
+<td>-2.4</td>
+<td>6</td>
+<td>+0.033</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_acetate_1&quot;, samples = [23], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Cacodylate (caco)</h3>
+<p><img alt="caco" src="plots/caco.png" />
+<img alt="pKa-caco" src="plots/pKa-caco.png" />
+<img alt="shifts-caco" src="plots/shifts-caco.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_caco_1</td>
+<td>3.49</td>
+<td>+4.3</td>
+<td>6</td>
+<td></td>
+<td>HEPES</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_caco_1</td>
+<td>3.48</td>
+<td>+4.2</td>
+<td>6</td>
+<td></td>
+<td>HEPES</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_caco_1&quot;, samples = [81], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_caco_1&quot;, samples = [81], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Formate (formate)</h3>
+<p><img alt="formate" src="plots/formate.png" />
+<img alt="pKa-formate" src="plots/pKa-formate.png" />
+<img alt="shifts-formate" src="plots/shifts-formate.png" /></p>
+<p>No possible outliers.</p>
+<h3>HEPES (HEPES)</h3>
+<p><img alt="HEPES" src="plots/HEPES.png" />
+<img alt="pKa-HEPES" src="plots/pKa-HEPES.png" />
+<img alt="shifts-HEPES" src="plots/shifts-HEPES.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>31</td>
+<td>H_HEPES_2</td>
+<td>9.93</td>
+<td>+8.7</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>39</td>
+<td>H_HEPES_3</td>
+<td>7.41</td>
+<td>-10.7</td>
+<td>23</td>
+<td>+0.124</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>37</td>
+<td>H_HEPES_4</td>
+<td>8.10</td>
+<td>+11.8</td>
+<td>13</td>
+<td>-0.428</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>38</td>
+<td>H_HEPES_4</td>
+<td>7.57</td>
+<td>+16.6</td>
+<td>18</td>
+<td>-0.562</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_HEPES_3</td>
+<td>7.58</td>
+<td>-3.4</td>
+<td>7</td>
+<td>+0.031</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>54</td>
+<td>H_HEPES_4</td>
+<td>3.75</td>
+<td>+4.9</td>
+<td>5</td>
+<td>-0.061</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_HEPES_4</td>
+<td>3.88</td>
+<td>+5.7</td>
+<td>6</td>
+<td>-0.077</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_HEPES_4</td>
+<td>3.49</td>
+<td>-5.4</td>
+<td>6</td>
+<td>+0.069</td>
+<td>caco</td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>5</td>
+<td>H_HEPES_4</td>
+<td>7.75</td>
+<td>+7.2</td>
+<td>8</td>
+<td>-0.252</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_HEPES_4</td>
+<td>7.49</td>
+<td>+7.9</td>
+<td>8</td>
+<td>-0.234</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>22</td>
+<td>H_HEPES_4</td>
+<td>3.26</td>
+<td>-6.7</td>
+<td>7</td>
+<td>+0.073</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>54</td>
+<td>H_HEPES_4</td>
+<td>3.74</td>
+<td>+5.9</td>
+<td>6</td>
+<td>-0.085</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_HEPES_4</td>
+<td>3.86</td>
+<td>+6.9</td>
+<td>7</td>
+<td>-0.111</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_HEPES_4</td>
+<td>3.48</td>
+<td>-9.8</td>
+<td>11</td>
+<td>+0.146</td>
+<td>caco</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_HEPES_2&quot;, samples = [31], reason = &quot;...&quot; },
+  { label = &quot;H_HEPES_3&quot;, samples = [39], reason = &quot;...&quot; },
+  { label = &quot;H_HEPES_4&quot;, samples = [37, 38], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_HEPES_3&quot;, samples = [6], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_HEPES_4&quot;, samples = [54], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_HEPES_4&quot;, samples = [80, 81], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_HEPES_4&quot;, samples = [5, 6, 22], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_HEPES_4&quot;, samples = [54], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_HEPES_4&quot;, samples = [80, 81], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Imidazole (imid)</h3>
+<p><img alt="imid" src="plots/imid.png" />
+<img alt="pKa-imid" src="plots/pKa-imid.png" />
+<img alt="shifts-imid" src="plots/shifts-imid.png" /></p>
+<p>No possible outliers.</p>
+<h3>Maleate (malate)</h3>
+<p><img alt="malate" src="plots/malate.png" />
+<img alt="pKa-malate" src="plots/pKa-malate.png" />
+<img alt="shifts-malate" src="plots/shifts-malate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>22</td>
+<td>H_malate_1</td>
+<td>3.27</td>
+<td>+3.8</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_malate_1&quot;, samples = [22], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Phosphate (phosphate)</h3>
+<p><img alt="phosphate" src="plots/phosphate.png" />
+<img alt="pKa-phosphate" src="plots/pKa-phosphate.png" />
+<img alt="shifts-phosphate" src="plots/shifts-phosphate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>24</td>
+<td>P_phosphate_1</td>
+<td>8.20</td>
+<td>+21.0</td>
+<td>5</td>
+<td>+0.068</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;P_phosphate_1&quot;, samples = [24], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Piperazine (piperazine)</h3>
+<p><img alt="piperazine" src="plots/piperazine.png" />
+<img alt="pKa-piperazine" src="plots/pKa-piperazine.png" />
+<img alt="shifts-piperazine" src="plots/shifts-piperazine.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>9</td>
+<td>H_piperazine_1</td>
+<td>7.01</td>
+<td>+5.6</td>
+<td>6</td>
+<td>-0.074</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>10</td>
+<td>H_piperazine_1</td>
+<td>6.64</td>
+<td>+5.7</td>
+<td>6</td>
+<td>-0.039</td>
+<td></td>
+</tr>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>32</td>
+<td>H_piperazine_1</td>
+<td>8.97</td>
+<td>+12.7</td>
+<td>13</td>
+<td>-0.213</td>
+<td>tris</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_piperazine_1&quot;, samples = [9, 10], reason = &quot;...&quot; },
+# data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_piperazine_1&quot;, samples = [32], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>2,4,6-Trifluorophenol (TFP)</h3>
+<p><img alt="TFP" src="plots/TFP.png" />
+<img alt="pKa-TFP" src="plots/pKa-TFP.png" />
+<img alt="shifts-TFP" src="plots/shifts-TFP.png" /></p>
+<p>No possible outliers.</p>
+<h3>Tris (tris)</h3>
+<p><img alt="tris" src="plots/tris.png" />
+<img alt="pKa-tris" src="plots/pKa-tris.png" />
+<img alt="shifts-tris" src="plots/shifts-tris.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-mitala-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>32</td>
+<td>H_tris_1</td>
+<td>8.97</td>
+<td>-5.7</td>
+<td>14</td>
+<td>+0.074</td>
+<td>piperazine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2025-mitala-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_tris_1&quot;, samples = [32], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<p>Curves: points are observed shifts at their fitted pH, possible outliers in red; lines are the fit. pKa and limiting-shift plots: points are each block fitted on its own, lines the joint fit.</p>
+</main>
+</div>
+</body>
+</html>
