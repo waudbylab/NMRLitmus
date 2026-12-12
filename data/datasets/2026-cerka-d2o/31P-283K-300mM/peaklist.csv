@@ -1,0 +1,73 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 31P 1D
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1032\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1152\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1272\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1392\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1512\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1632\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1752\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1872\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1062\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1182\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1302\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1422\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1542\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1662\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1782\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1902\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1092\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1212\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1332\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1452\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1572\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1692\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1812\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1932\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1122\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1242\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1362\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1482\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1602\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1722\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1842\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1962\fid
+# Number of spectra: 32
+# Nucleus: 31P
+# Coordinates: Nominal pH
+# Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+label,reference,line,plane,shift (ppm)
+reference,true,,,NA
+sodium phosphate,false,1,1,2.4640425894445386
+sodium phosphate,false,1,2,2.4564111487514486
+sodium phosphate,false,1,3,2.4456264052864922
+sodium phosphate,false,1,4,2.4413616726804173
+sodium phosphate,false,1,5,2.433777738016267
+sodium phosphate,false,1,6,2.4110376666469557
+sodium phosphate,false,1,7,2.400477173391019
+sodium phosphate,false,1,8,2.387163805182634
+sodium phosphate,false,1,9,2.3662172737714164
+sodium phosphate,false,1,10,2.2825431891453953
+sodium phosphate,false,1,11,2.1498595469678423
+sodium phosphate,false,1,12,1.8668993724482432
+sodium phosphate,false,1,13,1.4957247117744716
+sodium phosphate,false,1,14,1.018478085178968
+sodium phosphate,false,1,15,0.6205496600901371
+sodium phosphate,false,1,16,0.6881846544416356
+sodium phosphate,false,1,17,0.3530812141600025
+sodium phosphate,false,1,18,0.149660110450802
+sodium phosphate,false,1,19,0.0759719590166177
+sodium phosphate,false,1,20,0.058268282211707816
+sodium phosphate,false,1,21,0.008411425731368296
+sodium phosphate,false,1,22,-0.03128151854645349
+sodium phosphate,false,1,23,-0.0300549507844367
+sodium phosphate,false,1,24,-0.04809510161883593
+sodium phosphate,false,1,25,-0.036041033723252944
+sodium phosphate,false,1,26,-0.06948875386554734
+sodium phosphate,false,1,27,-0.07469282672808861
+sodium phosphate,false,1,28,-0.0770137639769655
+sodium phosphate,false,1,29,-0.0785043957131223
+sodium phosphate,false,1,30,-0.0780452378446655
+sodium phosphate,false,1,31,-0.07861452686863232
+sodium phosphate,false,1,32,-0.0801686124023327

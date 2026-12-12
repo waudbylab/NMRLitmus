@@ -1,0 +1,94 @@
+NMRAnalysis.jl 0.4.7
+Analysis: peak tracking (1D)
+Title: F19 1D
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3013\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3133\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3253\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3373\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3493\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3613\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3733\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3853\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3043\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3163\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3283\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3403\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3523\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3643\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3763\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3883\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3073\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3193\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3313\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3433\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3553\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3673\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3793\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3913\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3103\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3223\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3343\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3463\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3583\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3703\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3823\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3943\fid
+Number of spectra: 32
+Nucleus: 19F
+Coordinates: Nominal pH
+Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.94094011)
+Date: 2026-11-24 15:19
+
+Processing: exponential line broadening 1.0 Hz, zero-filling ×2, solvent suppression auto
+Phases (degrees, p0 at the first point):
+  3013\fid                        p0    72.2  p1    33.7  (auto)
+  3133\fid                        p0    74.3  p1    20.1  (auto)
+  3253\fid                        p0    85.4  p1    16.4  (auto)
+  3373\fid                        p0    77.9  p1    12.9  (auto)
+  3493\fid                        p0   106.2  p1   -28.0  (auto)
+  3613\fid                        p0   114.3  p1   -40.6  (auto)
+  3733\fid                        p0    73.6  p1    20.4  (auto)
+  3853\fid                        p0   109.6  p1    -7.8  (auto)
+  3043\fid                        p0    98.9  p1   -20.1  (auto)
+  3163\fid                        p0   103.4  p1   -23.6  (auto)
+  3283\fid                        p0    63.7  p1    71.2  (auto)
+  3403\fid                        p0    63.7  p1    44.1  (auto)
+  3523\fid                        p0    82.0  p1    33.7  (auto)
+  3643\fid                        p0    78.4  p1    37.9  (auto)
+  3763\fid                        p0    74.8  p1    45.1  (auto)
+  3883\fid                        p0    67.0  p1    49.4  (auto)
+  3073\fid                        p0    72.1  p1    17.1  (auto)
+  3193\fid                        p0   107.7  p1   -20.9  (auto)
+  3313\fid                        p0    74.2  p1    37.6  (auto)
+  3433\fid                        p0    96.4  p1    -0.5  (auto)
+  3553\fid                        p0    82.4  p1    12.4  (auto)
+  3673\fid                        p0    83.8  p1    -9.5  (auto)
+  3793\fid                        p0    63.8  p1    28.5  (auto)
+  3913\fid                        p0    94.8  p1    17.0  (auto)
+  3103\fid                        p0    97.7  p1   -31.6  (auto)
+  3223\fid                        p0    87.5  p1   -21.4  (auto)
+  3343\fid                        p0    77.9  p1    20.7  (auto)
+  3463\fid                        p0   110.3  p1    -4.3  (auto)
+  3583\fid                        p0    67.6  p1    42.4  (auto)
+  3703\fid                        p0    89.0  p1    26.0  (auto)
+  3823\fid                        p0    73.4  p1    22.3  (auto)
+  3943\fid                        p0    78.3  p1    17.0  (auto)
+
+Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.94094011): available in every spectrum
+
+Multiplets (centres as measured, ppm):
+  dfhba            1 line   32 of 32 spectra   -116.0657 to -109.8847
+  tfp              1 line   32 of 32 spectra   -133.6557 to -131.2652
+  tfp 2            1 line   19 of 32 spectra   -131.3491 to -120.4738
+
+Reproduce:
+    peaktrack1d([3013, 3133, 3253, 3373, 3493, 3613, 3733, 3853, 3043, 3163, 3283, 3403, 3523, 3643, 3763, 3883, 3073, 3193, 3313, 3433, 3553, 3673, 3793, 3913, 3103, 3223, 3343, 3463, 3583, 3703, 3823, 3943];
+                process=true,
+                zerofill=2,
+                solvent=:auto,
+                coordinates=(var"Nominal pH" = [11.5, 11.0, 10.5, 10.2, 9.9, 9.6, 9.3, 9.0, 8.7, 8.4, 8.1, 7.8, 7.5, 7.2, 6.9, 6.6, 6.3, 6.0, 5.7, 5.4, 5.1, 4.8, 4.5, 4.2, 3.9, 3.6, 3.3, 3.0, 2.7, 2.4, 2.1, 1.8],),
+                refshift=0.0,
+                lb=1.0,
+                phase="C:\\Users\\denis\\Downloads\\Crick_denis_d2o_261024b\\home\\oregioa\\copy\\denis_d2o_261024b\\19F-323K-0mM\\processing.csv",
+                peaklist="C:\\Users\\denis\\Downloads\\Crick_denis_d2o_261024b\\home\\oregioa\\copy\\denis_d2o_261024b\\19F-323K-0mM\\peaklist.csv")
+adding reference= the 1H analysis, to reference indirectly again.

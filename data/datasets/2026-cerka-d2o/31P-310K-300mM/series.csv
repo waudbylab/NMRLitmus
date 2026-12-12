@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 31P 1D
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2032\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2152\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2272\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2392\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2512\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2632\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2752\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2872\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2062\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2182\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2302\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2422\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2542\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2662\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2782\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2902\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2092\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2212\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2332\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2452\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2572\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2692\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2812\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2932\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2122\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2242\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2362\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2482\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2602\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2722\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2842\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2962\fid
+# Number of spectra: 32
+# Nucleus: 31P
+# Coordinates: Nominal pH
+# Referenced indirectly to reference in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+source,label,line,plane,Nominal pH,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2032\fid,sodium phosphate,1,1,11.5,2.923774520478525,318946.3036904522,106.11771044686701,2.923774520478525,2.844600246243445
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2152\fid,sodium phosphate,1,2,11.0,2.915382520594587,293658.83355398,98.15276528036472,2.915382520594587,2.835983845983492
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2272\fid,sodium phosphate,1,3,10.5,2.900972282752533,323430.1229982461,103.15463939277674,2.900972282752533,2.82134308760007
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2392\fid,sodium phosphate,1,4,10.2,2.894182507709954,322787.9907927372,96.8685774413478,2.894182507709954,2.81484527775433
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2512\fid,sodium phosphate,1,5,9.9,2.8802895144754457,276586.63829542877,89.61587629277633,2.8802895144754457,2.800811124581415
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2632\fid,sodium phosphate,1,6,9.6,2.846424971465536,265890.3857524892,80.81694026102109,2.846424971465536,2.768517810114446
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2752\fid,sodium phosphate,1,7,9.3,2.829540265165863,254525.18967459502,78.7600883101826,2.829540265165863,2.7502289634551147
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2872\fid,sodium phosphate,1,8,9.0,2.81651442949461,222380.43999582878,71.08729782835987,2.81651442949461,2.7371430908473826
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2062\fid,sodium phosphate,1,9,8.7,2.794882326668808,234285.3769262582,89.71027394272353,2.794882326668808,2.7152232302540824
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2182\fid,sodium phosphate,1,10,8.4,2.7062258116103375,213929.1687664136,68.99403972380868,2.7062258116103375,2.6266687593867744
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2302\fid,sodium phosphate,1,11,8.1,2.5651427853125934,214788.47164016607,70.55027971576807,2.5651427853125934,2.4855185603023244
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2422\fid,sodium phosphate,1,12,7.8,2.2679585340570187,181951.33903975412,56.61339677872865,2.2679585340570187,2.189798708807089
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2542\fid,sodium phosphate,1,13,7.5,1.8682183782204005,171485.0330169368,58.64570456625777,1.8682183782204005,1.7895611721385762
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2662\fid,sodium phosphate,1,14,7.2,1.3546385785950392,161547.3476816343,42.815284413723774,1.3546385785950392,1.2741105093194705
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2782\fid,sodium phosphate,1,15,6.9,0.9224457440669954,175096.52167718826,52.22051030515785,0.9224457440669954,0.8416737282690434
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2902\fid,sodium phosphate,1,16,6.6,0.9955899562405424,167399.5274181591,47.76023808177492,0.9955899562405424,0.9149714046419177
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2092\fid,sodium phosphate,1,17,6.3,0.6315327262169338,202946.67235219324,66.25817012643049,0.6315327262169338,0.5505641653691384
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2212\fid,sodium phosphate,1,18,6.0,0.4128332721583329,238169.53315478054,68.78148870717308,0.4128332721583329,0.3318393158036059
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2332\fid,sodium phosphate,1,19,5.7,0.33459984769048706,270433.5526959808,97.86068299915433,0.33459984769048706,0.25610401754860845
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2452\fid,sodium phosphate,1,20,5.4,0.3148510013726728,267631.0176507062,78.49099277612886,0.3148510013726728,0.23399199466922482
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2572\fid,sodium phosphate,1,21,5.1,0.26150627359032297,263011.8775095507,72.39289885602844,0.26150627359032297,0.18057952755334838
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2692\fid,sodium phosphate,1,22,4.8,0.2194212740051203,262760.9836581613,88.99322234184207,0.2194212740051203,0.1385295385070151
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2812\fid,sodium phosphate,1,23,4.5,0.22202997536129507,264274.284860457,79.57486865002468,0.22202997536129507,0.14080087784584805
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2932\fid,sodium phosphate,1,24,4.2,0.20149904001332966,265872.8904719934,95.66551158234154,0.20149904001332966,0.1209001656565789
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2122\fid,sodium phosphate,1,25,3.9,0.21444792897800632,272687.5081739895,76.3886859079327,0.21444792897800632,0.13366168705175596
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2242\fid,sodium phosphate,1,26,3.6,0.17841888535617226,263508.863268914,92.96744138334115,0.17841888535617226,0.0973153502226154
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2362\fid,sodium phosphate,1,27,3.3,0.1710657163819727,252644.30852634,91.96404647410336,0.1710657163819727,0.0897335514782327
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2482\fid,sodium phosphate,1,28,3.0,0.16648143702982324,232947.7798205495,82.87829650625359,0.16648143702982324,0.08550213181912625
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2602\fid,sodium phosphate,1,29,2.7,0.16040708824205802,232160.10893311177,63.296840298000866,0.16040708824205802,0.0799013750718558
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2722\fid,sodium phosphate,1,30,2.4,0.1540832351377436,220275.76294195108,58.95808485216934,0.1540832351377436,0.07325842110716962
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2842\fid,sodium phosphate,1,31,2.1,0.14286571157482963,225789.3769041001,67.05437928985306,0.14286571157482963,0.06235773386542576
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2962\fid,sodium phosphate,1,32,1.8,0.12382735840304109,226898.72272916112,53.270063600303914,0.12382735840304109,0.0438810909830778
