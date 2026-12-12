@@ -1,42 +1,32 @@
-# Anchor for the D2O pD scale: apparent pKa2 of phosphate.
-#
-# Each row contains temperature (K), total ionic strength
-# (mol/L), and apparent phosphate pKa2 on the pD scale.
-#
-# Thermodynamic pKa2 values are calculated using Gary,
-# Bates and Robinson (1964).
-#
-# Ionic strength corrections use the phosphate-specific
-# Huckel model of Partanen and Covington (2005), with
-# Debye-Huckel constants recalculated for D2O.
-#
-# H2O interaction parameters are assumed transferable
-# to D2O. Approximate solvent properties and nominal
-# total ionic strengths are used.
-#
-# No glass-electrode pH* correction is applied.
+# Anchor for the D2O pH* scale: apparent phosphate pKa2.
+# Rows: temperature (K), nominal total ionic strength (mol/L), pKa2 (pH*).
+# Calculated using Gary, Bates and Robinson (1964) and the phosphate-specific
+# Huckel model of Partanen and Covington (2005), adapted to D2O.
+# H2O interaction parameters are assumed transferable to D2O.
+# Approximate solvent properties and nominal ionic strengths are retained.
+# Ionic strength convention is pending joint H2O/D2O review.
+# pH* = pD - 0.41, as requested by the supervisor.
 # See D2O-calculation.jl for supporting calculations.
-
 buffer = "phosphate"
 site = 2
-
-source = "Gary et al. (1964); Partanen and Covington (2005), Parts 1 and 2; phosphate-specific Huckel model adapted to D2O."
-
+source = "Gary et al. (1964); Partanen and Covington (2005), Parts 1 and 2; phosphate-specific Huckel model adapted to D2O; pH* = pD - 0.41."
 rows = [
-    # T (K), I (M), apparent pKa2 (pD)
+    [283.0, 0.03, 7.22562],
+    [298.0, 0.03, 7.14945],
+    [310.0, 0.03, 7.11570],
+    [320.0, 0.03, 7.10266],
+    [323.0, 0.03, 7.10117],
 
-    [283.0, 0.03, 7.63562],
-    [298.0, 0.03, 7.55945],
-    [310.0, 0.03, 7.52570],
-    [323.0, 0.03, 7.51117],
+    [283.0, 0.18, 7.00785],
+    [298.0, 0.18, 6.92997],
+    [310.0, 0.18, 6.89405],
+    [320.0, 0.18, 6.87748],
+    [323.0, 0.18, 6.87461],
 
-    [283.0, 0.18, 7.41785],
-    [298.0, 0.18, 7.33997],
-    [310.0, 0.18, 7.30405],
-    [323.0, 0.18, 7.28461],
+    [283.0, 0.33, 6.90744],
+    [298.0, 0.33, 6.83102],
+    [310.0, 0.33, 6.79544],
+    [320.0, 0.33, 6.77809],
+    [323.0, 0.33, 6.77479],
 
-    [283.0, 0.33, 7.31744],
-    [298.0, 0.33, 7.24102],
-    [310.0, 0.33, 7.20544],
-    [323.0, 0.33, 7.18479],
 ]
