@@ -37,7 +37,7 @@
 # Nucleus: 1H,,,,,,,,,,,,,,,,,,,,,,
 # Referenced to DSS, placed at 0.0 ppm,,,,,,,,,,,,,,,,,,,,,
 # Referenced to DSS, placed at 0.0 ppm,,,,,,,,,,,,,,,,,,,,,
-plane,DSS (ppm),H_cacodylate (ppm),H_acetate (ppm),H_BTP_CH2central (ppm), H_metimid_CH3 (ppm),H_succinate (ppm),H_bAla_CH2COO (ppm),H_BTP_CH2N (ppm),H_piperazine (ppm),H_bAla_CH2N (ppm),H_cyanoacetate (ppm),H_glycine (ppm),H_Tris (ppm),H_BTP_CH2OH (ppm),H_chloroacetate (ppm),H_maleate (ppm),H_DFHBA[1] (ppm),  H_TFP (ppm), H_metimid_H4H5 (ppm),H_imidazole_H4H5 (ppm),H_imidazole_H2 (ppm),H_formate (ppm)
+plane,DSS (ppm),H_cacodylate (ppm),H_acetate (ppm),H_BTP_CH2central (ppm),H_metimid_CH3 (ppm),H_succinate (ppm),H_bAla_CH2COO (ppm),H_BTP_CH2N (ppm),H_piperazine (ppm),H_bAla_CH2N (ppm),H_cyanoacetate (ppm),H_glycine (ppm),H_Tris (ppm),H_BTP_CH2OH (ppm),H_chloroacetate (ppm),H_maleate (ppm),H_DFHBA[1] (ppm),H_TFP (ppm),H_metimid_H4H5 (ppm),H_imidazole_H4H5 (ppm),H_imidazole_H2 (ppm),H_formate (ppm)
 1,0,1.601698868,1.908735125,1.662796837,2.348271675,2.394038019,2.483018872,2.682686335,2.922581026,3.066868271,3.462096638,3.309802266,3.509891602,3.574865771,4.046146228,5.986488052,6.1034145,6.679224194,6.956338856,7.116701688,7.757996455,8.438117213
 2,0,1.602288677,1.908810185,1.697549538,2.361055595,2.394101498,2.539313857,2.807773327,3.086649242,3.157009907,3.462280488,3.343528688,3.561750128,3.637361054,4.046269631,5.987400985,6.153956687,6.681762376,7.003976337,7.126051978,7.780256486,8.438200987
 3,0,1.601643413,1.908706366,1.686398794,2.350926884,2.393979412,2.50502847,2.716788927,2.971760222,3.101457851,3.462027141,3.383883649,3.512378336,3.584186462,4.04607355,5.986376849,6.107094642,6.679140169,6.959462695,7.117279438,7.759267375,8.438125778
