@@ -1,0 +1,157 @@
+# Template for data/datasets/<name>/dataset.toml. Copy it into your dataset
+# folder and fill it in. Lines starting with # are comments.
+#
+# One dataset = one solvent and one set of sample tubes, measured under one or
+# more conditions (blocks: a temperature and an ionic strength).
+
+title = "2026 H2O titration series"          
+solvent = "H2O" #(including 5-10% D2O)                              
+referencing = "Internal DSS for 1H; 19F and 31P referenced indirectly via Xi"
+date_measured = "2026-10-16"                  
+spectrometer = "Bruker 600 MHz, TCI cryoprobe"
+temperature_calibration = "Methanol-d4 thermometer at 283K, 298K, 310K, 323K; calibrated values given below"
+pH_calibration = "Hanna HI-2002 Edge pH Meter, calibrated against NIST-traceable buffers pH 4.01, 7.00, 10.01, thermostatted at 298 K"
+ionic_strength_control = "NaCl added to 0, 150 or 300 mM"
+
+# Everything in the tubes, so that the ionic strength can be recomputed later.
+sample_composition = """
+Indicators: 1 mM each of 2,4,6-Trifluorophenol, 2,6-Difluoro-4-hydroxybenzoic acid, 2-Methylimidazole, Beta-alanine, Bis-tris propane, Chloroacetic acid, Cyanoacetic acid, Disodium succinate hexahydrate, Formic acid, Glycine, Imidazole, Maleic acid, Piperazine anhydrous, Sodium acetate, Sodium cacodylate, Tris HCl
+
+DSS: 0.1 mM
+
+NaCl 0 / 150 / 300 mM (one series each)
+Titrated with HCl from pH 11.5 down to 1.8
+"""
+
+[[authors]]
+name = "Sharon Sajan"
+email = "sharon.sajan.23@ucl.ac.uk"
+orcid = "0009-0003-9451-2874"              
+
+[[authors]]
+name = "Chris Waudby"
+email = "c.waudby@ucl.ac.uk"
+orcid = "0000-0001-7810-3753"
+affiliation = "UCL School of Pharmacy"
+
+[[block]]
+temperature_K = 298                         # provisional
+ionic_strength_M = 0.03                       # provisional
+shifts = ["1H-298K-0mM", "19F-298K-0mM", "31P-298K-0mM"]
+samples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 283                         # provisional
+ionic_strength_M = 0.03                       # provisional
+shifts = ["1H-283K-0mM", "19F-283K-0mM", "31P-283K-0mM"]
+samples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 310                         # provisional
+ionic_strength_M = 0.03                       # provisional
+shifts = ["1H-310K-0mM", "19F-310K-0mM", "31P-310K-0mM"]
+samples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 323                         # provisional
+ionic_strength_M = 0.03                       # provisional
+shifts = ["1H-323K-0mM", "19F-323K-0mM", "31P-323K-0mM"]
+samples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 298                         # provisional
+ionic_strength_M = 0.18                       # provisional
+shifts = ["1H-298K-150mM", "19F-298K-150mM", "31P-298K-150mM"]
+samples = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 283                         # provisional
+ionic_strength_M = 0.18                       # provisional
+shifts = ["1H-283K-150mM", "19F-283K-150mM", "31P-283K-150mM"]
+samples = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 310                         # provisional
+ionic_strength_M = 0.18                       # provisional
+shifts = ["1H-310K-150mM", "19F-310K-150mM", "31P-310K-150mM"]
+samples = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 323                         # provisional
+ionic_strength_M = 0.18                       # provisional
+shifts = ["1H-323K-150mM", "19F-323K-150mM", "31P-323K-150mM"]
+samples = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 298                         # provisional
+ionic_strength_M = 0.33                       # provisional
+shifts = ["1H-298K-300mM", "19F-298K-300mM", "31P-298K-300mM"]
+samples = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 283                         # provisional
+ionic_strength_M = 0.33                      # provisional
+shifts = ["1H-283K-300mM", "19F-283K-300mM", "31P-283K-300mM"]
+samples = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 310                         # provisional
+ionic_strength_M = 0.33                       # provisional
+shifts = ["1H-310K-300mM", "19F-310K-300mM", "31P-310K-300mM"]
+samples = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+[[block]]
+temperature_K = 323                         # provisional
+ionic_strength_M = 0.33                       # provisional
+shifts = ["1H-323K-300mM", "19F-323K-300mM", "31P-323K-300mM"]
+samples = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]
+electrode_pH = [11.48, 11.00, 10.46, 10.22, 9.94, 9.65, 9.34, 9.00, 8.75, 8.43, 8.1, 7.8, 7.56, 7.25, 6.96, 6.65, 6.35, 6.00, 5.72, 5.37, 5.10, 4.86, 4.50, 4.20, 3.98, 3.67, 3.34, 3.06, 2.76, 2.45, 2.15, 1.8]
+# exclude = [
+#   { label = "F_TFP_para", samples = [9, 10], reason = "overlaps with impurity peak" },
+# ]
+
+

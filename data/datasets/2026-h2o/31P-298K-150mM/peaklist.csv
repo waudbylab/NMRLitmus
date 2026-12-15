@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 31P 1D
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\22\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\142\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\262\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\382\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\502\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\622\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\742\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\862\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\52\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\172\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\292\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\412\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\532\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\652\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\772\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\892\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\82\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\202\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\322\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\442\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\562\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\682\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\802\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\922\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\112\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\232\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\352\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\472\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\592\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\712\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\832\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\952\fid
+# Number of spectra: 32
+# Nucleus: 31P
+# Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+label,reference,line,plane,shift (ppm)
+DSS,true,,,NA
+P_phosphate,false,1,1,2.7048035886987525
+P_phosphate,false,1,2,2.5610340884859735
+P_phosphate,false,1,3,2.526288237737804
+P_phosphate,false,1,4,2.5131935675706942
+P_phosphate,false,1,5,2.5087058614911233
+P_phosphate,false,1,6,2.493867749534462
+P_phosphate,false,1,7,2.4808832545906863
+P_phosphate,false,1,8,2.456437092865976
+P_phosphate,false,1,9,2.4290717593624054
+P_phosphate,false,1,10,2.381724656550954
+P_phosphate,false,1,11,2.329000609876077
+P_phosphate,false,1,12,2.2246887542866287
+P_phosphate,false,1,13,2.057729101979625
+P_phosphate,false,1,14,1.7849749615696315
+P_phosphate,false,1,15,1.3925604408602463
+P_phosphate,false,1,16,0.9564864236486995
+P_phosphate,false,1,17,0.6284053454636217
+P_phosphate,false,1,18,0.39797792470237436
+P_phosphate,false,1,19,0.20585699284800263
+P_phosphate,false,1,20,0.10360407595621132
+P_phosphate,false,1,21,0.0656933724032967
+P_phosphate,false,1,22,0.043342097402375684
+P_phosphate,false,1,23,0.016382474538916586
+P_phosphate,false,1,24,0.0010472302508901152
+P_phosphate,false,1,25,-0.002534395112029051
+P_phosphate,false,1,26,-0.010343790725453572
+P_phosphate,false,1,27,-0.018051189410250093
+P_phosphate,false,1,28,-0.018236897044015318
+P_phosphate,false,1,29,-0.025169772086381673
+P_phosphate,false,1,30,-0.05115620024325843
+P_phosphate,false,1,31,-0.08021744477272726
+P_phosphate,false,1,32,-0.12563000994282153

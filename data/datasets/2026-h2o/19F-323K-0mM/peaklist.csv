@@ -1,0 +1,136 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: F19 1D
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3013\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3133\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3253\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3373\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3493\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3613\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3733\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3853\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3043\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3163\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3283\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3403\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3523\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3643\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3763\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3883\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3073\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3193\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3313\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3433\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3553\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3673\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3793\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3913\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3103\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3223\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3343\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3463\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3583\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3703\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3823\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3943\fid
+# Number of spectra: 32
+# Nucleus: 19F
+# Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.94094011)
+label,reference,line,plane,shift (ppm)
+DSS,true,,,NA
+F_TFP_ortho,false,1,1,-133.37674275924383
+F_TFP_ortho,false,1,2,-133.30691497949346
+F_TFP_ortho,false,1,3,-133.36933706124572
+F_TFP_ortho,false,1,4,-133.35276573290793
+F_TFP_ortho,false,1,5,-133.3496370686642
+F_TFP_ortho,false,1,6,-133.3289354044879
+F_TFP_ortho,false,1,7,-133.31000821120062
+F_TFP_ortho,false,1,8,-133.2854370421249
+F_TFP_ortho,false,1,9,-133.25859383429727
+F_TFP_ortho,false,1,10,-133.2178737753578
+F_TFP_ortho,false,1,11,-133.15510013665659
+F_TFP_ortho,false,1,12,-133.0451411329145
+F_TFP_ortho,false,1,13,-132.88491918439578
+F_TFP_ortho,false,1,14,-132.61687832883027
+F_TFP_ortho,false,1,15,-132.3002607799847
+F_TFP_ortho,false,1,16,-131.86942281696938
+F_TFP_ortho,false,1,17,-131.62298918586342
+F_TFP_ortho,false,1,18,-131.35464660423378
+F_TFP_ortho,false,1,19,-131.24267811320817
+F_TFP_ortho,false,1,20,-131.1808068827845
+F_TFP_ortho,false,1,21,-131.14005742499685
+F_TFP_ortho,false,1,22,-131.12407599214058
+F_TFP_ortho,false,1,23,-131.1029607253979
+F_TFP_ortho,false,1,24,-131.09641560231586
+F_TFP_ortho,false,1,25,-131.0941764249457
+F_TFP_ortho,false,1,26,-131.08747818951176
+F_TFP_ortho,false,1,27,-131.08862466087191
+F_TFP_ortho,false,1,28,-131.08863316213174
+F_TFP_ortho,false,1,29,-131.08764396889146
+F_TFP_ortho,false,1,30,-131.08838492307316
+F_TFP_ortho,false,1,31,-131.08886981950874
+F_TFP_ortho,false,1,32,-131.0915082988996
+F_TFP_para,false,1,1,-131.04141074791343
+F_TFP_para,false,1,2,-130.71486257854224
+F_TFP_para,false,1,3,-131.00697194136814
+F_TFP_para,false,1,4,-130.93442070003567
+F_TFP_para,false,1,5,-130.9124845929822
+F_TFP_para,false,1,6,-130.82370455462473
+F_TFP_para,false,1,7,-130.74097744655484
+F_TFP_para,false,1,8,-130.63053334190667
+F_TFP_para,false,1,9,-130.513023966481
+F_TFP_para,false,1,10,-130.2854742224903
+F_TFP_para,false,1,11,-130.00332040680814
+F_TFP_para,false,1,12,-129.52813727358267
+F_TFP_para,false,1,13,-128.7373579825511
+F_TFP_para,false,1,14,-127.55109296939759
+F_TFP_para,false,1,15,-125.98679008818011
+F_TFP_para,false,1,16,-124.06404040515366
+F_TFP_para,false,1,17,-122.84473280422365
+F_TFP_para,false,1,18,-121.65381639948883
+F_TFP_para,false,1,19,-121.11593164306238
+F_TFP_para,false,1,20,-120.83604333940427
+F_TFP_para,false,1,21,-120.6568016150225
+F_TFP_para,false,1,22,-120.57056404125343
+F_TFP_para,false,1,23,-120.48397556973065
+F_TFP_para,false,1,24,-120.45390962762133
+F_TFP_para,false,1,25,-120.43519217055906
+F_TFP_para,false,1,26,-120.41072077829611
+F_TFP_para,false,1,27,-120.4072308780358
+F_TFP_para,false,1,28,-120.40541210435516
+F_TFP_para,false,1,29,-120.4044619969241
+F_TFP_para,false,1,30,-120.40444112358128
+F_TFP_para,false,1,31,-120.40412993652218
+F_TFP_para,false,1,32,-120.40587425677658
+F_DFHBA,false,1,1,-115.8539736845247
+F_DFHBA,false,1,2,-115.4177211981755
+F_DFHBA,false,1,3,-115.79748996794275
+F_DFHBA,false,1,4,-115.67624194731815
+F_DFHBA,false,1,5,-115.64505941021224
+F_DFHBA,false,1,6,-115.53676159835234
+F_DFHBA,false,1,7,-115.44294673179587
+F_DFHBA,false,1,8,-115.33166434486988
+F_DFHBA,false,1,9,-115.23380065355602
+F_DFHBA,false,1,10,-115.05376257711795
+F_DFHBA,false,1,11,-114.90084091813469
+F_DFHBA,false,1,12,-114.67526072777709
+F_DFHBA,false,1,13,-114.4634217964022
+F_DFHBA,false,1,14,-114.25750124980796
+F_DFHBA,false,1,15,-114.11379860658562
+F_DFHBA,false,1,16,-113.9943274493206
+F_DFHBA,false,1,17,-113.9327230616781
+F_DFHBA,false,1,18,-113.90962848612408
+F_DFHBA,false,1,19,-113.89393168299648
+F_DFHBA,false,1,20,-113.88359069571426
+F_DFHBA,false,1,21,-113.85548806538156
+F_DFHBA,false,1,22,-113.86154494510764
+F_DFHBA,false,1,23,-113.82910140234989
+F_DFHBA,false,1,24,-113.79635811654228
+F_DFHBA,false,1,25,-113.73208689786037
+F_DFHBA,false,1,26,-113.36684158223882
+F_DFHBA,false,1,27,-112.90136685441269
+F_DFHBA,false,1,28,-112.08076224342432
+F_DFHBA,false,1,29,-111.35263515469524
+F_DFHBA,false,1,30,-110.35804963230139
+F_DFHBA,false,1,31,-109.7475569993885
+F_DFHBA,false,1,32,-109.42047502429183
