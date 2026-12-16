@@ -1,6 +1,6 @@
 """Domain types and the readers that build them from the files in data/.
 
-data/buffers/<key>.toml      one buffer: identity, charge, rough pKa, resonances
+data/buffers/<key>.toml      one buffer: identity, charge, rough pKa and priors, resonances
 data/anchors/<solvent>.toml  the anchor pKa as a table of (T, I, pKa)
 data/datasets/<name>/        dataset.toml plus peaktrack1d output folders
 """
@@ -33,6 +33,13 @@ class Resonance:
     description: str = ""
 
 
+SITE_TERMS = ("pKa0", "dH", "dCp", "b")
+
+# Keys of the prior centres and widths of each site term in a buffer file.
+PRIOR_KEYS = {"pKa0": ("rough_pKa", "rough_pKa_err"), "dH": ("rough_dH", "rough_dH_err"),
+              "dCp": ("rough_dCp", "rough_dCp_err"), "b": ("rough_b", "rough_b_err")}
+
+
 @dataclass
 class Buffer:
     key: str
@@ -40,7 +47,7 @@ class Buffer:
     smiles: str
     charge: int                  # charge of the fully protonated form
     rough_pka: list              # ascending
-    rough_pka_err: list
+    priors: dict                 # term -> (centres, widths), one entry per site
     resonances: dict             # label -> Resonance
     notes: str = ""
 
@@ -52,17 +59,31 @@ class Buffer:
         """Charge of the protonated form of site 1, 2, ..."""
         return self.charge - (site - 1)
 
+    def prior(self, term, site):
+        """(centre, width) of the prior on a term (pKa0, dH, dCp, b) of site 1, 2, ..."""
+        centres, widths = self.priors[term]
+        return centres[site - 1], widths[site - 1]
 
-def read_buffer(path, default_err):
+
+def read_buffer(path, widths):
+    """Read one buffer file. widths gives the default prior width of each site term."""
     path = Path(path)
     d = tomllib.load(open(path, "rb"))
     key = path.stem
     rough = list(d["rough_pKa"])
     if rough != sorted(rough):
         raise ValueError(f"{path}: rough_pKa must be in ascending order")
-    err = list(d.get("rough_pKa_err", [default_err] * len(rough)))
-    if len(err) != len(rough):
-        raise ValueError(f"{path}: rough_pKa_err must have one entry per pKa")
+    priors = {}
+    for term in SITE_TERMS:
+        centre_key, width_key = PRIOR_KEYS[term]
+        centres = list(d.get(centre_key, [0.0] * len(rough)))
+        spread = list(d.get(width_key, [widths[term]] * len(rough)))
+        for k, v in ((centre_key, centres), (width_key, spread)):
+            if len(v) != len(rough):
+                raise ValueError(f"{path}: {k} must have one entry per pKa")
+        if any(w <= 0 for w in spread):
+            raise ValueError(f"{path}: {width_key} must be positive")
+        priors[term] = (centres, spread)
     resonances = {}
     for label, r in d.get("resonances", {}).items():
         prefix, middle = canonical(label).split("_")[:2]
@@ -71,12 +92,12 @@ def read_buffer(path, default_err):
         if NUCLEUS_OF_PREFIX.get(prefix) != r["nucleus"]:
             raise ValueError(f"{path}: resonance {label} prefix does not match nucleus {r['nucleus']}")
         resonances[canonical(label)] = Resonance(canonical(label), key, r["nucleus"], r.get("description", ""))
-    return Buffer(key, d["name"], d["smiles"], d["protonated_charge"], rough, err,
+    return Buffer(key, d["name"], d["smiles"], d["protonated_charge"], rough, priors,
                   resonances, d.get("notes", ""))
 
 
-def read_buffers(folder, default_err):
-    return {b.key: b for b in (read_buffer(p, default_err) for p in sorted(Path(folder).glob("*.toml")))}
+def read_buffers(folder, widths):
+    return {b.key: b for b in (read_buffer(p, widths) for p in sorted(Path(folder).glob("*.toml")))}
 
 
 # ---------------------------------------------------------------------------

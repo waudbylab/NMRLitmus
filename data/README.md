@@ -25,8 +25,10 @@ files still use the older numbered labels (`H_BTP_1`) until they are renamed.
 | `name` | full name |
 | `smiles` | structure |
 | `protonated_charge` | charge of the fully protonated form |
-| `rough_pKa` | approximate pKa values, ascending: starting values and weak restraints |
-| `rough_pKa_err` | optional, one per pKa: restraint widths (default 0.5) |
+| `rough_pKa` | approximate pKa values, ascending: starting values and centres of the pKa priors |
+| `rough_pKa_err` | optional, one per pKa: widths of the pKa priors (default 0.5) |
+| `rough_dH`, `rough_dCp`, `rough_b` | optional, one per pKa: centres of the priors on dH (kJ/mol), dCp (kJ/mol/K) and b (1/M) (default 0) |
+| `rough_dH_err`, `rough_dCp_err`, `rough_b_err` | optional, one per pKa: their widths (defaults in `analysis/litmus/settings.py`: 60, 0.3, 1.0) |
 | `notes` | optional |
 | `[resonances]` | every peak label belonging to this buffer, with its nucleus and a description |
 

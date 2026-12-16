@@ -20,7 +20,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from litmus import settings
 from litmus.data import read_anchor, read_buffers, read_datasets
-from litmus.fit import fit, undetermined_sites
+from litmus.fit import fit
 from litmus.report import (buffer_keys, database_entries, database_file, plot_buffer, plot_ph, plot_pka,
                            plot_shifts, points_file, report_index, report_page, summary)
 
@@ -35,7 +35,7 @@ def fit_block(block, buffers, anchor):
 
 def main(out):
     out = Path(out)
-    buffers = read_buffers(DATA / "buffers", settings.ROUGH_PKA_ERR)
+    buffers = read_buffers(DATA / "buffers", settings.SITE_PRIOR_WIDTH)
     datasets = read_datasets(DATA / "datasets", buffers)
 
     by_solvent = defaultdict(list)
@@ -66,30 +66,26 @@ def main(out):
                     collected[name].append(value)
         start = {name: float(np.mean(v)) for name, v in collected.items()}
 
-        simple = undetermined_sites(block_fits, buffers)
         if len(blocks) == 1:
             cal = block_fits[0]      # with one block the joint fit is the block fit
-            cal.simple = simple
         else:
             print(f"[{solvent}] fitting all blocks together")
-            cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start, simple=simple)
+            cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start)
 
         for i, s in cal.undetermined_samples():
             warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH is undetermined")
-        for k, site in ((n[1], n[2]) for n in cal.parameters.names if n[0] == "pKa0"):
-            value, rough, err = cal.term(("pKa0", k, site))[0], buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
-            if abs(value - rough) > 3 * err:
-                warnings.append(f"{k} pKa {site}: fitted {value:.2f}, far from its rough value {rough} ± {err}; "
-                                "usually a sign that something else in the data is wrong.")
-        for (k, site), note in cal.simple.items():
-            warnings.append(f"{k} pKa {site}: {note}, so only pKa0 is fitted, held by the restraint.")
-        for k, site, err in cal.restraint_dominated():
-            if (k, site) in cal.simple:
-                continue
-            value = cal.term(("pKa0", k, site))[0]
-            rough, width = buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1]
-            warnings.append(f"{k} pKa {site}: poorly determined by the data ({value:.2f} ± {err:.2f}, "
-                            f"against the rough value {rough} ± {width} in the buffer file).")
+        units = {"pKa0": "", "dH": " kJ/mol", "dCp": " kJ/mol/K", "b": " 1/M"}
+        for name, (centre, width) in cal.priors.items():
+            term, k, site = name
+            if term in units and abs(cal.term(name)[0] - centre) > 3 * width:
+                warnings.append(f"{k} pKa {site}: {term} fitted {cal.term(name)[0]:.3g}{units[term]}, "
+                                f"far from its prior {centre:g} ± {width:g}; usually a sign that something "
+                                "else in the data is wrong.")
+        for k in sorted({name[1] for name in cal.priors if name[0] in units}):
+            for site in range(1, buffers[k].nsites + 1):
+                note = cal.site_note(k, site)
+                if note:
+                    warnings.append(f"{k} pKa {site}: {note} (the data barely determine these terms).")
 
         folder = out / solvent
         (folder / "plots").mkdir(parents=True, exist_ok=True)
@@ -104,7 +100,7 @@ def main(out):
                 mine += [folder / "plots" / f"pKa-{key}.png", folder / "plots" / f"shifts-{key}.png"]
                 plot_pka(mine[1], key, cal, block_fits)
                 plot_shifts(mine[2], key, cal, block_fits)
-        text = summary(solvent, cal, warnings, plots_by_buffer, ph_plots)
+        text = summary(solvent, cal, warnings, plots_by_buffer, ph_plots, block_fits)
         (folder / "summary.md").write_text(text)
         report_page(folder / "index.html", text, f"Calibration: {solvent}")
         points_file(folder / "points.csv", cal)
