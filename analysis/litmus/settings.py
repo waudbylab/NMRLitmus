@@ -39,13 +39,16 @@ SHIFT_PRIOR_WIDTH = {
     "aI": {"1H": 0.2, "19F": 0.3, "31P": 0.5},          # ppm/M
 }
 
-# Width of a very weak tie of each sample pH to its starting value. It exists only
-# so that a sample with no informative indicator does not make the fit singular;
-# for any sample the indicators cover it has no noticeable effect.
-PH_START_ERR = 3.0
+# Width of the weak harmonic restraint tying each sample pH to its electrode
+# reading (the nominal pH of the peaktrack output, measured at room temperature).
+# Indicators fix most samples far more tightly, so for them it has no noticeable
+# effect; it holds samples that no indicator determines, typically the most acidic
+# or alkaline of a series, near the reading.
+PH_ELECTRODE_ERR = 0.5
 
-# A sample whose fitted pH uncertainty exceeds this is reported as undetermined.
-UNDETERMINED_PH_ERR = 0.5
+# A sample whose fitted pH uncertainty exceeds this is reported as undetermined:
+# half the electrode restraint, so its pH comes mostly from the meter reading.
+UNDETERMINED_PH_ERR = 0.25
 
 # A term whose uncertainty exceeds this fraction of its prior width is reported
 # as set by its prior: the data barely determine it.
