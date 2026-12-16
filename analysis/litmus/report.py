@@ -89,10 +89,40 @@ def outlier_section(key, calibration, points):
     return lines
 
 
-def summary(solvent, calibration, warnings, plots_by_buffer, ph_plots):
+def block_pka(fit, block, key, site):
+    """(apparent pKa, uncertainty) of a site in a fit of one block, or None if the
+    block does not contain the buffer or the site is the anchor."""
+    if ("pKa0", key, site) not in fit.parameters.index:
+        return None
+    if not any(l.split("_")[1] == key for l in block.shifts):
+        return None
+    return fit.site_pka(key, site, block.temperature, block.ionic_strength), fit.term(("pKa0", key, site))[1]
+
+
+def block_gaps(calibration, block_fits):
+    """{(key, site): largest |block-alone pKa - joint pKa|} over the blocks that on
+    their own determine the site to better than BLOCK_PKA_ERR. The joint fit
+    should pass through these points; a large gap means it does not."""
+    cal = calibration
+    gaps = {}
+    for b, f in zip(cal.blocks, block_fits):
+        for name in f.parameters.names:
+            if name[0] != "pKa0":
+                continue
+            _, k, site = name
+            ve = block_pka(f, b, k, site)
+            if ve is None or ve[1] > settings.BLOCK_PKA_ERR:
+                continue
+            gap = abs(ve[0] - cal.site_pka(k, site, b.temperature, b.ionic_strength))
+            gaps[(k, site)] = max(gaps.get((k, site), 0.0), gap)
+    return gaps
+
+
+def summary(solvent, calibration, warnings, plots_by_buffer, ph_plots, block_fits=()):
     """Markdown summary: short text, the figures carry the detail."""
     cal = calibration
     points = cal.points()
+    gaps = block_gaps(cal, block_fits) if block_fits else {}
     lines = [f"# Calibration: {solvent}", "",
              f"Anchor: {cal.anchor.buffer} pKa {cal.anchor.site} (source: {cal.anchor.source or 'not given'}).", ""]
 
@@ -112,17 +142,20 @@ def summary(solvent, calibration, warnings, plots_by_buffer, ph_plots):
         lines += ["## Warnings", ""] + [f"- {w}" for w in warnings] + [""]
 
     lines += ["## pKa parameters", "",
-              "| buffer | site | pKa0 (T0, I = 0) | dH (kJ/mol) | dCp (kJ/mol/K) | b (1/M) | |",
-              "|---|---|---|---|---|---|---|"]
+              "| buffer | site | pKa0 (T0, I = 0) | dH (kJ/mol) | dCp (kJ/mol/K) | b (1/M) | block gap | |",
+              "|---|---|---|---|---|---|---|---|"]
     for k in buffer_keys(cal):
         for site in range(1, cal.buffers[k].nsites + 1):
             if k == cal.anchor.buffer and site == cal.anchor.site:
-                lines.append(f"| {k} | {site} | anchor | | | | |")
+                lines.append(f"| {k} | {site} | anchor | | | | | |")
                 continue
             note = cal.site_note(k, site)
+            gap = f"{gaps[(k, site)]:.3f}" if (k, site) in gaps else ""
             lines.append(f"| {k} | {site} | " + " | ".join(_fmt(cal.term((t, k, site))) for t in ("pKa0", "dH", "dCp", "b"))
-                         + f" | {note} |")
-    lines += ["", f"T0 = {settings.T0} K. Uncertainties use the observed scatter of the residuals.", ""]
+                         + f" | {gap} | {note} |")
+    lines += ["", f"T0 = {settings.T0} K. Uncertainties use the observed scatter of the residuals. "
+              "Block gap: the largest difference (pH units) between the joint fit and a block fitted on its own, "
+              f"over the blocks that determine the site to better than {settings.BLOCK_PKA_ERR}.", ""]
 
     lines += ["## Buffers", ""]
     for k in buffer_keys(cal):
@@ -224,8 +257,8 @@ def _block_points(calibration, block_fits, value_err):
 def plot_pka(path, key, calibration, block_fits):
     """Apparent pKa of each site (rows) against temperature (left, one colour per
     ionic strength) and against ionic strength (right, one colour per
-    temperature). Points: each block fitted alone (omitted for a site that no
-    single block determines, where they only repeat the restraint); lines: joint fit."""
+    temperature). Points: each block fitted alone (omitted where the block barely
+    determines the site, so that they would only repeat its prior); lines: joint fit."""
     cal = calibration
     buf = cal.buffers[key]
     temps = sorted({b.temperature for b in cal.blocks})
@@ -246,11 +279,10 @@ def plot_pka(path, key, calibration, block_fits):
             curve = lambda T, I: apparent_pka(pka0, dH, dCp, b, z, T, I, settings.T0)
 
         def alone(f, blk):
-            if anchored or (key, site) in cal.simple or ("pKa0", key, site) not in f.parameters.index:
+            ve = None if anchored else block_pka(f, blk, key, site)
+            if ve is None or ve[1] > settings.RESTRAINT_RATIO * buf.prior("pKa0", site)[1]:
                 return None
-            if not any(l.split("_")[1] == key for l in blk.shifts):
-                return None
-            return f.site_pka(key, site, blk.temperature, blk.ionic_strength), f.term(("pKa0", key, site))[1]
+            return ve
         pts = _block_points(cal, block_fits, alone)
 
         for I in strengths:
