@@ -16,7 +16,7 @@ The quantity minimised is
 
   chi2 = sum over shifts ((delta_obs - delta_model) / noise)^2   (noise: see noise())
        + sum over priors ((value - centre) / width)^2
-       + sum over pH     ((pH - starting pH) / PH_START_ERR)^2
+       + sum over pH     ((pH - electrode pH) / PH_ELECTRODE_ERR)^2
 
 Every site term (pKa0, dH, dCp, b) and every limiting-shift coefficient (aT,
 aI) has a prior: from the buffer file, or the defaults in settings. delta0 has
@@ -119,11 +119,14 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
 
     # -- parameters ------------------------------------------------------------
     p = Parameters()
+    electrode = {}   # parameter name -> electrode reading, the centre of its restraint
     for i, b in enumerate(blocks):
         for s, sample in enumerate(b.samples):
             if any(not np.isnan(b.shifts[l][s]) and not b.excluded(l, sample) for l in b.shifts):
                 guess = start_pH.get((b.name, sample), b.nominal_pH[s])
                 p.add(("pH", i, s), guess if np.isfinite(guess) else 7.0)
+                reading = b.nominal_pH[s]
+                electrode[("pH", i, s)] = reading if np.isfinite(reading) else p.start[-1]
     for k in keys:
         nT, nI = conditions(blocks_with[k])
         for site in range(1, buffers[k].nsites + 1):
@@ -173,7 +176,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
             priors[name] = (0.0, settings.SHIFT_PRIOR_WIDTH[name[0]][nucleus[name[1]]])
     restrained = [(p.index[name], centre, width) for name, (centre, width) in priors.items()]
     ph_params = [j for j, name in enumerate(p.names) if name[0] == "pH"]
-    ph_start = np.array([p.start[j] for j in ph_params])
+    ph_electrode = np.array([electrode[p.names[j]] for j in ph_params])
 
     # -- the model ---------------------------------------------------------------
     def model_inputs(x, o):
@@ -197,7 +200,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
     def residuals(x):
         r = [(o.value - predict(x, o)) / o.noise for o in observations]
         r.append(np.array([(x[j] - rough) / err for j, rough, err in restrained]))
-        r.append((x[ph_params] - ph_start) / settings.PH_START_ERR)
+        r.append((x[ph_params] - ph_electrode) / settings.PH_ELECTRODE_ERR)
         return np.concatenate(r)
 
     # -- which parameters each residual depends on (speeds up the Jacobian) ---
