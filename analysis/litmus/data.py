@@ -174,7 +174,7 @@ class Block:
     samples: list            # sample numbers, in spectrum order
     shifts: dict             # label -> array of shifts, one per spectrum (nan = missing)
     nucleus: dict            # label -> nucleus
-    nominal_pH: np.ndarray   # peaktrack coordinate, used only as starting values
+    nominal_pH: np.ndarray   # peaktrack coordinate (the electrode reading): start and restraint centre
     exclude: list = field(default_factory=list)
     electrode_pH: object = None  # optional meter readings, one per spectrum, for plots only
 
