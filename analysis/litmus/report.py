@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from . import settings
-from .model import apparent_pka
+from .model import apparent_pka, limiting_shift
 
 COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 OUTLIER = "#ec4647"
@@ -542,9 +542,216 @@ def report_page(path, markdown_text, title, root="../../"):
 
 
 def report_index(path, solvents, build_info):
-    """The report landing page: one link per solvent and where the build came from."""
+    """The report landing page: one link per solvent (solvents maps each solvent to
+    its dataset names), with the datasets fitted alone and their comparison."""
     lines = ["# Calibration report", "",
-             "Fitted in the repository from the raw data in `data/datasets/`. One page per solvent.", ""]
-    lines += [f"- [{s}]({s}/index.html)" for s in solvents]
+             "Fitted in the repository from the raw data in `data/datasets/`. One page per solvent, with every "
+             "dataset of that solvent combined: the calibration the app uses. Where a solvent has several "
+             "datasets, each is also fitted on its own and the fits are compared.", ""]
+    for solvent, names in solvents.items():
+        lines.append(f"- [{solvent}]({solvent}/index.html)")
+        if len(names) > 1:
+            lines += [f"    - [{n}]({solvent}/{n}/index.html) alone" for n in names]
+            lines.append(f"    - [comparison of the datasets]({solvent}/comparison/index.html)")
     lines += ["", f'<p class="build">{build_info}</p>']
     report_page(path, "\n".join(lines), "Calibration report", root="../")
+
+
+# ---------------------------------------------------------------------------
+# Comparison of datasets fitted alone
+# ---------------------------------------------------------------------------
+
+COMPARE_SHIFT_ERR = {"1H": 0.002, "19F": 0.02, "31P": 0.01}   # ppm: limiting shifts compared only below these
+COMPARE_EDGE = 1.5   # pH units: a site this close to either end of the common pH range is marked
+# ...and for their coefficients, these multiples of it (aT per K, aI per M)
+COMPARE_TERM_FACTOR = {"delta0": 1.0, "aT": 0.1, "aI": 1.0}
+
+
+def _ph_range(calibration):
+    """Lowest and highest fitted pH of the samples the indicators determine."""
+    pHs = [calibration.x[j] for j, n in enumerate(calibration.parameters.names)
+           if n[0] == "pH" and calibration.term(n)[1] < settings.UNDETERMINED_PH_ERR]
+    return min(pHs), max(pHs)
+
+
+def _conditions(calibration):
+    return {(round(b.temperature, 1), round(b.ionic_strength, 3)) for b in calibration.blocks}
+
+
+def _sites(calibration):
+    """(key, site) of every fitted, non-anchor site."""
+    return sorted({(n[1], n[2]) for n in calibration.parameters.names if n[0] == "pKa0"})
+
+
+def compare_fits(fits):
+    """Differences between datasets fitted alone, at the conditions every dataset
+    measured. fits maps dataset name to Fit; the first (in name order) is the
+    reference. Returns (reference, common conditions, pKa rows, shift rows)."""
+    names = sorted(fits)
+    ref = names[0]
+    common = sorted(set.intersection(*(_conditions(f) for f in fits.values())))
+    pka_rows, shift_rows = [], []
+    for other in names[1:]:
+        a, b = fits[ref], fits[other]
+        (lo_a, hi_a), (lo_b, hi_b) = _ph_range(a), _ph_range(b)
+        lo, hi = max(lo_a, lo_b), min(hi_a, hi_b)
+        for key, site in sorted(set(_sites(a)) & set(_sites(b))):
+            z = a.buffers[key].site_charge(site)
+            pka = a.term(("pKa0", key, site))[0]
+            edge = pka - lo < COMPARE_EDGE or hi - pka < COMPARE_EDGE
+            for T, I in common:
+                pka_rows.append(dict(dataset=other, key=key, site=site, z=z, T=T, I=I, edge=edge,
+                                     d=b.site_pka(key, site, T, I) - a.site_pka(key, site, T, I)))
+        labels = {o.label: next(bl.nucleus[o.label] for bl in a.blocks if o.label in bl.nucleus) for o in a.observations}
+        for name in a.parameters.names:
+            if name[0] != "delta0" or name not in b.parameters.index:
+                continue
+            _, label, state = name
+            nucleus = labels[label]
+            if a.term(name)[1] > COMPARE_SHIFT_ERR[nucleus] or b.term(name)[1] > COMPARE_SHIFT_ERR[nucleus]:
+                continue
+            for T, I in common:
+                shift = lambda f: limiting_shift(f.term(name)[0], (f.term(("aT", label, state)) or (0.0, 0.0))[0],
+                                                 (f.term(("aI", label, state)) or (0.0, 0.0))[0], T, I, settings.T0)
+                shift_rows.append(dict(dataset=other, label=label, state=state, nucleus=nucleus, T=T, I=I,
+                                       d=1000 * float(shift(b) - shift(a))))
+    return ref, common, pka_rows, shift_rows
+
+
+def _parity(ax, points, title, unit):
+    """One parity panel: points are (x, xerr, y, yerr, label, hollow)."""
+    if not points:
+        ax.set_visible(False)
+        return
+    x, xe, y, ye, labels, hollow = zip(*points)
+    lo, hi = min(min(x), min(y)), max(max(x), max(y))
+    pad = 0.05 * (hi - lo or 1.0)
+    ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], color="#999", lw=0.8)
+    for xi, xei, yi, yei, label, h in points:
+        ax.errorbar(xi, yi, xerr=xei, yerr=yei, fmt="o", ms=3.5, lw=0.8, color=COLOURS[0],
+                    mfc="white" if h else COLOURS[0])
+        if label:
+            ax.annotate(label, (xi, yi), xytext=(3, 2), textcoords="offset points", fontsize=5.5, color="#555")
+    ax.set_title(f"{title} ({unit})" if unit else title, fontsize=9)
+    _style(ax)
+
+
+def plot_parity(path, fits, edge):
+    """Each fitted parameter of one dataset against the same parameter of the
+    reference dataset (the first in name order): pKa terms by site, limiting
+    shifts and their coefficients by nucleus. edge: sites to draw hollow."""
+    names = sorted(fits)
+    ref, other = fits[names[0]], fits[names[1]]
+
+    def pair(name):
+        a, b = ref.term(name), other.term(name)
+        return None if a is None or b is None else (a[0], a[1], b[0], b[1])
+
+    sites = sorted(set(_sites(ref)) & set(_sites(other)))
+    site_panels = [("pKa0", "pKa0 (T0, I = 0)", ""), ("dH", "dH", "kJ/mol"), ("dCp", "dCp", "kJ/mol/K"), ("b", "b", "1/M")]
+    nuclei = {}
+    for o in ref.observations:
+        nuclei[o.label] = next(bl.nucleus[o.label] for bl in ref.blocks if o.label in bl.nucleus)
+    shift_names = [n for n in ref.parameters.names if n[0] in ("delta0", "aT", "aI") and n in other.parameters.index]
+    present = sorted({nuclei[n[1]] for n in shift_names})
+    panels = [(t, title, unit, "site") for t, title, unit in site_panels]
+    panels += [("delta0", f"{nuc} limiting shift", "ppm", nuc) for nuc in present]
+    panels += [("aT", "limiting shift, aT", "ppb/K", None), ("aI", "limiting shift, aI", "ppb/M", None)]
+
+    ncol = 4
+    nrow = -(-len(panels) // ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(3.0 * ncol, 2.9 * nrow), squeeze=False)
+    for ax, (term, title, unit, group) in zip(axes.flat, panels):
+        points = []
+        if group == "site":
+            for key, site in sites:
+                v = pair((term, key, site))
+                if v is not None:
+                    points.append((*v, f"{key} {site}", (key, site) in edge))
+        else:
+            scale = 1.0 if term == "delta0" else 1000.0
+            for n in shift_names:
+                if n[0] != term or (group and nuclei[n[1]] != group):
+                    continue
+                v = pair(n)
+                limit = COMPARE_SHIFT_ERR[nuclei[n[1]]] * COMPARE_TERM_FACTOR[term]
+                if v is None or v[1] > limit or v[3] > limit:
+                    continue
+                points.append((v[0] * scale, v[1] * scale, v[2] * scale, v[3] * scale, "", False))
+        _parity(ax, points, title, unit)
+    for ax in axes.flat[len(panels):]:
+        ax.set_visible(False)
+    for ax in axes[:, 0]:
+        ax.set_ylabel(names[1], fontsize=7)
+    for ax in axes[-1, :]:
+        ax.set_xlabel(names[0], fontsize=7)
+    fig.suptitle(f"{names[1]} against {names[0]}, each fitted alone", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def comparison(folder, solvent, fits, root="../../../"):
+    """A page comparing the datasets of one solvent, each fitted alone."""
+    folder = Path(folder)
+    (folder / "plots").mkdir(parents=True, exist_ok=True)
+    ref, common, pka_rows, shift_rows = compare_fits(fits)
+    others = sorted(fits)[1:]
+    lines = [f"# {solvent}: datasets fitted alone", "",
+             "Each dataset is fitted on its own with exactly the same code and settings as the combined "
+             "calibration: " + ", ".join(f"[{n}](../{n}/index.html)" for n in sorted(fits)) + ". "
+             f"Differences are each dataset minus {ref}, evaluated at the conditions every dataset measured: "
+             + ", ".join(f"{T:g} K and {I:g} M" for T, I in common) + ".", ""]
+    edge = {(r["key"], r["site"]) for r in pka_rows if r["edge"]}
+    for other in others:
+        png = f"parity-{other}.png"
+        plot_parity(folder / "plots" / png, {ref: fits[ref], other: fits[other]}, edge)
+        lines += [f"![parameters, {other} against {ref}](plots/{png})", ""]
+    lines += ["Each point is one fitted parameter, from each dataset fitted alone, with its uncertainty; the line "
+              f"is equality. Hollow points: sites within {COMPARE_EDGE:g} pH units of either end of the pH range "
+              "both fits cover, where few samples define them. Limiting shifts and their coefficients are shown "
+              "only where both fits determine them well.", ""]
+
+    lines += ["## pKa parameters", "",
+              "| buffer | site | z | " + " | ".join(f"pKa0, {n}" for n in sorted(fits)) + " | "
+              + " | ".join(f"dH, {n}" for n in sorted(fits)) + " | "
+              + " | ".join(f"b, {n}" for n in sorted(fits)) + " |",
+              "|---|---|---|" + "---|" * (3 * len(fits))]
+    for key, site in sorted(set.union(*(set(_sites(f)) for f in fits.values())), key=lambda ks: (ks[0].lower(), ks[1])):
+        z = next(f for f in fits.values()).buffers[key].site_charge(site)
+        cells = [_fmt(fits[n].term((t, key, site))) for t in ("pKa0", "dH", "b") for n in sorted(fits)]
+        lines.append(f"| {key} | {site} | {z:+d} | " + " | ".join(cells) + " |")
+    lines += ["", "dH in kJ/mol, b in 1/M. z: charge of the protonated form.", ""]
+
+    if pka_rows:
+        lines += ["## Apparent pKa differences at the common conditions", "",
+                  "| dataset | buffer | site | z | mean | sd | min | max | |", "|---|---|---|---|---|---|---|---|---|"]
+        for other in others:
+            for key, site in sorted({(r["key"], r["site"]) for r in pka_rows if r["dataset"] == other},
+                                    key=lambda ks: (ks[0].lower(), ks[1])):
+                d = np.array([r["d"] for r in pka_rows if r["dataset"] == other and (r["key"], r["site"]) == (key, site)])
+                r0 = next(r for r in pka_rows if (r["key"], r["site"]) == (key, site))
+                note = "near end of pH range" if r0["edge"] else ""
+                lines.append(f"| {other} | {key} | {site} | {r0['z']:+d} | {d.mean():+.3f} | {d.std():.3f} | "
+                             f"{d.min():+.3f} | {d.max():+.3f} | {note} |")
+        lines.append("")
+
+    if shift_rows:
+        lines += ["## Limiting shifts", "",
+                  "Median difference (ppb) over the well-determined limiting shifts of each nucleus, at each "
+                  "common condition. A difference that is the same everywhere suggests referencing.", "",
+                  "| dataset | nucleus | " + " | ".join(f"{T:g} K, {I:g} M" for T, I in common) + " |",
+                  "|---|---|" + "---|" * len(common)]
+        for other in others:
+            for nucleus in sorted({r["nucleus"] for r in shift_rows}):
+                cells = []
+                for T, I in common:
+                    d = [r["d"] for r in shift_rows if r["dataset"] == other and r["nucleus"] == nucleus
+                         and (r["T"], r["I"]) == (T, I)]
+                    cells.append(f"{np.median(d):+.1f} (n={len(d)})" if d else "")
+                lines.append(f"| {other} | {nucleus} | " + " | ".join(cells) + " |")
+        lines.append("")
+
+    text = "\n".join(lines)
+    (folder / "summary.md").write_text(text)
+    report_page(folder / "index.html", text, f"{solvent}: datasets compared", root=root)

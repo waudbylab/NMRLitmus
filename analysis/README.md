@@ -16,7 +16,11 @@ python analysis/run.py            # writes build/<solvent>/
 
 ## What is fitted
 
-For each solvent, all blocks from all datasets are fitted together. The
+For each solvent, all blocks from all datasets are fitted together: the
+calibration the app uses. Where a solvent has several datasets, each dataset is
+also fitted on its own with the same code, and the fits are compared on a page
+of their own (see Outputs), so that differences between independent
+preparations can be studied rather than averaged away. The
 parameters are one pH per sample per block; for each buffer site, pKa0 (at T0 and
 I = 0) plus dH, dCp and b where the data span enough conditions; and for each
 resonance and ionisation state, delta0 plus aT and aI likewise:
@@ -79,6 +83,13 @@ the data weigh against the priors. Peaks are judged against their own scatter:
   its plots and a table of possible outliers.
 * `<solvent>/points.csv`: every shift with its residual, pH discrepancy and
   outlier flag.
+* `<solvent>/<dataset>/`: where a solvent has several datasets, the same report
+  for each dataset fitted on its own.
+* `<solvent>/comparison/`: those fits side by side: parity plots of every fitted
+  parameter of one dataset against the other (pKa0, dH, dCp, b by site; limiting
+  shifts by nucleus; aT and aI), and tables of the pKa parameters, apparent pKa
+  differences at the conditions every dataset measured, and limiting-shift
+  differences per nucleus.
 * `<solvent>/plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH.
 * `<solvent>/plots/<buffer>.png`: shifts against pH, one row per ionic strength,
   coloured by temperature, with residuals (ppb).
