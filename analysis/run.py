@@ -73,7 +73,7 @@ def main(out):
             cal = fit(blocks, buffers, anchor, start_pH=start_pH, start=start)
 
         for i, s in cal.undetermined_samples():
-            warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH is undetermined")
+            warnings.append(f"{blocks[i].name}: sample {blocks[i].samples[s]} has no informative indicator; its pH comes mainly from the electrode reading")
         units = {"pKa0": "", "dH": " kJ/mol", "dCp": " kJ/mol/K", "b": " 1/M"}
         for name, (centre, width) in cal.priors.items():
             term, k, site = name
