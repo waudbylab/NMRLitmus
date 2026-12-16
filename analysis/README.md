@@ -85,9 +85,10 @@ the data weigh against the priors. Peaks are judged against their own scatter:
   outlier flag.
 * `<solvent>/<dataset>/`: where a solvent has several datasets, the same report
   for each dataset fitted on its own.
-* `<solvent>/comparison/`: those fits side by side: pKa parameters, apparent pKa
-  differences at the conditions every dataset measured (with a figure against
-  ionic strength and temperature, coloured by charge), and limiting-shift
+* `<solvent>/comparison/`: those fits side by side: parity plots of every fitted
+  parameter of one dataset against the other (pKa0, dH, dCp, b by site; limiting
+  shifts by nucleus; aT and aI), and tables of the pKa parameters, apparent pKa
+  differences at the conditions every dataset measured, and limiting-shift
   differences per nucleus.
 * `<solvent>/plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH.
 * `<solvent>/plots/<buffer>.png`: shifts against pH, one row per ionic strength,

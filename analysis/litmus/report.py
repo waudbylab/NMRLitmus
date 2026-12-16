@@ -563,6 +563,8 @@ def report_index(path, solvents, build_info):
 
 COMPARE_SHIFT_ERR = {"1H": 0.002, "19F": 0.02, "31P": 0.01}   # ppm: limiting shifts compared only below these
 COMPARE_EDGE = 1.5   # pH units: a site this close to either end of the common pH range is marked
+# ...and for their coefficients, these multiples of it (aT per K, aI per M)
+COMPARE_TERM_FACTOR = {"delta0": 1.0, "aT": 0.1, "aI": 1.0}
 
 
 def _ph_range(calibration):
@@ -616,29 +618,74 @@ def compare_fits(fits):
     return ref, common, pka_rows, shift_rows
 
 
-def plot_comparison(path, ref, pka_rows):
-    """pKa differences (each dataset minus the reference) at the common conditions,
-    against ionic strength and against temperature, coloured by the charge of the
-    protonated form. Hollow: sites near either end of the common pH range."""
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
-    charges = sorted({r["z"] for r in pka_rows})
-    jitter = {z: 0.004 * (n - (len(charges) - 1) / 2) for n, z in enumerate(charges)}
-    for n, z in enumerate(charges):
-        colour = COLOURS[n % len(COLOURS)]
-        for edge in (False, True):
-            rs = [r for r in pka_rows if r["z"] == z and r["edge"] == edge]
-            style = dict(ms=3.5, color=colour, mfc="white" if edge else colour)
-            a1.plot([r["I"] + jitter[z] for r in rs], [r["d"] for r in rs], "o",
-                    label=None if edge else f"protonated charge {z:+d}", **style)
-            a2.plot([r["T"] + 250 * jitter[z] for r in rs], [r["d"] for r in rs], "o", **style)
-    for a in (a1, a2):
-        a.axhline(0, color="#999", lw=0.8)
-        _style(a)
-    a1.set_xlabel("ionic strength (M)", fontsize=8)
-    a2.set_xlabel("T (K)", fontsize=8)
-    a1.set_ylabel(f"apparent pKa difference (minus {ref})", fontsize=8)
-    a1.legend(fontsize=7, frameon=False)
-    fig.suptitle("Datasets fitted alone: one point per site and condition", fontsize=10)
+def _parity(ax, points, title, unit):
+    """One parity panel: points are (x, xerr, y, yerr, label, hollow)."""
+    if not points:
+        ax.set_visible(False)
+        return
+    x, xe, y, ye, labels, hollow = zip(*points)
+    lo, hi = min(min(x), min(y)), max(max(x), max(y))
+    pad = 0.05 * (hi - lo or 1.0)
+    ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], color="#999", lw=0.8)
+    for xi, xei, yi, yei, label, h in points:
+        ax.errorbar(xi, yi, xerr=xei, yerr=yei, fmt="o", ms=3.5, lw=0.8, color=COLOURS[0],
+                    mfc="white" if h else COLOURS[0])
+        if label:
+            ax.annotate(label, (xi, yi), xytext=(3, 2), textcoords="offset points", fontsize=5.5, color="#555")
+    ax.set_title(f"{title} ({unit})" if unit else title, fontsize=9)
+    _style(ax)
+
+
+def plot_parity(path, fits, edge):
+    """Each fitted parameter of one dataset against the same parameter of the
+    reference dataset (the first in name order): pKa terms by site, limiting
+    shifts and their coefficients by nucleus. edge: sites to draw hollow."""
+    names = sorted(fits)
+    ref, other = fits[names[0]], fits[names[1]]
+
+    def pair(name):
+        a, b = ref.term(name), other.term(name)
+        return None if a is None or b is None else (a[0], a[1], b[0], b[1])
+
+    sites = sorted(set(_sites(ref)) & set(_sites(other)))
+    site_panels = [("pKa0", "pKa0 (T0, I = 0)", ""), ("dH", "dH", "kJ/mol"), ("dCp", "dCp", "kJ/mol/K"), ("b", "b", "1/M")]
+    nuclei = {}
+    for o in ref.observations:
+        nuclei[o.label] = next(bl.nucleus[o.label] for bl in ref.blocks if o.label in bl.nucleus)
+    shift_names = [n for n in ref.parameters.names if n[0] in ("delta0", "aT", "aI") and n in other.parameters.index]
+    present = sorted({nuclei[n[1]] for n in shift_names})
+    panels = [(t, title, unit, "site") for t, title, unit in site_panels]
+    panels += [("delta0", f"{nuc} limiting shift", "ppm", nuc) for nuc in present]
+    panels += [("aT", "limiting shift, aT", "ppb/K", None), ("aI", "limiting shift, aI", "ppb/M", None)]
+
+    ncol = 4
+    nrow = -(-len(panels) // ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(3.0 * ncol, 2.9 * nrow), squeeze=False)
+    for ax, (term, title, unit, group) in zip(axes.flat, panels):
+        points = []
+        if group == "site":
+            for key, site in sites:
+                v = pair((term, key, site))
+                if v is not None:
+                    points.append((*v, f"{key} {site}", (key, site) in edge))
+        else:
+            scale = 1.0 if term == "delta0" else 1000.0
+            for n in shift_names:
+                if n[0] != term or (group and nuclei[n[1]] != group):
+                    continue
+                v = pair(n)
+                limit = COMPARE_SHIFT_ERR[nuclei[n[1]]] * COMPARE_TERM_FACTOR[term]
+                if v is None or v[1] > limit or v[3] > limit:
+                    continue
+                points.append((v[0] * scale, v[1] * scale, v[2] * scale, v[3] * scale, "", False))
+        _parity(ax, points, title, unit)
+    for ax in axes.flat[len(panels):]:
+        ax.set_visible(False)
+    for ax in axes[:, 0]:
+        ax.set_ylabel(names[1], fontsize=7)
+    for ax in axes[-1, :]:
+        ax.set_xlabel(names[0], fontsize=7)
+    fig.suptitle(f"{names[1]} against {names[0]}, each fitted alone", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -655,11 +702,15 @@ def comparison(folder, solvent, fits, root="../../../"):
              "calibration: " + ", ".join(f"[{n}](../{n}/index.html)" for n in sorted(fits)) + ". "
              f"Differences are each dataset minus {ref}, evaluated at the conditions every dataset measured: "
              + ", ".join(f"{T:g} K and {I:g} M" for T, I in common) + ".", ""]
-    if pka_rows:
-        plot_comparison(folder / "plots" / "pKa-differences.png", ref, pka_rows)
-        lines += ["![pKa differences](plots/pKa-differences.png)", "",
-                  f"Hollow points: sites within {COMPARE_EDGE:g} pH units of either end of the pH range both fits "
-                  "cover, where few samples define them.", ""]
+    edge = {(r["key"], r["site"]) for r in pka_rows if r["edge"]}
+    for other in others:
+        png = f"parity-{other}.png"
+        plot_parity(folder / "plots" / png, {ref: fits[ref], other: fits[other]}, edge)
+        lines += [f"![parameters, {other} against {ref}](plots/{png})", ""]
+    lines += ["Each point is one fitted parameter, from each dataset fitted alone, with its uncertainty; the line "
+              f"is equality. Hollow points: sites within {COMPARE_EDGE:g} pH units of either end of the pH range "
+              "both fits cover, where few samples define them. Limiting shifts and their coefficients are shown "
+              "only where both fits determine them well.", ""]
 
     lines += ["## pKa parameters", "",
               "| buffer | site | z | " + " | ".join(f"pKa0, {n}" for n in sorted(fits)) + " | "
