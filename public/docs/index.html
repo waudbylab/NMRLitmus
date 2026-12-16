@@ -97,15 +97,16 @@
       empirical, buffer-specific correction to the Davies equation. H<sup>+</sup> does not appear in the
       charge term because pH is defined through its activity. \(\Delta H\) and \(\Delta C_p\) are the
       values at \(T_0\). \(\Delta H\) is fitted only where the data cover at least two temperatures,
-      \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero. A site that no single block determines to better than
-      0.05 (typically one whose pK<sub>a</sub> lies at or beyond the end of the sampled pH range) gets only
-      \(\mathrm{p}K_0\), held near its rough value, and the limiting states it barely reaches have no
-      temperature or ionic-strength dependence. The same \(A(T)\) is used in D<sub>2</sub>O, an approximation.
+      \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero. Every term has a weak
+      harmonic prior (a rough pK<sub>a</sub>, zero for the others) that matters only where the data do not
+      determine it, typically a transition seen only at the edge of the sampled pH range. Phosphate
+      pK<sub>a</sub> 1 and 3 are held by tight priors near literature values. The same \(A(T)\) is used in
+      D<sub>2</sub>O, an approximation.
     </p>
 
     <p>
       Each limiting shift depends linearly on temperature and ionic strength (each term again fitted
-      only where the data cover at least two values):
+      only where the data cover at least two values, with a weak prior centred on zero):
     </p>
 
     <div class="equation">
