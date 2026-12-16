@@ -4,4 +4,4 @@ protonated_charge = 0
 rough_pKa = [4.14, 5.43]
 
 [resonances]
-H_succinate_1 = { nucleus = "1H", description = "CH2" }
+H_succinate = { nucleus = "1H", description = "CH2" }

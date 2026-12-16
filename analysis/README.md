@@ -11,7 +11,7 @@ python analysis/run.py            # writes build/<solvent>/
 | `litmus/data.py` | domain types and readers for `data/` |
 | `litmus/fit.py` | the least-squares fit |
 | `litmus/report.py` | summary, plots, database.json for the app, HTML report |
-| `litmus/settings.py` | fixed settings: T0, shift noise per nucleus, restraint widths |
+| `litmus/settings.py` | fixed settings: T0, shift uncertainty per nucleus, prior widths |
 | `run.py` | builds everything |
 
 ## What is fitted
@@ -25,12 +25,16 @@ resonance and ionisation state, delta0 plus aT and aI likewise:
     delta(T, I) = delta0 + aT (T - T0) + aI I
     delta_obs   = sum over states of population x delta
 
-A site gets dH, dCp and b only if at least one block on its own determines its
-pKa to better than `MAX_BLOCK_PKA_ERR` (0.05). Otherwise (typically a pKa at or
-beyond the end of the sampled pH range) only pKa0 is fitted, held by its
-restraint, and the limiting states on the far side get no aT or aI. Terms that
-describe change between blocks mean nothing for a pKa that no block pins down.
-The summary lists these sites.
+Every one of these terms except delta0 has a harmonic prior, a term
+((value - centre) / width)^2 in chi2. For a site the centres are rough_pKa and
+zero, unless the buffer file gives others; the widths are wide defaults
+(`SITE_PRIOR_WIDTH`, `SHIFT_PRIOR_WIDTH`) unless the buffer file narrows them.
+Where the data determine a term the prior hardly matters. Where they do not,
+typically a transition seen only at the edge of the sampled pH range, the term
+stays near its centre. The summary lists the terms that their priors set
+(uncertainty above `RESTRAINT_RATIO` (0.5) of the prior width). Phosphate pKa 1
+and 3 have tight priors at literature values: freed, they can slide into the
+anchor transition and detach the pH scale from the anchor.
 
 The anchor site takes its value from the anchor table in every block that
 contains it, so it sets the pH scale. Blocks without the anchor are placed on the
@@ -40,11 +44,16 @@ Each block is also fitted on its own. These block-alone values (pKa and limiting
 shifts) are shown as points against the joint fit in the pKa and shift plots, so
 a block that disagrees with the rest shows up. Near the ends of a block's pH
 range, where only one or two indicators are sensitive, the block alone may fix
-them poorly; its error bars then grow.
+them poorly; its error bars then grow. The pKa table gives, for each site, the
+largest gap between the joint fit and the blocks that on their own determine it
+to better than `BLOCK_PKA_ERR` (0.05). An error common to every buffer, such as
+a pH scale that tilts with temperature, leaves the shift residuals small; it
+shows up only here.
 
-## Judging the fit without knowing the shift uncertainty
+## Judging the fit
 
-Absolute shift uncertainties are hard to know, so nothing depends on them:
+The shift uncertainties in settings (1H 1 ppb, 19F 10 ppb, 31P 5 ppb) set how
+the data weigh against the priors. Peaks are judged against their own scatter:
 
 * **pH discrepancy** of a shift: its residual divided by the local slope
   d(delta)/d(pH), i.e. how far in pH units the peak disagrees with the sample's
@@ -56,9 +65,8 @@ Absolute shift uncertainties are hard to know, so nothing depends on them:
   The report lists them under each buffer, notes other buffers flagged in the
   same sample (then the sample is the likely problem), and gives the lines that
   would exclude them. Nothing is excluded automatically.
-* **Uncertainties** of fitted parameters use the observed scatter of the
-  residuals, not the nominal noise in settings, which only sets the relative
-  weights of the nuclei.
+* **Uncertainties** of fitted parameters are rescaled to the observed scatter
+  of the residuals.
 * **Weight cap.** A peak's pH information grows with its total shift change, so
   a 19F peak moving 10 ppm would dominate the pH scale. Peaks spanning more than
   `WEIGHT_CAP_PPM` (1 ppm) have their noise scaled up in proportion.

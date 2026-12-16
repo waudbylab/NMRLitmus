@@ -15,8 +15,12 @@ the anchor table at that block's temperature and ionic strength.
 The quantity minimised is
 
   chi2 = sum over shifts ((delta_obs - delta_model) / noise)^2   (noise: see noise())
-       + sum over sites  ((pKa0 - rough pKa) / rough pKa err)^2
+       + sum over priors ((value - centre) / width)^2
        + sum over pH     ((pH - starting pH) / PH_START_ERR)^2
+
+Every site term (pKa0, dH, dCp, b) and every limiting-shift coefficient (aT,
+aI) has a prior: from the buffer file, or the defaults in settings. delta0 has
+none.
 
 A block fit, used for quality control, is this function applied to one block.
 The calibration is this function applied to every block of a solvent.
@@ -89,11 +93,10 @@ def shift_terms(nT, nI):
     return ["delta0"] + (["aT"] if nT >= 2 else []) + (["aI"] if nI >= 2 else [])
 
 
-def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, tolerance=1e-8):
-    """Fit blocks (all from one solvent). Returns a Fit. simple maps (key, site)
-    to a note for sites that get only pKa0 (see undetermined_sites). tolerance is
-    passed to scipy as ftol, xtol and gtol."""
-    start_pH, start, simple = start_pH or {}, start or {}, simple or {}
+def fit(blocks, buffers, anchor, start_pH=None, start=None, tolerance=1e-8):
+    """Fit blocks (all from one solvent). Returns a Fit. tolerance is passed to
+    scipy as ftol, xtol and gtol."""
+    start_pH, start = start_pH or {}, start or {}
     T0 = settings.T0
 
     # -- which buffers and resonances appear, and under which conditions ------
@@ -114,23 +117,6 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, toleran
     def is_anchor(key, site):
         return key == anchor.buffer and site == anchor.site
 
-    # -- states never populated by sites that get only pKa0 ---------------------
-    # Such a site sits at or beyond one end of the sampled pH range, so the
-    # limiting states on the far side of it are barely reached and get no T or I
-    # dependence. Which side is judged from the rough pKa against the middle of
-    # the nominal (electrode) pH values.
-    unreached = {k: set() for k in keys}
-    for (k, site) in simple:
-        if k not in keys:
-            continue
-        sampled = [v for i in blocks_with[k] for v in blocks[i].nominal_pH if np.isfinite(v)]
-        if not sampled:
-            continue
-        if buffers[k].rough_pka[site - 1] < np.median(sampled):
-            unreached[k] |= set(range(0, site))
-        else:
-            unreached[k] |= set(range(site, buffers[k].nsites + 1))
-
     # -- parameters ------------------------------------------------------------
     p = Parameters()
     for i, b in enumerate(blocks):
@@ -143,9 +129,9 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, toleran
         for site in range(1, buffers[k].nsites + 1):
             if is_anchor(k, site):
                 continue
-            for term in (["pKa0"] if (k, site) in simple else site_terms(nT, nI)):
+            for term in site_terms(nT, nI):
                 name = (term, k, site)
-                p.add(name, start.get(name, buffers[k].rough_pka[site - 1] if term == "pKa0" else 0.0))
+                p.add(name, start.get(name, buffers[k].prior(term, site)[0]))
 
     # -- observations, grouped by resonance ------------------------------------
     observations = []
@@ -172,12 +158,20 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, toleran
                                 for site in range(1, buffers[k].nsites + 1)])
         guess = _linear_shifts(populations(x0[o.ph_index], pkas), o.value)
         for state in range(buffers[k].nsites + 1):
-            for term in (["delta0"] if state in unreached[k] else shift_terms(nT, nI)):
+            for term in shift_terms(nT, nI):
                 name = (term, o.label, state)
                 p.add(name, start.get(name, guess[state] if term == "delta0" else 0.0))
 
-    restrained = [(p.index[("pKa0", k, site)], buffers[k].rough_pka[site - 1], buffers[k].rough_pka_err[site - 1])
-                  for k in keys for site in range(1, buffers[k].nsites + 1) if ("pKa0", k, site) in p]
+    # -- priors: name -> (centre, width) ----------------------------------------
+    nucleus = {label: b.nucleus[label] for b in blocks for label in b.nucleus}
+    priors = {}
+    for name in p.names:
+        if name[0] in ("pKa0", "dH", "dCp", "b"):
+            _, k, site = name
+            priors[name] = buffers[k].prior(name[0], site)
+        elif name[0] in ("aT", "aI"):
+            priors[name] = (0.0, settings.SHIFT_PRIOR_WIDTH[name[0]][nucleus[name[1]]])
+    restrained = [(p.index[name], centre, width) for name, (centre, width) in priors.items()]
     ph_params = [j for j, name in enumerate(p.names) if name[0] == "pH"]
     ph_start = np.array([p.start[j] for j in ph_params])
 
@@ -239,7 +233,7 @@ def fit(blocks, buffers, anchor, start_pH=None, start=None, simple=None, toleran
     Jd, Jr = J[:ndata], J[ndata:]
     cov = np.linalg.pinv(Jd.T @ Jd / scale**2 + Jr.T @ Jr)
     return Fit(blocks, buffers, anchor, anchor_values, p, result.x, cov, scale, observations,
-               normalised, [slope(result.x, o) for o in observations], result, dict(simple))
+               normalised, [slope(result.x, o) for o in observations], result, priors)
 
 
 def _site_pka(p, x, buf, site, o, anchor_values, anchor_site, T0):
@@ -274,7 +268,7 @@ class Fit:
     normalised_residuals: list
     slopes: list             # d(delta)/d(pH) at each observation, ppm per pH unit
     result: object
-    simple: dict             # (key, site) -> note, for sites fitted with pKa0 only
+    priors: dict             # parameter name -> (centre, width)
 
     def term(self, name):
         """(value, uncertainty) of a parameter, or None if it was not fitted.
@@ -353,24 +347,16 @@ class Fit:
                                         typical=t, outlier=bool(outlier)))
         return records
 
-    def restraint_dominated(self):
-        """Sites whose pKa0 the data barely determine."""
-        out = []
-        for name in self.parameters.names:
-            if name[0] == "pKa0":
-                _, k, site = name
-                err = self.term(name)[1]
-                if err > settings.RESTRAINT_RATIO * self.buffers[k].rough_pka_err[site - 1]:
-                    out.append((k, site, err))
-        return out
+    def prior_dominated(self):
+        """Names of the parameters that the data barely determine: uncertainty
+        larger than RESTRAINT_RATIO times the width of the prior."""
+        return [name for name, (_, width) in self.priors.items()
+                if self.term(name)[1] > settings.RESTRAINT_RATIO * width]
 
     def site_note(self, key, site):
-        """Short note for tables and plots on how well the data determine a site."""
-        if (key, site) in self.simple:
-            return self.simple[(key, site)]
-        if any((k, s) == (key, site) for k, s, _ in self.restraint_dominated()):
-            return "poorly determined by data"
-        return ""
+        """Short note for tables and plots: which terms of a site its prior sets."""
+        loose = [name[0] for name in self.prior_dominated() if name[1:] == (key, site)]
+        return f"set by prior: {', '.join(loose)}" if loose else ""
 
     def undetermined_samples(self):
         out = []
@@ -381,15 +367,3 @@ class Fit:
                     out.append((i, s))
         return out
 
-
-def undetermined_sites(block_fits, buffers):
-    """Sites that no single block determines to better than MAX_BLOCK_PKA_ERR,
-    as {(key, site): note}. These get only pKa0 in the joint fit."""
-    best = {}
-    for f in block_fits:
-        for name in f.parameters.names:
-            if name[0] == "pKa0":
-                _, k, site = name
-                best[(k, site)] = min(best.get((k, site), np.inf), f.term(name)[1])
-    return {ks: f"no single block determines it (best ± {err:.2f})"
-            for ks, err in best.items() if err > settings.MAX_BLOCK_PKA_ERR}

@@ -2,8 +2,16 @@ name = "Phosphate"
 smiles = "OP(=O)(O)O"
 protonated_charge = 0
 rough_pKa = [2.15, 7.2, 12.3]
-rough_pKa_err = [0.1, 0.5, 0.1]
-notes = "pKa 2 is the anchor (see data/anchors). pKa 1 and 3 are barely determined by the 31P shifts within the titration range, so they are held near their literature values to stop them drifting into the pKa 2 transition."
+rough_pKa_err = [0.05, 0.5, 0.05]
+# Priors on sites 1 and 3 hold them at approximate literature values for H2O at
+# 25 C (dH about -8 and +15 kJ/mol). Site 2 is the anchor, so its priors are unused.
+rough_dH = [-8.0, 0.0, 15.0]
+rough_dH_err = [3.0, 60.0, 3.0]
+rough_dCp = [0.0, 0.0, 0.0]
+rough_dCp_err = [0.1, 0.3, 0.1]
+rough_b = [0.0, 0.0, 0.0]
+rough_b_err = [0.1, 1.0, 0.1]
+notes = "pKa 2 is the anchor (see data/anchors). pKa 1 and 3 lie at or beyond the ends of the titration range, where the 31P shift sees only the edges of their transitions, so all their terms are held near literature values by tight priors. Freed, they can drift into the pKa 2 transition and detach the pH scale from the anchor."
 
 [resonances]
-P_phosphate = { nucleus = "31P", description = "" }
+P_phosphate = { nucleus = "31P", description = "Phosphorus nucleus of phosphate" }

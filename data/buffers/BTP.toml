@@ -4,6 +4,6 @@ protonated_charge = 2
 rough_pKa = [7.06, 9.07]
 
 [resonances]
-H_BTP_1 = { nucleus = "1H", description = "" }
-H_BTP_2 = { nucleus = "1H", description = "" }
-H_BTP_3 = { nucleus = "1H", description = "" }
+H_BTP_CH2A = { nucleus = "1H", description = "CH2 signal A (provisional assignment)" }
+H_BTP_CH2B = { nucleus = "1H", description = "CH2 signal B (provisional assignment)" }
+H_BTP_CH2C = { nucleus = "1H", description = "CH2 signal C (provisional assignment)" }

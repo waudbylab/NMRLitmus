@@ -4,5 +4,5 @@ protonated_charge = 1
 rough_pKa = [7.93]
 
 [resonances]
-H_metimid_1 = { nucleus = "1H", description = "" }
-H_metimid_2 = { nucleus = "1H", description = "" }
+H_metimid_H4H5 = { nucleus = "1H", description = "H4/H5 aromatic protons" }
+H_metimid_CH3 = { nucleus = "1H", description = "C2 methyl group" }
