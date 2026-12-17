@@ -129,7 +129,10 @@ jobs:
               echo "<details><summary><b>Report: $solvent</b></summary>"
               echo
               if [ "$PUBLISHED" = true ]; then
-                sed -E "s#\]\(plots/([^)]*)\)#](${RAW}report/$solvent/plots/\1?v=$GITHUB_RUN_ID)#g" "$f"
+                # images from the gh-pages branch; relative page links (datasets fitted
+                # alone, comparison) to the published report
+                sed -E -e "s#\]\(plots/([^)]*)\)#](${RAW}report/$solvent/plots/\1?v=$GITHUB_RUN_ID)#g" \
+                       -e "s#\]\(([^):]*\.html)\)#](${URL}report/$solvent/\1)#g" "$f"
               else
                 grep -v '^!\[' "$f"
               fi
