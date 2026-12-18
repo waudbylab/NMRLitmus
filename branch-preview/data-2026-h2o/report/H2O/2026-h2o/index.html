@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration: H2O, 2026-h2o alone</title>
+<link rel="stylesheet" href="../../../docs/shared.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+  main img { max-width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }
+  main table { border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; display: block; overflow-x: auto; }
+  main th, main td { border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: left; }
+  main pre { background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }
+  .build { color: #666; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="page-container">
+<nav class="app-nav">
+  <a href="../../../">Home</a>
+  <a href="../../../docs/index.html">Theory</a>
+  <a href="../../../docs/buffers.html">Reference data</a>
+  <a href="../../../report/index.html" class="active">Calibration report</a>
+  <a href="../../../docs/contribute.html">Contributing</a>
+</nav>
+<main>
+<h1>Calibration: H2O, 2026-h2o alone</h1>
+<p>Anchor: phosphate pKa 2 (source: PLACEHOLDER (computed, not a literature table)).</p>
+<h2>Blocks</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>shifts</th>
+<th>possible outliers</th>
+<th>median pH discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o 298 K 0.03 M</td>
+<td>796</td>
+<td>28</td>
+<td>0.014</td>
+</tr>
+<tr>
+<td>2026-h2o 283 K 0.03 M</td>
+<td>793</td>
+<td>23</td>
+<td>0.019</td>
+</tr>
+<tr>
+<td>2026-h2o 310 K 0.03 M</td>
+<td>798</td>
+<td>20</td>
+<td>0.013</td>
+</tr>
+<tr>
+<td>2026-h2o 323 K 0.03 M</td>
+<td>798</td>
+<td>21</td>
+<td>0.014</td>
+</tr>
+<tr>
+<td>2026-h2o 298 K 0.18 M</td>
+<td>794</td>
+<td>8</td>
+<td>0.015</td>
+</tr>
+<tr>
+<td>2026-h2o 283 K 0.18 M</td>
+<td>794</td>
+<td>42</td>
+<td>0.021</td>
+</tr>
+<tr>
+<td>2026-h2o 310 K 0.18 M</td>
+<td>797</td>
+<td>4</td>
+<td>0.013</td>
+</tr>
+<tr>
+<td>2026-h2o 323 K 0.18 M</td>
+<td>799</td>
+<td>4</td>
+<td>0.014</td>
+</tr>
+<tr>
+<td>2026-h2o 298 K 0.33 M</td>
+<td>796</td>
+<td>2</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>2026-h2o 283 K 0.33 M</td>
+<td>797</td>
+<td>5</td>
+<td>0.015</td>
+</tr>
+<tr>
+<td>2026-h2o 310 K 0.33 M</td>
+<td>798</td>
+<td>2</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>2026-h2o 323 K 0.33 M</td>
+<td>799</td>
+<td>38</td>
+<td>0.019</td>
+</tr>
+</tbody>
+</table>
+<p>Possible outlier: a residual more than 5 times the typical residual of that peak in its dataset and, where the peak is pH-sensitive, a pH discrepancy above 0.03. pH discrepancy: residual ÷ dδ/dpH, how far in pH units a peak disagrees with its sample's fitted pH. If several buffers are flagged in the same sample, the sample, not the peaks, is the likely problem.</p>
+<p><img alt="pH-2026-h2o" src="plots/pH-2026-h2o.png" /></p>
+<h2>Warnings</h2>
+<ul>
+<li>bAla pKa 1: dCp fitted -1.6 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>cacodylate pKa 1: dCp fitted -0.906 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>chloroacetate pKa 1: dCp fitted -0.978 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>cyanoacetate pKa 1: dCp fitted -0.986 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>formate pKa 1: dCp fitted -1.03 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>glycine pKa 1: dCp fitted -1.1 kJ/mol/K, far from its prior 0 ± 0.3; usually a sign that something else in the data is wrong.</li>
+<li>phosphate pKa 1: set by prior: pKa0, dH, dCp, b (the data barely determine these terms).</li>
+<li>phosphate pKa 3: set by prior: pKa0, dH, dCp, b (the data barely determine these terms).</li>
+</ul>
+<h2>pKa parameters</h2>
+<table>
+<thead>
+<tr>
+<th>buffer</th>
+<th>site</th>
+<th>pKa0 (T0, I = 0)</th>
+<th>dH (kJ/mol)</th>
+<th>dCp (kJ/mol/K)</th>
+<th>b (1/M)</th>
+<th>block gap</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acetate</td>
+<td>1</td>
+<td>4.789 ± 0.0051</td>
+<td>0.7678 ± 0.35</td>
+<td>-0.4046 ± 0.037</td>
+<td>0.3753 ± 0.02</td>
+<td>0.068</td>
+<td></td>
+</tr>
+<tr>
+<td>bAla</td>
+<td>1</td>
+<td>3.476 ± 0.0065</td>
+<td>9.586 ± 0.42</td>
+<td>-1.598 ± 0.044</td>
+<td>0.8071 ± 0.025</td>
+<td>0.211</td>
+<td></td>
+</tr>
+<tr>
+<td>bAla</td>
+<td>2</td>
+<td>10.19 ± 0.01</td>
+<td>45.84 ± 0.48</td>
+<td>-0.2501 ± 0.034</td>
+<td>0.08386 ± 0.034</td>
+<td>0.625</td>
+<td></td>
+</tr>
+<tr>
+<td>BTP</td>
+<td>1</td>
+<td>6.758 ± 0.0038</td>
+<td>46.5 ± 0.25</td>
+<td>0.4734 ± 0.025</td>
+<td>0.002923 ± 0.016</td>
+<td>0.074</td>
+<td></td>
+</tr>
+<tr>
+<td>BTP</td>
+<td>2</td>
+<td>9.027 ± 0.0048</td>
+<td>42.35 ± 0.32</td>
+<td>-0.1285 ± 0.028</td>
+<td>0.02578 ± 0.019</td>
+<td>0.231</td>
+<td></td>
+</tr>
+<tr>
+<td>cacodylate</td>
+<td>1</td>
+<td>1.865 ± 0.021</td>
+<td>2.521 ± 1.4</td>
+<td>-0.9056 ± 0.059</td>
+<td>0.5793 ± 0.081</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>cacodylate</td>
+<td>2</td>
+<td>6.29 ± 0.0036</td>
+<td>-2.298 ± 0.24</td>
+<td>-0.0439 ± 0.026</td>
+<td>0.2511 ± 0.015</td>
+<td>0.017</td>
+<td></td>
+</tr>
+<tr>
+<td>chloroacetate</td>
+<td>1</td>
+<td>2.865 ± 0.0081</td>
+<td>-0.2294 ± 0.53</td>
+<td>-0.9785 ± 0.051</td>
+<td>0.6763 ± 0.032</td>
+<td>0.196</td>
+<td></td>
+</tr>
+<tr>
+<td>cyanoacetate</td>
+<td>1</td>
+<td>2.528 ± 0.0096</td>
+<td>1.454 ± 0.64</td>
+<td>-0.9861 ± 0.051</td>
+<td>0.697 ± 0.039</td>
+<td>0.192</td>
+<td></td>
+</tr>
+<tr>
+<td>DFHBA</td>
+<td>1</td>
+<td>2.901 ± 0.01</td>
+<td>-4.706 ± 0.66</td>
+<td>-0.7588 ± 0.064</td>
+<td>0.6551 ± 0.04</td>
+<td>0.186</td>
+<td></td>
+</tr>
+<tr>
+<td>DFHBA</td>
+<td>2</td>
+<td>8.359 ± 0.0037</td>
+<td>14.25 ± 0.24</td>
+<td>-0.04191 ± 0.025</td>
+<td>0.3502 ± 0.015</td>
+<td>0.025</td>
+<td></td>
+</tr>
+<tr>
+<td>formate</td>
+<td>1</td>
+<td>3.73 ± 0.0068</td>
+<td>3.765 ± 0.44</td>
+<td>-1.028 ± 0.046</td>
+<td>0.5858 ± 0.026</td>
+<td>0.156</td>
+<td></td>
+</tr>
+<tr>
+<td>glycine</td>
+<td>1</td>
+<td>2.386 ± 0.0094</td>
+<td>9.013 ± 0.62</td>
+<td>-1.097 ± 0.052</td>
+<td>0.6274 ± 0.037</td>
+<td>0.252</td>
+<td></td>
+</tr>
+<tr>
+<td>glycine</td>
+<td>2</td>
+<td>9.522 ± 0.0055</td>
+<td>42.8 ± 0.35</td>
+<td>-0.1822 ± 0.031</td>
+<td>1.11 ± 0.023</td>
+<td>0.191</td>
+<td></td>
+</tr>
+<tr>
+<td>imidazole</td>
+<td>1</td>
+<td>7.018 ± 0.0033</td>
+<td>36.27 ± 0.22</td>
+<td>0.09032 ± 0.023</td>
+<td>0.263 ± 0.013</td>
+<td>0.020</td>
+<td></td>
+</tr>
+<tr>
+<td>maleate</td>
+<td>1</td>
+<td>2.151 ± 0.023</td>
+<td>3.486 ± 1.6</td>
+<td>-0.48 ± 0.1</td>
+<td>0.613 ± 0.1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>maleate</td>
+<td>2</td>
+<td>6.309 ± 0.0037</td>
+<td>-3.766 ± 0.25</td>
+<td>-0.138 ± 0.026</td>
+<td>0.09312 ± 0.015</td>
+<td>0.020</td>
+<td></td>
+</tr>
+<tr>
+<td>metimid</td>
+<td>1</td>
+<td>7.919 ± 0.0036</td>
+<td>40.08 ± 0.24</td>
+<td>0.0857 ± 0.025</td>
+<td>0.2841 ± 0.015</td>
+<td>0.025</td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>1</td>
+<td>2.208 ± 0.04</td>
+<td>-10.29 ± 2.7</td>
+<td>-0.0312 ± 0.098</td>
+<td>0.05802 ± 0.095</td>
+<td>0.216</td>
+<td>set by prior: pKa0, dH, dCp, b</td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>2</td>
+<td>anchor</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>3</td>
+<td>12.23 ± 0.049</td>
+<td>15.04 ± 2.7</td>
+<td>0.02089 ± 0.097</td>
+<td>-0.1436 ± 0.095</td>
+<td>0.321</td>
+<td>set by prior: pKa0, dH, dCp, b</td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>1</td>
+<td>5.415 ± 0.0037</td>
+<td>32.79 ± 0.24</td>
+<td>-0.01321 ± 0.026</td>
+<td>0.2864 ± 0.015</td>
+<td>0.034</td>
+<td></td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>2</td>
+<td>9.733 ± 0.0077</td>
+<td>44.91 ± 0.41</td>
+<td>-0.2123 ± 0.032</td>
+<td>0.1587 ± 0.028</td>
+<td>0.277</td>
+<td></td>
+</tr>
+<tr>
+<td>succinate</td>
+<td>1</td>
+<td>4.177 ± 0.014</td>
+<td>7.475 ± 0.86</td>
+<td>-0.7565 ± 0.057</td>
+<td>0.7719 ± 0.061</td>
+<td>0.211</td>
+<td></td>
+</tr>
+<tr>
+<td>succinate</td>
+<td>2</td>
+<td>5.663 ± 0.01</td>
+<td>1.323 ± 0.74</td>
+<td>-0.165 ± 0.04</td>
+<td>0.4241 ± 0.052</td>
+<td>0.138</td>
+<td></td>
+</tr>
+<tr>
+<td>TFP</td>
+<td>1</td>
+<td>7.252 ± 0.004</td>
+<td>11.51 ± 0.27</td>
+<td>0.1887 ± 0.029</td>
+<td>0.2088 ± 0.016</td>
+<td>0.026</td>
+<td></td>
+</tr>
+<tr>
+<td>Tris</td>
+<td>1</td>
+<td>8.112 ± 0.0042</td>
+<td>47.14 ± 0.28</td>
+<td>-0.04356 ± 0.029</td>
+<td>0.2386 ± 0.017</td>
+<td>0.024</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>T0 = 298.15 K. Uncertainties use the observed scatter of the residuals. Block gap: the largest difference (pH units) between the joint fit and a block fitted on its own, over the blocks that determine the site to better than 0.05.</p>
+<h2>Buffers</h2>
+<h3>Acetate (acetate)</h3>
+<p><img alt="acetate" src="plots/acetate.png" />
+<img alt="pKa-acetate" src="plots/pKa-acetate.png" />
+<img alt="shifts-acetate" src="plots/shifts-acetate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>54</td>
+<td>H_acetate</td>
+<td>5.22</td>
+<td>+8.1</td>
+<td>8</td>
+<td>-0.106</td>
+<td>BTP, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>88</td>
+<td>H_acetate</td>
+<td>4.23</td>
+<td>+6.6</td>
+<td>7</td>
+<td>-0.100</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_acetate</td>
+<td>4.56</td>
+<td>+5.8</td>
+<td>6</td>
+<td>-0.063</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>90</td>
+<td>H_acetate</td>
+<td>4.13</td>
+<td>+5.3</td>
+<td>5</td>
+<td>-0.094</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_acetate</td>
+<td>3.97</td>
+<td>+5.0</td>
+<td>5</td>
+<td>-0.098</td>
+<td>DFHBA, bAla, chloroacetate, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>84</td>
+<td>H_acetate</td>
+<td>5.48</td>
+<td>-5.2</td>
+<td>5</td>
+<td>+0.080</td>
+<td>BTP, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>85</td>
+<td>H_acetate</td>
+<td>5.32</td>
+<td>-5.3</td>
+<td>5</td>
+<td>+0.065</td>
+<td>BTP, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_acetate</td>
+<td>5.05</td>
+<td>+11.3</td>
+<td>11</td>
+<td>-0.109</td>
+<td>BTP, bAla, cacodylate, imidazole, maleate, piperazine, succinate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_acetate&quot;, samples = [54], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.33 M
+  { label = &quot;H_acetate&quot;, samples = [88, 89, 90], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_acetate&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_acetate&quot;, samples = [84, 85, 87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>β-Alanine (bAla)</h3>
+<p><img alt="bAla" src="plots/bAla.png" />
+<img alt="pKa-bAla" src="plots/pKa-bAla.png" />
+<img alt="shifts-bAla" src="plots/shifts-bAla.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_bAla_CH2COO</td>
+<td>9.70</td>
+<td>+14.1</td>
+<td>9</td>
+<td>-0.347</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_bAla_CH2COO</td>
+<td>4.54</td>
+<td>-12.2</td>
+<td>8</td>
+<td>+0.131</td>
+<td>BTP, formate, metimid, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_bAla_CH2COO</td>
+<td>4.41</td>
+<td>-13.4</td>
+<td>8</td>
+<td>+0.122</td>
+<td>BTP, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>58</td>
+<td>H_bAla_CH2COO</td>
+<td>3.92</td>
+<td>-11.6</td>
+<td>7</td>
+<td>+0.080</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>59</td>
+<td>H_bAla_CH2COO</td>
+<td>3.50</td>
+<td>-13.4</td>
+<td>8</td>
+<td>+0.120</td>
+<td>formate, glycine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>48</td>
+<td>H_bAla_CH2N</td>
+<td>6.73</td>
+<td>+59.7</td>
+<td>7</td>
+<td></td>
+<td>BTP, TFP, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>49</td>
+<td>H_bAla_CH2N</td>
+<td>6.46</td>
+<td>+74.4</td>
+<td>9</td>
+<td></td>
+<td>BTP, TFP, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>50</td>
+<td>H_bAla_CH2N</td>
+<td>6.14</td>
+<td>+86.1</td>
+<td>10</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_bAla_CH2N</td>
+<td>5.90</td>
+<td>+87.9</td>
+<td>11</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>52</td>
+<td>H_bAla_CH2N</td>
+<td>5.60</td>
+<td>+89.7</td>
+<td>11</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>53</td>
+<td>H_bAla_CH2N</td>
+<td>5.41</td>
+<td>+89.7</td>
+<td>11</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>54</td>
+<td>H_bAla_CH2N</td>
+<td>5.22</td>
+<td>+88.8</td>
+<td>11</td>
+<td></td>
+<td>BTP, acetate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>55</td>
+<td>H_bAla_CH2N</td>
+<td>4.91</td>
+<td>+85.1</td>
+<td>10</td>
+<td>-4.510</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_bAla_CH2N</td>
+<td>4.54</td>
+<td>+75.8</td>
+<td>9</td>
+<td>-2.211</td>
+<td>BTP, formate, metimid, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_bAla_CH2N</td>
+<td>4.41</td>
+<td>+70.7</td>
+<td>8</td>
+<td>-1.739</td>
+<td>BTP, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>58</td>
+<td>H_bAla_CH2N</td>
+<td>3.92</td>
+<td>+46.8</td>
+<td>6</td>
+<td>-0.882</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_bAla_CH2COO</td>
+<td>9.22</td>
+<td>+11.0</td>
+<td>7</td>
+<td>-0.281</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_bAla_CH2COO</td>
+<td>3.97</td>
+<td>-27.9</td>
+<td>17</td>
+<td>+0.232</td>
+<td>DFHBA, acetate, chloroacetate, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_bAla_CH2COO</td>
+<td>4.39</td>
+<td>+14.7</td>
+<td>9</td>
+<td>-0.165</td>
+<td>succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>88</td>
+<td>H_bAla_CH2COO</td>
+<td>4.17</td>
+<td>-17.5</td>
+<td>11</td>
+<td>+0.116</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_bAla_CH2COO</td>
+<td>4.50</td>
+<td>-17.8</td>
+<td>11</td>
+<td>+0.155</td>
+<td>BTP, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>90</td>
+<td>H_bAla_CH2COO</td>
+<td>4.08</td>
+<td>-16.1</td>
+<td>10</td>
+<td>+0.105</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>91</td>
+<td>H_bAla_CH2COO</td>
+<td>3.70</td>
+<td>-10.6</td>
+<td>7</td>
+<td>+0.078</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>83</td>
+<td>H_bAla_CH2N</td>
+<td>5.77</td>
+<td>+67.1</td>
+<td>8</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>84</td>
+<td>H_bAla_CH2N</td>
+<td>5.48</td>
+<td>+80.9</td>
+<td>10</td>
+<td></td>
+<td>BTP, acetate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>85</td>
+<td>H_bAla_CH2N</td>
+<td>5.32</td>
+<td>+85.0</td>
+<td>10</td>
+<td></td>
+<td>BTP, acetate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>86</td>
+<td>H_bAla_CH2N</td>
+<td>5.18</td>
+<td>+86.1</td>
+<td>10</td>
+<td></td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_bAla_CH2N</td>
+<td>5.05</td>
+<td>+88.8</td>
+<td>11</td>
+<td>-4.889</td>
+<td>BTP, acetate, cacodylate, imidazole, maleate, piperazine, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>88</td>
+<td>H_bAla_CH2N</td>
+<td>4.17</td>
+<td>+59.3</td>
+<td>7</td>
+<td>-1.036</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_bAla_CH2N</td>
+<td>4.50</td>
+<td>+74.5</td>
+<td>9</td>
+<td>-1.701</td>
+<td>BTP, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>90</td>
+<td>H_bAla_CH2N</td>
+<td>4.08</td>
+<td>+54.4</td>
+<td>7</td>
+<td>-0.926</td>
+<td>BTP</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_bAla_CH2COO&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_bAla_CH2COO&quot;, samples = [56, 57, 58, 59], reason = &quot;...&quot; },
+  { label = &quot;H_bAla_CH2N&quot;, samples = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_bAla_CH2COO&quot;, samples = [2, 26], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_bAla_CH2COO&quot;, samples = [57], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_bAla_CH2COO&quot;, samples = [88, 89, 90, 91], reason = &quot;...&quot; },
+  { label = &quot;H_bAla_CH2N&quot;, samples = [83, 84, 85, 86, 87, 88, 89, 90], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Bis-tris propane (BTP)</h3>
+<p><img alt="BTP" src="plots/BTP.png" />
+<img alt="pKa-BTP" src="plots/pKa-BTP.png" />
+<img alt="shifts-BTP" src="plots/shifts-BTP.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2OH</td>
+<td>9.70</td>
+<td>+32.6</td>
+<td>33</td>
+<td>-0.589</td>
+<td>DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2central</td>
+<td>9.70</td>
+<td>-31.7</td>
+<td>16</td>
+<td>+0.222</td>
+<td>DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>8</td>
+<td>H_BTP_CH2central</td>
+<td>8.70</td>
+<td>-14.4</td>
+<td>7</td>
+<td>+0.146</td>
+<td>metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>13</td>
+<td>H_BTP_CH2central</td>
+<td>7.66</td>
+<td>+12.1</td>
+<td>6</td>
+<td>-0.075</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>14</td>
+<td>H_BTP_CH2central</td>
+<td>7.40</td>
+<td>+12.1</td>
+<td>6</td>
+<td>-0.069</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>15</td>
+<td>H_BTP_CH2central</td>
+<td>7.15</td>
+<td>-15.6</td>
+<td>8</td>
+<td>+0.096</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_BTP_CH2N</td>
+<td>7.01</td>
+<td>-45.3</td>
+<td>7</td>
+<td>+0.468</td>
+<td>TFP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>48</td>
+<td>H_BTP_CH2N</td>
+<td>6.73</td>
+<td>-58.0</td>
+<td>9</td>
+<td>+0.916</td>
+<td>TFP, bAla, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>49</td>
+<td>H_BTP_CH2N</td>
+<td>6.46</td>
+<td>-71.4</td>
+<td>11</td>
+<td>+1.851</td>
+<td>TFP, bAla, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>50</td>
+<td>H_BTP_CH2N</td>
+<td>6.14</td>
+<td>-79.4</td>
+<td>12</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_BTP_CH2N</td>
+<td>5.90</td>
+<td>-83.6</td>
+<td>12</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>52</td>
+<td>H_BTP_CH2N</td>
+<td>5.60</td>
+<td>-85.3</td>
+<td>13</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>53</td>
+<td>H_BTP_CH2N</td>
+<td>5.41</td>
+<td>-86.1</td>
+<td>13</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>54</td>
+<td>H_BTP_CH2N</td>
+<td>5.22</td>
+<td>-85.8</td>
+<td>13</td>
+<td></td>
+<td>acetate, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>55</td>
+<td>H_BTP_CH2N</td>
+<td>4.91</td>
+<td>-83.5</td>
+<td>12</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_BTP_CH2N</td>
+<td>4.54</td>
+<td>-76.5</td>
+<td>11</td>
+<td></td>
+<td>bAla, formate, metimid, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_BTP_CH2N</td>
+<td>4.41</td>
+<td>-71.2</td>
+<td>11</td>
+<td></td>
+<td>bAla, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>58</td>
+<td>H_BTP_CH2N</td>
+<td>3.92</td>
+<td>-45.2</td>
+<td>7</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2OH</td>
+<td>9.22</td>
+<td>+20.7</td>
+<td>21</td>
+<td>-0.356</td>
+<td>DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2central</td>
+<td>9.22</td>
+<td>+53.9</td>
+<td>27</td>
+<td>-0.358</td>
+<td>DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_BTP_CH2central</td>
+<td>9.00</td>
+<td>-11.8</td>
+<td>6</td>
+<td>+0.077</td>
+<td>glycine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>49</td>
+<td>H_BTP_CH2OH</td>
+<td>6.37</td>
+<td>-13.9</td>
+<td>14</td>
+<td>+0.434</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2N</td>
+<td>8.84</td>
+<td>+47.0</td>
+<td>7</td>
+<td>-0.199</td>
+<td>DFHBA, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2OH</td>
+<td>8.84</td>
+<td>+11.7</td>
+<td>12</td>
+<td>-0.194</td>
+<td>DFHBA, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2central</td>
+<td>8.84</td>
+<td>+29.2</td>
+<td>15</td>
+<td>-0.188</td>
+<td>DFHBA, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2N</td>
+<td>8.68</td>
+<td>+43.3</td>
+<td>6</td>
+<td>-0.185</td>
+<td>DFHBA, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2OH</td>
+<td>8.68</td>
+<td>+10.1</td>
+<td>10</td>
+<td>-0.171</td>
+<td>DFHBA, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_BTP_CH2central</td>
+<td>8.68</td>
+<td>+27.1</td>
+<td>14</td>
+<td>-0.179</td>
+<td>DFHBA, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>14</td>
+<td>H_BTP_CH2central</td>
+<td>7.32</td>
+<td>-14.4</td>
+<td>7</td>
+<td>+0.163</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_BTP_CH2N</td>
+<td>6.04</td>
+<td>-38.7</td>
+<td>6</td>
+<td>+0.380</td>
+<td>TFP, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>83</td>
+<td>H_BTP_CH2N</td>
+<td>5.77</td>
+<td>-60.4</td>
+<td>9</td>
+<td>+0.852</td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>84</td>
+<td>H_BTP_CH2N</td>
+<td>5.48</td>
+<td>-75.7</td>
+<td>11</td>
+<td>+1.781</td>
+<td>acetate, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>85</td>
+<td>H_BTP_CH2N</td>
+<td>5.32</td>
+<td>-80.6</td>
+<td>12</td>
+<td>+2.597</td>
+<td>acetate, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>86</td>
+<td>H_BTP_CH2N</td>
+<td>5.18</td>
+<td>-83.2</td>
+<td>12</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_BTP_CH2N</td>
+<td>5.05</td>
+<td>-72.3</td>
+<td>11</td>
+<td></td>
+<td>acetate, bAla, cacodylate, imidazole, maleate, piperazine, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>88</td>
+<td>H_BTP_CH2N</td>
+<td>4.17</td>
+<td>-60.8</td>
+<td>9</td>
+<td></td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_BTP_CH2N</td>
+<td>4.50</td>
+<td>-77.2</td>
+<td>11</td>
+<td></td>
+<td>bAla, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>90</td>
+<td>H_BTP_CH2N</td>
+<td>4.08</td>
+<td>-55.0</td>
+<td>8</td>
+<td></td>
+<td>bAla</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_BTP_CH2OH&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2central&quot;, samples = [2, 8, 13, 14, 15], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_BTP_CH2N&quot;, samples = [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_BTP_CH2OH&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2central&quot;, samples = [2, 6], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_BTP_CH2OH&quot;, samples = [49], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_BTP_CH2N&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2OH&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2central&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_BTP_CH2N&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2OH&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2central&quot;, samples = [2, 14], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_BTP_CH2N&quot;, samples = [82, 83, 84, 85, 86, 87, 88, 89, 90], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Cacodylate (cacodylate)</h3>
+<p><img alt="cacodylate" src="plots/cacodylate.png" />
+<img alt="pKa-cacodylate" src="plots/pKa-cacodylate.png" />
+<img alt="shifts-cacodylate" src="plots/shifts-cacodylate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_cacodylate</td>
+<td>5.05</td>
+<td>+5.9</td>
+<td>6</td>
+<td>-0.120</td>
+<td>BTP, acetate, bAla, imidazole, maleate, piperazine, succinate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_cacodylate&quot;, samples = [87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Chloroacetate (chloroacetate)</h3>
+<p><img alt="chloroacetate" src="plots/chloroacetate.png" />
+<img alt="pKa-chloroacetate" src="plots/pKa-chloroacetate.png" />
+<img alt="shifts-chloroacetate" src="plots/shifts-chloroacetate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_chloroacetate</td>
+<td>3.97</td>
+<td>+5.4</td>
+<td>5</td>
+<td>-0.184</td>
+<td>DFHBA, acetate, bAla, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_chloroacetate</td>
+<td>8.65</td>
+<td>-5.9</td>
+<td>6</td>
+<td></td>
+<td>glycine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_chloroacetate&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_chloroacetate&quot;, samples = [6], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Cyanoacetate (cyanoacetate)</h3>
+<p><img alt="cyanoacetate" src="plots/cyanoacetate.png" />
+<img alt="pKa-cyanoacetate" src="plots/pKa-cyanoacetate.png" />
+<img alt="shifts-cyanoacetate" src="plots/shifts-cyanoacetate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_cyanoacetate</td>
+<td>6.06</td>
+<td>+5.2</td>
+<td>5</td>
+<td></td>
+<td>phosphate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_cyanoacetate&quot;, samples = [82], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>2,6-Difluoro-4-hydroxybenzoate (DFHBA)</h3>
+<p><img alt="DFHBA" src="plots/DFHBA.png" />
+<img alt="pKa-DFHBA" src="plots/pKa-DFHBA.png" />
+<img alt="shifts-DFHBA" src="plots/shifts-DFHBA.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_DFHBA</td>
+<td>9.70</td>
+<td>+157.8</td>
+<td>9</td>
+<td></td>
+<td>BTP, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_DFHBA</td>
+<td>9.70</td>
+<td>+34.2</td>
+<td>24</td>
+<td>-1.020</td>
+<td>BTP, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_DFHBA</td>
+<td>9.15</td>
+<td>-20.1</td>
+<td>14</td>
+<td>+0.204</td>
+<td>glycine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_DFHBA</td>
+<td>9.22</td>
+<td>+145.6</td>
+<td>8</td>
+<td>-0.459</td>
+<td>BTP, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>F_DFHBA</td>
+<td>3.97</td>
+<td>+117.0</td>
+<td>7</td>
+<td>-0.172</td>
+<td>acetate, bAla, chloroacetate, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_DFHBA</td>
+<td>9.22</td>
+<td>+29.7</td>
+<td>21</td>
+<td>-0.434</td>
+<td>BTP, TFP, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_DFHBA</td>
+<td>8.84</td>
+<td>+115.0</td>
+<td>7</td>
+<td>-0.213</td>
+<td>BTP, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_DFHBA</td>
+<td>8.84</td>
+<td>+22.1</td>
+<td>16</td>
+<td>-0.192</td>
+<td>BTP, TFP, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>38</td>
+<td>H_DFHBA</td>
+<td>8.69</td>
+<td>-8.9</td>
+<td>6</td>
+<td>+0.073</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_DFHBA</td>
+<td>8.68</td>
+<td>+123.3</td>
+<td>7</td>
+<td>-0.201</td>
+<td>BTP, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_DFHBA</td>
+<td>8.68</td>
+<td>+21.8</td>
+<td>15</td>
+<td>-0.169</td>
+<td>BTP, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;F_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_DFHBA&quot;, samples = [2, 6], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;F_DFHBA&quot;, samples = [2, 26], reason = &quot;...&quot; },
+  { label = &quot;H_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;F_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_DFHBA&quot;, samples = [38], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;F_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_DFHBA&quot;, samples = [2], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Formate (formate)</h3>
+<p><img alt="formate" src="plots/formate.png" />
+<img alt="pKa-formate" src="plots/pKa-formate.png" />
+<img alt="shifts-formate" src="plots/shifts-formate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_formate</td>
+<td>4.54</td>
+<td>+5.8</td>
+<td>6</td>
+<td>+0.088</td>
+<td>BTP, bAla, metimid, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_formate</td>
+<td>4.41</td>
+<td>+5.9</td>
+<td>6</td>
+<td>+0.073</td>
+<td>BTP, bAla, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>59</td>
+<td>H_formate</td>
+<td>3.50</td>
+<td>+5.9</td>
+<td>6</td>
+<td>+0.055</td>
+<td>bAla, glycine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_formate</td>
+<td>3.97</td>
+<td>-15.0</td>
+<td>15</td>
+<td>-0.137</td>
+<td>DFHBA, acetate, bAla, chloroacetate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>59</td>
+<td>H_formate</td>
+<td>3.65</td>
+<td>-5.1</td>
+<td>5</td>
+<td>-0.045</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_formate</td>
+<td>4.50</td>
+<td>+5.3</td>
+<td>5</td>
+<td>+0.070</td>
+<td>BTP, bAla</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_formate&quot;, samples = [56, 57, 59], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_formate&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_formate&quot;, samples = [59], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_formate&quot;, samples = [89], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Glycine (glycine)</h3>
+<p><img alt="glycine" src="plots/glycine.png" />
+<img alt="pKa-glycine" src="plots/pKa-glycine.png" />
+<img alt="shifts-glycine" src="plots/shifts-glycine.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_glycine</td>
+<td>9.70</td>
+<td>-83.8</td>
+<td>44</td>
+<td>+0.485</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_glycine</td>
+<td>10.04</td>
+<td>+18.4</td>
+<td>10</td>
+<td>-0.103</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>4</td>
+<td>H_glycine</td>
+<td>9.55</td>
+<td>+13.6</td>
+<td>7</td>
+<td>-0.087</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>5</td>
+<td>H_glycine</td>
+<td>9.47</td>
+<td>+20.8</td>
+<td>11</td>
+<td>-0.145</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_glycine</td>
+<td>9.15</td>
+<td>+11.8</td>
+<td>6</td>
+<td>-0.127</td>
+<td>DFHBA</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>35</td>
+<td>H_glycine</td>
+<td>9.89</td>
+<td>+11.6</td>
+<td>6</td>
+<td>-0.061</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>36</td>
+<td>H_glycine</td>
+<td>9.56</td>
+<td>+12.6</td>
+<td>7</td>
+<td>-0.085</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>59</td>
+<td>H_glycine</td>
+<td>3.50</td>
+<td>+22.4</td>
+<td>12</td>
+<td>-0.254</td>
+<td>bAla, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>1</td>
+<td>H_glycine</td>
+<td>10.13</td>
+<td>+23.3</td>
+<td>12</td>
+<td>-0.207</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_glycine</td>
+<td>9.22</td>
+<td>-105.3</td>
+<td>55</td>
+<td>+0.620</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_glycine</td>
+<td>9.78</td>
+<td>+13.1</td>
+<td>7</td>
+<td>-0.079</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>4</td>
+<td>H_glycine</td>
+<td>9.41</td>
+<td>+20.2</td>
+<td>11</td>
+<td>-0.109</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>5</td>
+<td>H_glycine</td>
+<td>9.24</td>
+<td>+21.0</td>
+<td>11</td>
+<td>-0.122</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_glycine</td>
+<td>9.00</td>
+<td>+20.9</td>
+<td>11</td>
+<td>-0.150</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>7</td>
+<td>H_glycine</td>
+<td>8.79</td>
+<td>+15.1</td>
+<td>8</td>
+<td>-0.145</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>8</td>
+<td>H_glycine</td>
+<td>8.59</td>
+<td>+10.6</td>
+<td>6</td>
+<td>-0.143</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>36</td>
+<td>H_glycine</td>
+<td>9.34</td>
+<td>+11.0</td>
+<td>6</td>
+<td>-0.061</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>37</td>
+<td>H_glycine</td>
+<td>9.15</td>
+<td>+10.7</td>
+<td>6</td>
+<td>-0.071</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_glycine</td>
+<td>8.84</td>
+<td>-143.5</td>
+<td>76</td>
+<td>+0.896</td>
+<td>BTP, DFHBA, TFP, Tris, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_glycine</td>
+<td>9.52</td>
+<td>+11.5</td>
+<td>6</td>
+<td>-0.069</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>4</td>
+<td>H_glycine</td>
+<td>9.13</td>
+<td>+18.7</td>
+<td>10</td>
+<td>-0.099</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>5</td>
+<td>H_glycine</td>
+<td>9.02</td>
+<td>+20.3</td>
+<td>11</td>
+<td>-0.111</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_glycine</td>
+<td>8.79</td>
+<td>+18.3</td>
+<td>10</td>
+<td>-0.120</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>7</td>
+<td>H_glycine</td>
+<td>8.60</td>
+<td>+16.8</td>
+<td>9</td>
+<td>-0.137</td>
+<td>piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>8</td>
+<td>H_glycine</td>
+<td>8.44</td>
+<td>+13.2</td>
+<td>7</td>
+<td>-0.138</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>9</td>
+<td>H_glycine</td>
+<td>8.33</td>
+<td>+9.9</td>
+<td>5</td>
+<td>-0.126</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_glycine</td>
+<td>8.68</td>
+<td>-124.6</td>
+<td>66</td>
+<td>+0.698</td>
+<td>BTP, DFHBA, TFP, Tris, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_glycine</td>
+<td>9.32</td>
+<td>+10.2</td>
+<td>5</td>
+<td>-0.063</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>4</td>
+<td>H_glycine</td>
+<td>8.92</td>
+<td>+18.0</td>
+<td>9</td>
+<td>-0.093</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>5</td>
+<td>H_glycine</td>
+<td>8.85</td>
+<td>+19.3</td>
+<td>10</td>
+<td>-0.100</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>6</td>
+<td>H_glycine</td>
+<td>8.65</td>
+<td>+20.0</td>
+<td>11</td>
+<td>-0.114</td>
+<td>chloroacetate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>7</td>
+<td>H_glycine</td>
+<td>8.52</td>
+<td>+18.8</td>
+<td>10</td>
+<td>-0.120</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>8</td>
+<td>H_glycine</td>
+<td>8.38</td>
+<td>+16.3</td>
+<td>9</td>
+<td>-0.123</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>9</td>
+<td>H_glycine</td>
+<td>8.28</td>
+<td>+14.1</td>
+<td>7</td>
+<td>-0.122</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>10</td>
+<td>H_glycine</td>
+<td>8.12</td>
+<td>+10.4</td>
+<td>5</td>
+<td>-0.116</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>37</td>
+<td>H_glycine</td>
+<td>8.74</td>
+<td>+11.3</td>
+<td>6</td>
+<td>-0.062</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>67</td>
+<td>H_glycine</td>
+<td>9.19</td>
+<td>-9.6</td>
+<td>5</td>
+<td>+0.045</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>68</td>
+<td>H_glycine</td>
+<td>8.85</td>
+<td>+10.3</td>
+<td>5</td>
+<td>-0.056</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_glycine&quot;, samples = [2, 3, 4, 5, 6], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_glycine&quot;, samples = [35, 36, 59], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_glycine&quot;, samples = [1, 2, 3, 4, 5, 6, 7, 8], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_glycine&quot;, samples = [36, 37], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_glycine&quot;, samples = [2, 3, 4, 5, 6, 7, 8, 9], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_glycine&quot;, samples = [2, 3, 4, 5, 6, 7, 8, 9, 10], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_glycine&quot;, samples = [37], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_glycine&quot;, samples = [67, 68], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Imidazole (imidazole)</h3>
+<p><img alt="imidazole" src="plots/imidazole.png" />
+<img alt="pKa-imidazole" src="plots/pKa-imidazole.png" />
+<img alt="shifts-imidazole" src="plots/shifts-imidazole.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_imidazole_H2</td>
+<td>9.70</td>
+<td>+14.8</td>
+<td>11</td>
+<td></td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_imidazole_H4H5</td>
+<td>9.70</td>
+<td>+6.0</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_imidazole_H2</td>
+<td>9.22</td>
+<td>+11.0</td>
+<td>8</td>
+<td></td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_imidazole_H4H5</td>
+<td>9.22</td>
+<td>+5.6</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_imidazole_H2</td>
+<td>8.84</td>
+<td>+7.6</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, TFP, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_imidazole_H2</td>
+<td>5.05</td>
+<td>+7.3</td>
+<td>5</td>
+<td></td>
+<td>BTP, acetate, bAla, cacodylate, maleate, piperazine, succinate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_imidazole_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_imidazole_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Maleate (maleate)</h3>
+<p><img alt="maleate" src="plots/maleate.png" />
+<img alt="pKa-maleate" src="plots/pKa-maleate.png" />
+<img alt="shifts-maleate" src="plots/shifts-maleate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_maleate</td>
+<td>6.14</td>
+<td>+5.8</td>
+<td>6</td>
+<td>-0.032</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>50</td>
+<td>H_maleate</td>
+<td>6.06</td>
+<td>-8.4</td>
+<td>8</td>
+<td>+0.043</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>50</td>
+<td>H_maleate</td>
+<td>6.03</td>
+<td>-7.9</td>
+<td>8</td>
+<td>+0.039</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_maleate</td>
+<td>6.04</td>
+<td>+6.1</td>
+<td>6</td>
+<td>-0.030</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>50</td>
+<td>H_maleate</td>
+<td>6.01</td>
+<td>-9.8</td>
+<td>10</td>
+<td>+0.047</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_maleate</td>
+<td>6.28</td>
+<td>-8.0</td>
+<td>8</td>
+<td>+0.043</td>
+<td>phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_maleate</td>
+<td>6.04</td>
+<td>+9.1</td>
+<td>9</td>
+<td>-0.044</td>
+<td>BTP, TFP, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_maleate</td>
+<td>5.05</td>
+<td>+9.8</td>
+<td>10</td>
+<td>-0.126</td>
+<td>BTP, acetate, bAla, cacodylate, imidazole, piperazine, succinate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.33 M
+  { label = &quot;H_maleate&quot;, samples = [82], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_maleate&quot;, samples = [82], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_maleate&quot;, samples = [81, 82, 87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>2-Methylimidazole (metimid)</h3>
+<p><img alt="metimid" src="plots/metimid.png" />
+<img alt="pKa-metimid" src="plots/pKa-metimid.png" />
+<img alt="shifts-metimid" src="plots/shifts-metimid.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>8</td>
+<td>H_metimid_CH3</td>
+<td>8.70</td>
+<td>+5.6</td>
+<td>6</td>
+<td>-0.044</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_H4H5</td>
+<td>9.70</td>
+<td>+33.1</td>
+<td>33</td>
+<td>-1.112</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, imidazole, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_metimid_CH3</td>
+<td>4.54</td>
+<td>-7.5</td>
+<td>8</td>
+<td></td>
+<td>BTP, bAla, formate, succinate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_H4H5</td>
+<td>9.22</td>
+<td>+19.8</td>
+<td>20</td>
+<td>-0.520</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, imidazole, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>45</td>
+<td>H_metimid_CH3</td>
+<td>7.49</td>
+<td>+15.9</td>
+<td>16</td>
+<td>-0.170</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_CH3</td>
+<td>8.84</td>
+<td>-7.8</td>
+<td>8</td>
+<td>+0.197</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, imidazole, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_H4H5</td>
+<td>8.84</td>
+<td>+12.1</td>
+<td>12</td>
+<td>-0.256</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, imidazole, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_CH3</td>
+<td>8.68</td>
+<td>-6.4</td>
+<td>6</td>
+<td>+0.204</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_metimid_H4H5</td>
+<td>8.68</td>
+<td>+8.3</td>
+<td>8</td>
+<td>-0.221</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, piperazine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [8], reason = &quot;...&quot; },
+  { label = &quot;H_metimid_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [56], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_metimid_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [45], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_metimid_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [2], reason = &quot;...&quot; },
+  { label = &quot;H_metimid_H4H5&quot;, samples = [2], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Phosphate (phosphate)</h3>
+<p><img alt="phosphate" src="plots/phosphate.png" />
+<img alt="pKa-phosphate" src="plots/pKa-phosphate.png" />
+<img alt="shifts-phosphate" src="plots/shifts-phosphate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>14</td>
+<td>P_phosphate</td>
+<td>7.40</td>
+<td>+36.7</td>
+<td>7</td>
+<td>+0.031</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>48</td>
+<td>P_phosphate</td>
+<td>6.73</td>
+<td>-54.8</td>
+<td>10</td>
+<td>-0.041</td>
+<td>BTP, TFP, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>49</td>
+<td>P_phosphate</td>
+<td>6.46</td>
+<td>-36.8</td>
+<td>7</td>
+<td>-0.033</td>
+<td>BTP, TFP, bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>82</td>
+<td>P_phosphate</td>
+<td>6.14</td>
+<td>-45.7</td>
+<td>8</td>
+<td>-0.060</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>50</td>
+<td>P_phosphate</td>
+<td>6.06</td>
+<td>+35.2</td>
+<td>6</td>
+<td>+0.048</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>82</td>
+<td>P_phosphate</td>
+<td>6.06</td>
+<td>-45.2</td>
+<td>8</td>
+<td>-0.058</td>
+<td>cyanoacetate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>48</td>
+<td>P_phosphate</td>
+<td>6.62</td>
+<td>-44.8</td>
+<td>8</td>
+<td>-0.031</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>50</td>
+<td>P_phosphate</td>
+<td>6.03</td>
+<td>+36.4</td>
+<td>7</td>
+<td>+0.048</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>82</td>
+<td>P_phosphate</td>
+<td>6.04</td>
+<td>-45.6</td>
+<td>8</td>
+<td>-0.056</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>50</td>
+<td>P_phosphate</td>
+<td>6.01</td>
+<td>+50.7</td>
+<td>9</td>
+<td>+0.067</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>81</td>
+<td>P_phosphate</td>
+<td>6.28</td>
+<td>+39.8</td>
+<td>7</td>
+<td>+0.034</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>82</td>
+<td>P_phosphate</td>
+<td>6.04</td>
+<td>-50.9</td>
+<td>9</td>
+<td>-0.060</td>
+<td>BTP, TFP, maleate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;P_phosphate&quot;, samples = [14], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;P_phosphate&quot;, samples = [48, 49], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.33 M
+  { label = &quot;P_phosphate&quot;, samples = [82], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;P_phosphate&quot;, samples = [50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;P_phosphate&quot;, samples = [82], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;P_phosphate&quot;, samples = [48, 50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;P_phosphate&quot;, samples = [82], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;P_phosphate&quot;, samples = [50], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;P_phosphate&quot;, samples = [81, 82], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Piperazine (piperazine)</h3>
+<p><img alt="piperazine" src="plots/piperazine.png" />
+<img alt="pKa-piperazine" src="plots/pKa-piperazine.png" />
+<img alt="shifts-piperazine" src="plots/shifts-piperazine.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_piperazine</td>
+<td>9.70</td>
+<td>+49.2</td>
+<td>24</td>
+<td>-0.361</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_piperazine</td>
+<td>9.22</td>
+<td>+34.1</td>
+<td>16</td>
+<td>-0.266</td>
+<td>BTP, DFHBA, TFP, Tris, bAla, glycine, imidazole, metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_piperazine</td>
+<td>8.84</td>
+<td>+20.7</td>
+<td>10</td>
+<td>-0.182</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, imidazole, metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>7</td>
+<td>H_piperazine</td>
+<td>8.60</td>
+<td>-12.7</td>
+<td>6</td>
+<td>+0.165</td>
+<td>glycine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_piperazine</td>
+<td>8.68</td>
+<td>+21.5</td>
+<td>10</td>
+<td>-0.160</td>
+<td>BTP, DFHBA, TFP, Tris, glycine, metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_piperazine</td>
+<td>5.05</td>
+<td>-21.8</td>
+<td>10</td>
+<td>+0.101</td>
+<td>BTP, acetate, bAla, cacodylate, imidazole, maleate, succinate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_piperazine&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_piperazine&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_piperazine&quot;, samples = [2, 7], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_piperazine&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_piperazine&quot;, samples = [87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Succinate (succinate)</h3>
+<p><img alt="succinate" src="plots/succinate.png" />
+<img alt="pKa-succinate" src="plots/pKa-succinate.png" />
+<img alt="shifts-succinate" src="plots/shifts-succinate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>56</td>
+<td>H_succinate</td>
+<td>4.54</td>
+<td>-5.4</td>
+<td>5</td>
+<td>+0.047</td>
+<td>BTP, bAla, formate, metimid</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_succinate</td>
+<td>4.41</td>
+<td>-5.2</td>
+<td>5</td>
+<td>+0.047</td>
+<td>BTP, bAla, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_succinate</td>
+<td>3.97</td>
+<td>+10.2</td>
+<td>10</td>
+<td>-0.121</td>
+<td>DFHBA, acetate, bAla, chloroacetate, formate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>57</td>
+<td>H_succinate</td>
+<td>4.39</td>
+<td>-11.2</td>
+<td>11</td>
+<td>+0.104</td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_succinate</td>
+<td>5.05</td>
+<td>+14.5</td>
+<td>14</td>
+<td>-0.119</td>
+<td>BTP, acetate, bAla, cacodylate, imidazole, maleate, piperazine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_succinate&quot;, samples = [56, 57], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_succinate&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_succinate&quot;, samples = [57], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_succinate&quot;, samples = [87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>2,4,6-Trifluorophenol (TFP)</h3>
+<p><img alt="TFP" src="plots/TFP.png" />
+<img alt="pKa-TFP" src="plots/pKa-TFP.png" />
+<img alt="shifts-TFP" src="plots/shifts-TFP.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_TFP_para</td>
+<td>9.70</td>
+<td>+111.4</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>47</td>
+<td>F_TFP_para</td>
+<td>7.01</td>
+<td>+238.2</td>
+<td>13</td>
+<td>-0.046</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>48</td>
+<td>F_TFP_para</td>
+<td>6.73</td>
+<td>+195.5</td>
+<td>10</td>
+<td>-0.049</td>
+<td>BTP, bAla, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>49</td>
+<td>F_TFP_para</td>
+<td>6.46</td>
+<td>+143.1</td>
+<td>8</td>
+<td>-0.054</td>
+<td>BTP, bAla, phosphate</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_TFP_para</td>
+<td>9.22</td>
+<td>+111.7</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, Tris, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>12</td>
+<td>F_TFP_para</td>
+<td>7.84</td>
+<td>-115.4</td>
+<td>6</td>
+<td>+0.033</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>13</td>
+<td>F_TFP_para</td>
+<td>7.61</td>
+<td>-142.7</td>
+<td>8</td>
+<td>+0.031</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_TFP_para</td>
+<td>8.84</td>
+<td>+108.6</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, Tris, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>F_TFP_para</td>
+<td>8.68</td>
+<td>+113.2</td>
+<td>6</td>
+<td></td>
+<td>BTP, DFHBA, Tris, glycine, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>77</td>
+<td>F_TFP_para</td>
+<td>7.39</td>
+<td>-355.7</td>
+<td>19</td>
+<td>+0.071</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>82</td>
+<td>F_TFP_para</td>
+<td>6.04</td>
+<td>+110.9</td>
+<td>6</td>
+<td>-0.050</td>
+<td>BTP, maleate, phosphate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;F_TFP_para&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;F_TFP_para&quot;, samples = [47, 48, 49], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;F_TFP_para&quot;, samples = [2, 12, 13], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;F_TFP_para&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;F_TFP_para&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;F_TFP_para&quot;, samples = [77, 82], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Tris (Tris)</h3>
+<p><img alt="Tris" src="plots/Tris.png" />
+<img alt="pKa-Tris" src="plots/pKa-Tris.png" />
+<img alt="shifts-Tris" src="plots/shifts-Tris.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-h2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_Tris</td>
+<td>9.70</td>
+<td>+36.3</td>
+<td>36</td>
+<td>-1.011</td>
+<td>BTP, DFHBA, TFP, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_Tris</td>
+<td>9.22</td>
+<td>+19.0</td>
+<td>19</td>
+<td>-0.480</td>
+<td>BTP, DFHBA, TFP, bAla, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_Tris</td>
+<td>8.84</td>
+<td>+10.6</td>
+<td>11</td>
+<td>-0.234</td>
+<td>BTP, DFHBA, TFP, glycine, imidazole, metimid, piperazine</td>
+</tr>
+<tr>
+<td>2026-h2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>2</td>
+<td>H_Tris</td>
+<td>8.68</td>
+<td>+7.3</td>
+<td>7</td>
+<td>-0.212</td>
+<td>BTP, DFHBA, TFP, glycine, metimid, piperazine</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-h2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_Tris&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_Tris&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_Tris&quot;, samples = [2], reason = &quot;...&quot; },
+# data/datasets/2026-h2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_Tris&quot;, samples = [2], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<p>Curves: points are observed shifts at their fitted pH, possible outliers in red; lines are the fit. pKa and limiting-shift plots: points are each block fitted on its own, lines the joint fit.</p>
+</main>
+</div>
+</body>
+</html>

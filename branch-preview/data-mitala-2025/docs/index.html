@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory - NMRLitmus</title>
+  <link rel="stylesheet" href="./shared.css">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="page-container">
+    <nav class="app-nav">
+      <a href="../">Home</a>
+      <a href="./index.html" class="active">Theory</a>
+      <a href="./buffers.html">Reference data</a>
+      <a href="../report/index.html">Calibration report</a>
+      <a href="./contribute.html">Contributing</a>
+      <div class="nav-right">
+        <a href="https://waudbylab.org">Waudby Lab</a>
+        <a href="https://github.com/waudbylab/NMRLitmus" class="nav-github">
+          <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" fill="currentColor" style="vertical-align:middle;margin-right:4px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </nav>
+
+    <header class="app-header">
+      <h1>Theory</h1>
+      <p class="subtitle">Methods and equations</p>
+    </header>
+
+    <section>
+    <p>
+      This application estimates sample pH from NMR buffer chemical shifts using nonlinear
+      least-squares fitting. It supports multiple buffers, nuclei, and can refine temperature,
+      ionic strength, and reference offsets.
+    </p>
+
+    <h2>Theory and Methods</h2>
+
+    <h3>pH-Dependent Chemical Shifts</h3>
+
+    <p>
+      The observed chemical shift of a buffer resonance depends on the population-weighted average
+      of the limiting chemical shifts for each ionisation state:
+    </p>
+
+    <div class="equation">
+      $$\delta_{\mathrm{obs}} = \sum_i f_i \cdot \delta_i \tag{1}$$
+    </div>
+
+    <p>
+      where \(f_i\) is the fractional population of ionisation state \(i\),
+      and \(\delta_i\) is the limiting chemical shift for that state.
+    </p>
+
+    <p>
+      For a buffer with a single pKa, the fractional populations are given by the Henderson-Hasselbalch equation:
+    </p>
+
+    <div class="equation">
+      $$f_{\mathrm{protonated}} = \frac{1}{1 + 10^{\mathrm{pH} - \mathrm{p}K_a}} \tag{2}$$
+    </div>
+
+    <div class="equation">
+      $$f_{\mathrm{deprotonated}} = \frac{1}{1 + 10^{\mathrm{p}K_a - \mathrm{pH}}} \tag{3}$$
+    </div>
+
+    <p>
+      With several pKa values, state \(j\) (number of protons lost) has population
+      \(f_j \propto 10^{\sum_{k \le j} (\mathrm{pH} - \mathrm{p}K_k)}\).
+    </p>
+
+    <h3>Temperature and ionic strength</h3>
+
+    <p>
+      pH is the operational (electrode) scale, so each pKa is a mixed constant. Its value at temperature
+      \(T\) and ionic strength \(I\) is
+    </p>
+
+    <div class="equation">
+      $$\mathrm{p}K' = \mathrm{p}K_0 + \frac{\Delta H}{R\ln 10}\left(\frac{1}{T} - \frac{1}{T_0}\right)
+        + \frac{\Delta C_p}{R\ln 10}\left(1 - \frac{T_0}{T} - \ln\frac{T}{T_0}\right)
+        - A(T)\left[(z-1)^2 - z^2\right] D(I) + b\,I \tag{4}$$
+    </div>
+
+    <div class="equation">
+      $$D(I) = \frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I \tag{5}$$
+    </div>
+
+    <p>
+      where \(\mathrm{p}K_0\) is the value at \(T_0 = 298.15\) K and \(I = 0\), \(z\) is the charge of the
+      protonated form, \(A(T)\) is the Debye–Hückel constant of water (0.511 at 25 °C) and \(b\) is an
+      empirical correction to the Davies equation. H<sup>+</sup> does not appear in the charge term because
+      pH is defined through its activity. \(\Delta H\) is fitted only where data cover at least two
+      temperatures, \(\Delta C_p\) four, and \(b\) two ionic strengths; otherwise they are zero.
+    </p>
+
+    <p>
+      Each limiting shift depends linearly on temperature and ionic strength:
+    </p>
+
+    <div class="equation">
+      $$\delta_j = \delta_{j,0} + a_T\,(T - T_0) + a_I\,I \tag{6}$$
+    </div>
+
+    <h3>The pH scale</h3>
+
+    <p>
+      NMR shifts alone fix pH only relative to the indicators' pKa values. The scale is set by one anchor:
+      the second pKa of phosphate, taken from a table of literature values at several temperatures and
+      ionic strengths (interpolated linearly in \(1/T\) and \(D(I)\)). Every other indicator is calibrated
+      against it, in H<sub>2</sub>O and D<sub>2</sub>O separately.
+    </p>
+
+    <h3>Calibration</h3>
+
+    <p>
+      The calibration is fitted in the repository, from the raw peak positions in every dataset, by one
+      global least-squares fit per solvent: all sample pH values and all indicator parameters together.
+      Each block of samples (one temperature and ionic strength) is also fitted on its own as a check.
+      The code, data and fitting report are on
+      <a href="https://github.com/waudbylab/NMRLitmus">GitHub</a>; see the
+      <a href="../report/index.html">calibration report</a>.
+    </p>
+
+    <h3>Measuring pH</h3>
+
+    <p>
+      In the app, the indicator parameters are fixed and the pH of your sample is fitted to your observed
+      shifts by nonlinear least squares, optionally refining temperature, ionic strength and chemical shift
+      referencing. Peaks are assigned automatically to the nearest predicted resonance. Uncertainties are
+      estimated from the Jacobian at the solution.
+    </p>
+
+    </section>
+
+  </div>
+</body>
+</html>

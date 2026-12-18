@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration: D2O, 2026-cerka-d2o alone</title>
+<link rel="stylesheet" href="../../../docs/shared.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+  main img { max-width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }
+  main table { border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; display: block; overflow-x: auto; }
+  main th, main td { border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: left; }
+  main pre { background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }
+  .build { color: #666; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="page-container">
+<nav class="app-nav">
+  <a href="../../../">Home</a>
+  <a href="../../../docs/index.html">Theory</a>
+  <a href="../../../docs/buffers.html">Reference data</a>
+  <a href="../../../report/index.html" class="active">Calibration report</a>
+  <a href="../../../docs/contribute.html">Contributing</a>
+</nav>
+<main>
+<h1>Calibration: D2O, 2026-cerka-d2o alone</h1>
+<p>Anchor: phosphate pKa 2 (source: TODO).</p>
+<h2>Blocks</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>shifts</th>
+<th>possible outliers</th>
+<th>median pH discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o 283 K 0.03 M</td>
+<td>749</td>
+<td>11</td>
+<td>0.011</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 283 K 0.18 M</td>
+<td>745</td>
+<td>10</td>
+<td>0.013</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 283 K 0.33 M</td>
+<td>751</td>
+<td>2</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 298 K 0.03 M</td>
+<td>753</td>
+<td>4</td>
+<td>0.009</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 298 K 0.18 M</td>
+<td>750</td>
+<td>3</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 298 K 0.33 M</td>
+<td>747</td>
+<td>4</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 310 K 0.03 M</td>
+<td>755</td>
+<td>2</td>
+<td>0.009</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 310 K 0.18 M</td>
+<td>747</td>
+<td>4</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 310 K 0.33 M</td>
+<td>748</td>
+<td>10</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 323 K 0.03 M</td>
+<td>750</td>
+<td>13</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 323 K 0.18 M</td>
+<td>715</td>
+<td>17</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o 323 K 0.33 M</td>
+<td>712</td>
+<td>6</td>
+<td>0.010</td>
+</tr>
+</tbody>
+</table>
+<p>Possible outlier: a residual more than 5 times the typical residual of that peak in its dataset and, where the peak is pH-sensitive, a pH discrepancy above 0.03. pH discrepancy: residual ÷ dδ/dpH, how far in pH units a peak disagrees with its sample's fitted pH. If several buffers are flagged in the same sample, the sample, not the peaks, is the likely problem.</p>
+<p><img alt="pH-2026-cerka-d2o" src="plots/pH-2026-cerka-d2o.png" /></p>
+<h2>Warnings</h2>
+<ul>
+<li>2026-cerka-d2o 323 K 0.03 M: sample 1 has no informative indicator; its pH comes mainly from the electrode reading</li>
+<li>phosphate pKa 1: set by prior: pKa0, dH, dCp, b (the data barely determine these terms).</li>
+<li>phosphate pKa 3: set by prior: pKa0, dH, dCp, b (the data barely determine these terms).</li>
+</ul>
+<h2>pKa parameters</h2>
+<table>
+<thead>
+<tr>
+<th>buffer</th>
+<th>site</th>
+<th>pKa0 (T0, I = 0)</th>
+<th>dH (kJ/mol)</th>
+<th>dCp (kJ/mol/K)</th>
+<th>b (1/M)</th>
+<th>block gap</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acetate</td>
+<td>1</td>
+<td>4.962 ± 0.0036</td>
+<td>2.076 ± 0.27</td>
+<td>-0.02591 ± 0.028</td>
+<td>0.1954 ± 0.015</td>
+<td>0.023</td>
+<td></td>
+</tr>
+<tr>
+<td>bAla</td>
+<td>1</td>
+<td>3.749 ± 0.0046</td>
+<td>7.628 ± 0.32</td>
+<td>-0.1107 ± 0.033</td>
+<td>0.1008 ± 0.018</td>
+<td>0.032</td>
+<td></td>
+</tr>
+<tr>
+<td>bAla</td>
+<td>2</td>
+<td>10.1 ± 0.0078</td>
+<td>37.31 ± 0.81</td>
+<td>0.1355 ± 0.041</td>
+<td>0.3219 ± 0.031</td>
+<td>0.225</td>
+<td></td>
+</tr>
+<tr>
+<td>BTP</td>
+<td>1</td>
+<td>6.892 ± 0.0026</td>
+<td>51.23 ± 0.17</td>
+<td>-0.03681 ± 0.017</td>
+<td>0.2192 ± 0.011</td>
+<td>0.040</td>
+<td></td>
+</tr>
+<tr>
+<td>BTP</td>
+<td>2</td>
+<td>9.122 ± 0.0035</td>
+<td>43.49 ± 0.25</td>
+<td>-0.1591 ± 0.021</td>
+<td>0.319 ± 0.015</td>
+<td>0.111</td>
+<td></td>
+</tr>
+<tr>
+<td>cacodylate</td>
+<td>1</td>
+<td>2.142 ± 0.04</td>
+<td>-1.51 ± 1.7</td>
+<td>0.2034 ± 0.051</td>
+<td>0.02923 ± 0.092</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>cacodylate</td>
+<td>2</td>
+<td>6.439 ± 0.0024</td>
+<td>-1.009 ± 0.16</td>
+<td>-0.08157 ± 0.017</td>
+<td>0.2417 ± 0.0098</td>
+<td>0.016</td>
+<td></td>
+</tr>
+<tr>
+<td>chloroacetate</td>
+<td>1</td>
+<td>3.093 ± 0.0081</td>
+<td>-1.794 ± 0.47</td>
+<td>0.07594 ± 0.04</td>
+<td>0.1643 ± 0.028</td>
+<td>0.046</td>
+<td></td>
+</tr>
+<tr>
+<td>DFHBA</td>
+<td>1</td>
+<td>3.121 ± 0.0095</td>
+<td>-6.582 ± 0.57</td>
+<td>0.2478 ± 0.049</td>
+<td>0.1481 ± 0.034</td>
+<td>0.054</td>
+<td></td>
+</tr>
+<tr>
+<td>DFHBA</td>
+<td>2</td>
+<td>8.576 ± 0.0025</td>
+<td>18 ± 0.17</td>
+<td>-0.1794 ± 0.018</td>
+<td>0.348 ± 0.01</td>
+<td>0.026</td>
+<td></td>
+</tr>
+<tr>
+<td>formate</td>
+<td>1</td>
+<td>3.916 ± 0.0047</td>
+<td>3.732 ± 0.34</td>
+<td>-0.3307 ± 0.035</td>
+<td>0.1519 ± 0.019</td>
+<td>0.025</td>
+<td></td>
+</tr>
+<tr>
+<td>glycine</td>
+<td>1</td>
+<td>2.622 ± 0.015</td>
+<td>5.511 ± 0.67</td>
+<td>0.02679 ± 0.039</td>
+<td>0.06925 ± 0.038</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>glycine</td>
+<td>2</td>
+<td>9.835 ± 0.0052</td>
+<td>42.17 ± 0.39</td>
+<td>-0.09251 ± 0.025</td>
+<td>0.3336 ± 0.019</td>
+<td>0.167</td>
+<td></td>
+</tr>
+<tr>
+<td>imidazole</td>
+<td>1</td>
+<td>7.15 ± 0.0022</td>
+<td>39.13 ± 0.15</td>
+<td>0.04002 ± 0.016</td>
+<td>0.3133 ± 0.009</td>
+<td>0.025</td>
+<td></td>
+</tr>
+<tr>
+<td>maleate</td>
+<td>1</td>
+<td>2.518 ± 0.029</td>
+<td>-1.72 ± 1.5</td>
+<td>0.5194 ± 0.075</td>
+<td>0.2743 ± 0.091</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>maleate</td>
+<td>2</td>
+<td>6.342 ± 0.0025</td>
+<td>-2.118 ± 0.17</td>
+<td>-0.1382 ± 0.018</td>
+<td>0.02522 ± 0.01</td>
+<td>0.027</td>
+<td></td>
+</tr>
+<tr>
+<td>metimid</td>
+<td>1</td>
+<td>8.055 ± 0.0025</td>
+<td>43.24 ± 0.17</td>
+<td>-0.0251 ± 0.018</td>
+<td>0.3217 ± 0.01</td>
+<td>0.037</td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>1</td>
+<td>2.155 ± 0.049</td>
+<td>-7.812 ± 2.8</td>
+<td>0.002664 ± 0.099</td>
+<td>0.004615 ± 0.098</td>
+<td>0.111</td>
+<td>set by prior: pKa0, dH, dCp, b</td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>2</td>
+<td>anchor</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>phosphate</td>
+<td>3</td>
+<td>12.29 ± 0.049</td>
+<td>15.39 ± 2.9</td>
+<td>0.006581 ± 0.1</td>
+<td>-0.01796 ± 0.099</td>
+<td>0.229</td>
+<td>set by prior: pKa0, dH, dCp, b</td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>1</td>
+<td>5.546 ± 0.0025</td>
+<td>34.68 ± 0.16</td>
+<td>0.04641 ± 0.017</td>
+<td>0.3373 ± 0.01</td>
+<td>0.035</td>
+<td></td>
+</tr>
+<tr>
+<td>piperazine</td>
+<td>2</td>
+<td>9.718 ± 0.0057</td>
+<td>37.68 ± 0.48</td>
+<td>0.00628 ± 0.028</td>
+<td>0.2065 ± 0.026</td>
+<td>0.179</td>
+<td></td>
+</tr>
+<tr>
+<td>succinate</td>
+<td>1</td>
+<td>4.408 ± 0.0097</td>
+<td>5.612 ± 0.66</td>
+<td>-0.06664 ± 0.041</td>
+<td>0.1791 ± 0.043</td>
+<td>0.025</td>
+<td></td>
+</tr>
+<tr>
+<td>succinate</td>
+<td>2</td>
+<td>5.818 ± 0.0075</td>
+<td>2.222 ± 0.51</td>
+<td>-0.2254 ± 0.026</td>
+<td>0.2667 ± 0.035</td>
+<td>0.035</td>
+<td></td>
+</tr>
+<tr>
+<td>TFP</td>
+<td>1</td>
+<td>7.438 ± 0.0029</td>
+<td>14.03 ± 0.19</td>
+<td>0.08447 ± 0.022</td>
+<td>0.2268 ± 0.012</td>
+<td>0.028</td>
+<td></td>
+</tr>
+<tr>
+<td>Tris</td>
+<td>1</td>
+<td>8.303 ± 0.0029</td>
+<td>50.7 ± 0.2</td>
+<td>-0.1436 ± 0.021</td>
+<td>0.244 ± 0.012</td>
+<td>0.039</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>T0 = 298.15 K. Uncertainties use the observed scatter of the residuals. Block gap: the largest difference (pH units) between the joint fit and a block fitted on its own, over the blocks that determine the site to better than 0.05.</p>
+<h2>Buffers</h2>
+<h3>Acetate (acetate)</h3>
+<p><img alt="acetate" src="plots/acetate.png" />
+<img alt="pKa-acetate" src="plots/pKa-acetate.png" />
+<img alt="shifts-acetate" src="plots/shifts-acetate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>87</td>
+<td>H_acetate</td>
+<td>5.23</td>
+<td>+7.8</td>
+<td>8</td>
+<td>-0.087</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_acetate&quot;, samples = [87], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>β-Alanine (bAla)</h3>
+<p><img alt="bAla" src="plots/bAla.png" />
+<img alt="pKa-bAla" src="plots/pKa-bAla.png" />
+<img alt="shifts-bAla" src="plots/shifts-bAla.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>29</td>
+<td>H_bAla_CH2B</td>
+<td>3.07</td>
+<td>+12.2</td>
+<td>12</td>
+<td>-0.453</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>30</td>
+<td>H_bAla_CH2B</td>
+<td>2.77</td>
+<td>+6.4</td>
+<td>6</td>
+<td>-0.416</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>58</td>
+<td>H_bAla_CH2B</td>
+<td>4.72</td>
+<td>+8.8</td>
+<td>9</td>
+<td>-0.278</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>94</td>
+<td>H_bAla_CH2B</td>
+<td>2.85</td>
+<td>+6.4</td>
+<td>6</td>
+<td>-0.402</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>94</td>
+<td>H_bAla_CH2B</td>
+<td>2.89</td>
+<td>+7.1</td>
+<td>7</td>
+<td>-0.354</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_bAla_CH2A</td>
+<td>4.15</td>
+<td>+5.7</td>
+<td>6</td>
+<td>-0.044</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>62</td>
+<td>H_bAla_CH2B</td>
+<td>2.91</td>
+<td>+10.0</td>
+<td>10</td>
+<td>-0.425</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>63</td>
+<td>H_bAla_CH2B</td>
+<td>2.64</td>
+<td>+5.4</td>
+<td>5</td>
+<td>-0.388</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_bAla_CH2A</td>
+<td>4.16</td>
+<td>+7.3</td>
+<td>7</td>
+<td>-0.057</td>
+<td>metimid</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>61</td>
+<td>H_bAla_CH2B</td>
+<td>3.28</td>
+<td>-10.9</td>
+<td>11</td>
+<td>+0.241</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>63</td>
+<td>H_bAla_CH2B</td>
+<td>2.67</td>
+<td>+7.0</td>
+<td>7</td>
+<td>-0.436</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>79</td>
+<td>H_bAla_CH2B</td>
+<td>6.46</td>
+<td>+9.4</td>
+<td>9</td>
+<td></td>
+<td>TFP</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>94</td>
+<td>H_bAla_CH2B</td>
+<td>2.94</td>
+<td>+10.4</td>
+<td>10</td>
+<td>-0.398</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [29, 30], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [58], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.33 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [94], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [94], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_bAla_CH2A&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [62, 63], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_bAla_CH2A&quot;, samples = [26], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [61, 63], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_bAla_CH2B&quot;, samples = [79, 94], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Bis-tris propane (BTP)</h3>
+<p><img alt="BTP" src="plots/BTP.png" />
+<img alt="pKa-BTP" src="plots/pKa-BTP.png" />
+<img alt="shifts-BTP" src="plots/shifts-BTP.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_BTP_CH2A</td>
+<td>9.91</td>
+<td>+7.2</td>
+<td>6</td>
+<td>-0.059</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>11</td>
+<td>H_BTP_CH2A</td>
+<td>8.02</td>
+<td>+6.8</td>
+<td>5</td>
+<td>-0.046</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>12</td>
+<td>H_BTP_CH2A</td>
+<td>7.69</td>
+<td>+9.2</td>
+<td>7</td>
+<td>-0.053</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>13</td>
+<td>H_BTP_CH2A</td>
+<td>7.38</td>
+<td>+8.0</td>
+<td>6</td>
+<td>-0.049</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>15</td>
+<td>H_BTP_CH2A</td>
+<td>6.74</td>
+<td>-9.5</td>
+<td>7</td>
+<td>+0.129</td>
+<td>piperazine</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>17</td>
+<td>H_BTP_CH2B</td>
+<td>6.46</td>
+<td>-13.1</td>
+<td>9</td>
+<td>+0.355</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>37</td>
+<td>H_BTP_CH2A</td>
+<td>9.36</td>
+<td>-17.0</td>
+<td>13</td>
+<td>+0.133</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>43</td>
+<td>H_BTP_CH2B</td>
+<td>7.94</td>
+<td>+25.2</td>
+<td>18</td>
+<td>-0.164</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>44</td>
+<td>H_BTP_CH2B</td>
+<td>7.61</td>
+<td>-13.8</td>
+<td>10</td>
+<td>+0.095</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_BTP_CH2B</td>
+<td>6.65</td>
+<td>+9.5</td>
+<td>7</td>
+<td>-0.250</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>48</td>
+<td>H_BTP_CH2B</td>
+<td>6.72</td>
+<td>+9.6</td>
+<td>7</td>
+<td>-0.223</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>12</td>
+<td>H_BTP_CH2A</td>
+<td>7.59</td>
+<td>+6.7</td>
+<td>5</td>
+<td>-0.046</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>13</td>
+<td>H_BTP_CH2A</td>
+<td>7.29</td>
+<td>+7.2</td>
+<td>6</td>
+<td>-0.041</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>13</td>
+<td>H_BTP_CH2B</td>
+<td>7.29</td>
+<td>+12.5</td>
+<td>9</td>
+<td>-0.085</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>49</td>
+<td>H_BTP_CH2B</td>
+<td>6.31</td>
+<td>-13.5</td>
+<td>10</td>
+<td>+0.279</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>78</td>
+<td>H_BTP_CH2A</td>
+<td>6.82</td>
+<td>-10.0</td>
+<td>8</td>
+<td>+0.080</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_BTP_CH2B</td>
+<td>6.56</td>
+<td>+9.9</td>
+<td>7</td>
+<td>-0.144</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>82</td>
+<td>H_BTP_CH2A</td>
+<td>5.90</td>
+<td>-11.3</td>
+<td>9</td>
+<td>+0.237</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>77</td>
+<td>H_BTP_CH2B</td>
+<td>7.13</td>
+<td>+20.5</td>
+<td>14</td>
+<td>-0.133</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_BTP_CH2B</td>
+<td>6.21</td>
+<td>+10.5</td>
+<td>7</td>
+<td>-0.159</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>9</td>
+<td>H_BTP_CH2A</td>
+<td>8.30</td>
+<td>+8.2</td>
+<td>6</td>
+<td>-0.060</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>12</td>
+<td>H_BTP_CH2A</td>
+<td>7.56</td>
+<td>-9.4</td>
+<td>7</td>
+<td>+0.104</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>15</td>
+<td>H_BTP_CH2A</td>
+<td>6.59</td>
+<td>+9.1</td>
+<td>7</td>
+<td>-0.049</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>25</td>
+<td>H_BTP_CH2A</td>
+<td>4.91</td>
+<td>+10.7</td>
+<td>8</td>
+<td>-0.515</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>17</td>
+<td>H_BTP_CH2B</td>
+<td>6.27</td>
+<td>-7.1</td>
+<td>5</td>
+<td>+0.051</td>
+<td>cacodylate, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>44</td>
+<td>H_BTP_CH2A</td>
+<td>7.44</td>
+<td>+7.0</td>
+<td>5</td>
+<td>-0.060</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_BTP_CH2A</td>
+<td>6.59</td>
+<td>+10.0</td>
+<td>8</td>
+<td>-0.052</td>
+<td>TFP, cacodylate, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_BTP_CH2B</td>
+<td>5.81</td>
+<td>-13.0</td>
+<td>9</td>
+<td>+0.200</td>
+<td>maleate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_BTP_CH2A</td>
+<td>6.18</td>
+<td>+12.5</td>
+<td>10</td>
+<td>-0.092</td>
+<td>TFP</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [3, 11, 12, 13, 15], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [37], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [43, 44, 47, 48], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [12, 13], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [13], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_BTP_CH2B&quot;, samples = [49], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.33 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [78], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [82], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [77, 81], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [9, 12, 15, 25], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [44, 47], reason = &quot;...&quot; },
+  { label = &quot;H_BTP_CH2B&quot;, samples = [51], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_BTP_CH2A&quot;, samples = [81], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Cacodylate (cacodylate)</h3>
+<p><img alt="cacodylate" src="plots/cacodylate.png" />
+<img alt="pKa-cacodylate" src="plots/pKa-cacodylate.png" />
+<img alt="shifts-cacodylate" src="plots/shifts-cacodylate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_cacodylate</td>
+<td>6.48</td>
+<td>-14.1</td>
+<td>14</td>
+<td>+0.063</td>
+<td>TFP, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>17</td>
+<td>H_cacodylate</td>
+<td>6.27</td>
+<td>-7.5</td>
+<td>7</td>
+<td>+0.034</td>
+<td>BTP, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_cacodylate</td>
+<td>6.59</td>
+<td>+19.7</td>
+<td>20</td>
+<td>-0.093</td>
+<td>BTP, TFP, imidazole, maleate, phosphate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_cacodylate&quot;, samples = [80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_cacodylate&quot;, samples = [17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_cacodylate&quot;, samples = [47], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Chloroacetate (chloroacetate)</h3>
+<p><img alt="chloroacetate" src="plots/chloroacetate.png" />
+<img alt="pKa-chloroacetate" src="plots/pKa-chloroacetate.png" />
+<img alt="shifts-chloroacetate" src="plots/shifts-chloroacetate.png" /></p>
+<p>No possible outliers.</p>
+<h3>2,6-Difluoro-4-hydroxybenzoate (DFHBA)</h3>
+<p><img alt="DFHBA" src="plots/DFHBA.png" />
+<img alt="pKa-DFHBA" src="plots/pKa-DFHBA.png" />
+<img alt="shifts-DFHBA" src="plots/shifts-DFHBA.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>39</td>
+<td>H_DFHBA</td>
+<td>8.78</td>
+<td>+8.5</td>
+<td>6</td>
+<td>-0.041</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>42</td>
+<td>H_DFHBA</td>
+<td>8.23</td>
+<td>+7.0</td>
+<td>5</td>
+<td>-0.032</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>39</td>
+<td>H_DFHBA</td>
+<td>8.60</td>
+<td>+6.9</td>
+<td>5</td>
+<td>-0.033</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>39</td>
+<td>H_DFHBA</td>
+<td>8.43</td>
+<td>+7.0</td>
+<td>5</td>
+<td>-0.035</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>41</td>
+<td>H_DFHBA</td>
+<td>8.25</td>
+<td>+7.1</td>
+<td>5</td>
+<td>-0.031</td>
+<td>imidazole</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_DFHBA&quot;, samples = [39, 42], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_DFHBA&quot;, samples = [39], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_DFHBA&quot;, samples = [39, 41], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Formate (formate)</h3>
+<p><img alt="formate" src="plots/formate.png" />
+<img alt="pKa-formate" src="plots/pKa-formate.png" />
+<img alt="shifts-formate" src="plots/shifts-formate.png" /></p>
+<p>No possible outliers.</p>
+<h3>Glycine (glycine)</h3>
+<p><img alt="glycine" src="plots/glycine.png" />
+<img alt="pKa-glycine" src="plots/pKa-glycine.png" />
+<img alt="shifts-glycine" src="plots/shifts-glycine.png" /></p>
+<p>No possible outliers.</p>
+<h3>Imidazole (imidazole)</h3>
+<p><img alt="imidazole" src="plots/imidazole.png" />
+<img alt="pKa-imidazole" src="plots/pKa-imidazole.png" />
+<img alt="shifts-imidazole" src="plots/shifts-imidazole.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_imidazole_H2</td>
+<td>6.48</td>
+<td>+25.2</td>
+<td>18</td>
+<td>-0.079</td>
+<td>TFP, cacodylate, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_imidazole_H4H5</td>
+<td>6.48</td>
+<td>-7.1</td>
+<td>7</td>
+<td>+0.059</td>
+<td>TFP, cacodylate, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>3</td>
+<td>H_imidazole_H2</td>
+<td>9.33</td>
+<td>+11.1</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>17</td>
+<td>H_imidazole_H2</td>
+<td>6.27</td>
+<td>+14.9</td>
+<td>11</td>
+<td>-0.036</td>
+<td>BTP, cacodylate, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>34</td>
+<td>H_imidazole_H2</td>
+<td>9.69</td>
+<td>-9.5</td>
+<td>7</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>41</td>
+<td>H_imidazole_H2</td>
+<td>8.25</td>
+<td>-23.7</td>
+<td>17</td>
+<td>+0.340</td>
+<td>DFHBA</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_imidazole_H2</td>
+<td>6.59</td>
+<td>-26.4</td>
+<td>19</td>
+<td>+0.053</td>
+<td>BTP, TFP, cacodylate, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_imidazole_H4H5</td>
+<td>6.59</td>
+<td>+14.5</td>
+<td>14</td>
+<td>-0.076</td>
+<td>BTP, TFP, cacodylate, maleate, phosphate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [80], reason = &quot;...&quot; },
+  { label = &quot;H_imidazole_H4H5&quot;, samples = [80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [3, 17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_imidazole_H2&quot;, samples = [34, 41, 47], reason = &quot;...&quot; },
+  { label = &quot;H_imidazole_H4H5&quot;, samples = [47], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Maleate (maleate)</h3>
+<p><img alt="maleate" src="plots/maleate.png" />
+<img alt="pKa-maleate" src="plots/pKa-maleate.png" />
+<img alt="shifts-maleate" src="plots/shifts-maleate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_maleate</td>
+<td>5.97</td>
+<td>+6.4</td>
+<td>6</td>
+<td>-0.033</td>
+<td>piperazine</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_maleate</td>
+<td>5.88</td>
+<td>+6.3</td>
+<td>6</td>
+<td>-0.033</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_maleate</td>
+<td>5.84</td>
+<td>+6.9</td>
+<td>6</td>
+<td>-0.035</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_maleate</td>
+<td>6.48</td>
+<td>-9.9</td>
+<td>9</td>
+<td>+0.070</td>
+<td>TFP, cacodylate, imidazole, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>17</td>
+<td>H_maleate</td>
+<td>6.27</td>
+<td>-7.9</td>
+<td>7</td>
+<td>+0.039</td>
+<td>BTP, cacodylate, imidazole, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>H_maleate</td>
+<td>6.59</td>
+<td>+15.6</td>
+<td>14</td>
+<td>-0.116</td>
+<td>BTP, TFP, cacodylate, imidazole, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_maleate</td>
+<td>5.81</td>
+<td>+8.0</td>
+<td>7</td>
+<td>-0.041</td>
+<td>BTP</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [51], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [51], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [51], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_maleate&quot;, samples = [80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_maleate&quot;, samples = [17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;H_maleate&quot;, samples = [47, 51], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>2-Methylimidazole (metimid)</h3>
+<p><img alt="metimid" src="plots/metimid.png" />
+<img alt="pKa-metimid" src="plots/pKa-metimid.png" />
+<img alt="shifts-metimid" src="plots/shifts-metimid.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.33</td>
+<td>77</td>
+<td>H_metimid_CH3</td>
+<td>7.25</td>
+<td>-6.1</td>
+<td>6</td>
+<td>+0.308</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.03</td>
+<td>7</td>
+<td>H_metimid_CH3</td>
+<td>8.52</td>
+<td>+8.3</td>
+<td>8</td>
+<td>-0.096</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.18</td>
+<td>44</td>
+<td>H_metimid_CH3</td>
+<td>7.49</td>
+<td>-13.6</td>
+<td>14</td>
+<td>+0.118</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>26</td>
+<td>H_metimid_CH3</td>
+<td>4.16</td>
+<td>-12.0</td>
+<td>12</td>
+<td></td>
+<td>bAla</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.33 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [77], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.03 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [7], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.18 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [44], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_metimid_CH3&quot;, samples = [26], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Phosphate (phosphate)</h3>
+<p><img alt="phosphate" src="plots/phosphate.png" />
+<img alt="pKa-phosphate" src="plots/pKa-phosphate.png" />
+<img alt="shifts-phosphate" src="plots/shifts-phosphate.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>P_phosphate</td>
+<td>6.48</td>
+<td>+87.0</td>
+<td>17</td>
+<td>+0.070</td>
+<td>TFP, cacodylate, imidazole, maleate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>17</td>
+<td>P_phosphate</td>
+<td>6.27</td>
+<td>+31.8</td>
+<td>6</td>
+<td>+0.045</td>
+<td>BTP, cacodylate, imidazole, maleate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>P_phosphate</td>
+<td>6.59</td>
+<td>-119.4</td>
+<td>24</td>
+<td>-0.087</td>
+<td>BTP, TFP, cacodylate, imidazole, maleate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;P_phosphate&quot;, samples = [80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;P_phosphate&quot;, samples = [17], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;P_phosphate&quot;, samples = [47], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Piperazine (piperazine)</h3>
+<p><img alt="piperazine" src="plots/piperazine.png" />
+<img alt="pKa-piperazine" src="plots/pKa-piperazine.png" />
+<img alt="shifts-piperazine" src="plots/shifts-piperazine.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>14</td>
+<td>H_piperazine</td>
+<td>7.05</td>
+<td>+7.9</td>
+<td>6</td>
+<td>-0.082</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>15</td>
+<td>H_piperazine</td>
+<td>6.74</td>
+<td>+7.8</td>
+<td>6</td>
+<td>-0.048</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.03</td>
+<td>16</td>
+<td>H_piperazine</td>
+<td>6.80</td>
+<td>+8.4</td>
+<td>6</td>
+<td>-0.057</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>283</td>
+<td>0.18</td>
+<td>51</td>
+<td>H_piperazine</td>
+<td>5.97</td>
+<td>-8.3</td>
+<td>6</td>
+<td>+0.034</td>
+<td>maleate</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.03 M
+  { label = &quot;H_piperazine&quot;, samples = [14, 15, 16], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 283 K, 0.18 M
+  { label = &quot;H_piperazine&quot;, samples = [51], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Succinate (succinate)</h3>
+<p><img alt="succinate" src="plots/succinate.png" />
+<img alt="pKa-succinate" src="plots/pKa-succinate.png" />
+<img alt="shifts-succinate" src="plots/shifts-succinate.png" /></p>
+<p>No possible outliers.</p>
+<h3>2,4,6-Trifluorophenol (TFP)</h3>
+<p><img alt="TFP" src="plots/TFP.png" />
+<img alt="pKa-TFP" src="plots/pKa-TFP.png" />
+<img alt="shifts-TFP" src="plots/shifts-TFP.png" /></p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>T (K)</th>
+<th>I (M)</th>
+<th>sample</th>
+<th>peak</th>
+<th>pH</th>
+<th>residual (ppb)</th>
+<th>× typical</th>
+<th>pH discrepancy</th>
+<th>other buffers flagged in this sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>298</td>
+<td>0.03</td>
+<td>15</td>
+<td>H_TFP</td>
+<td>6.65</td>
+<td>-11.0</td>
+<td>7</td>
+<td>+0.203</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>75</td>
+<td>H_TFP</td>
+<td>7.75</td>
+<td>-11.5</td>
+<td>7</td>
+<td>+0.147</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>310</td>
+<td>0.33</td>
+<td>80</td>
+<td>H_TFP</td>
+<td>6.48</td>
+<td>+9.9</td>
+<td>6</td>
+<td>-0.202</td>
+<td>cacodylate, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.03</td>
+<td>16</td>
+<td>H_TFP</td>
+<td>6.65</td>
+<td>+11.6</td>
+<td>7</td>
+<td>-0.153</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>47</td>
+<td>F_TFP_ortho</td>
+<td>6.59</td>
+<td>+85.1</td>
+<td>9</td>
+<td>-0.090</td>
+<td>BTP, cacodylate, imidazole, maleate, phosphate</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.18</td>
+<td>48</td>
+<td>H_TFP</td>
+<td>6.57</td>
+<td>+12.7</td>
+<td>8</td>
+<td>-0.180</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>79</td>
+<td>H_TFP</td>
+<td>6.46</td>
+<td>-13.7</td>
+<td>8</td>
+<td>+0.236</td>
+<td>bAla</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>81</td>
+<td>H_TFP</td>
+<td>6.18</td>
+<td>-13.5</td>
+<td>8</td>
+<td>+0.378</td>
+<td>BTP</td>
+</tr>
+<tr>
+<td>2026-cerka-d2o</td>
+<td>323</td>
+<td>0.33</td>
+<td>89</td>
+<td>H_TFP</td>
+<td>5.14</td>
+<td>+10.7</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Lines to exclude these points (only after checking the spectra)</summary>
+
+Add the lines you have checked to the `exclude = [ ... ]` list of that block, with the reason.
+
+
+<pre><code class="language-toml"># data/datasets/2026-cerka-d2o/dataset.toml, block 298 K, 0.03 M
+  { label = &quot;H_TFP&quot;, samples = [15], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 310 K, 0.33 M
+  { label = &quot;H_TFP&quot;, samples = [75, 80], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.03 M
+  { label = &quot;H_TFP&quot;, samples = [16], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.18 M
+  { label = &quot;F_TFP_ortho&quot;, samples = [47], reason = &quot;...&quot; },
+  { label = &quot;H_TFP&quot;, samples = [48], reason = &quot;...&quot; },
+# data/datasets/2026-cerka-d2o/dataset.toml, block 323 K, 0.33 M
+  { label = &quot;H_TFP&quot;, samples = [79, 81, 89], reason = &quot;...&quot; },
+</code></pre>
+
+
+</details>
+
+<h3>Tris (Tris)</h3>
+<p><img alt="Tris" src="plots/Tris.png" />
+<img alt="pKa-Tris" src="plots/pKa-Tris.png" />
+<img alt="shifts-Tris" src="plots/shifts-Tris.png" /></p>
+<p>No possible outliers.</p>
+<p>Curves: points are observed shifts at their fitted pH, possible outliers in red; lines are the fit. pKa and limiting-shift plots: points are each block fitted on its own, lines the joint fit.</p>
+</main>
+</div>
+</body>
+</html>

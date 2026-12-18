@@ -1,0 +1,3212 @@
+{
+ "database_version": "0.1.0",
+ "last_updated": "2026-12-18T13:17:17+00:00",
+ "T0_K": 298.15,
+ "samples": [
+  {
+   "sample_id": "nmrlitmus_D2O",
+   "solvent": "D2O",
+   "authors": [
+    {
+     "name": "Chris Waudby",
+     "email": "c.waudby@ucl.ac.uk",
+     "orcid": "0000-0001-7810-3753",
+     "affiliation": "UCL School of Pharmacy"
+    },
+    {
+     "name": "Valarie Mitala",
+     "email": "valarie.mitala.22@ucl.ac.uk",
+     "affiliation": "UCL School of Pharmacy"
+    }
+   ],
+   "datasets": [
+    {
+     "name": "2025-mitala-d2o",
+     "title": "Mitala & Waudby 2025 - 100% D₂O",
+     "date_measured": "2025-12-28"
+    }
+   ],
+   "reference_temperature_K": 298.15,
+   "reference_ionic_strength_M": 0.0,
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "raw_data_repository": {
+    "url": "https://github.com/waudbylab/NMRLitmus/tree/main/data/datasets"
+   }
+  },
+  {
+   "sample_id": "nmrlitmus_H2O",
+   "solvent": "H2O",
+   "authors": [
+    {
+     "name": "Chris Waudby",
+     "email": "c.waudby@ucl.ac.uk",
+     "orcid": "0000-0001-7810-3753",
+     "affiliation": "UCL School of Pharmacy"
+    },
+    {
+     "name": "Valarie Mitala",
+     "email": "valarie.mitala.22@ucl.ac.uk",
+     "affiliation": "UCL School of Pharmacy"
+    }
+   ],
+   "datasets": [
+    {
+     "name": "2025-mitala-h2o",
+     "title": "Mitala & Waudby 2025 - 10% D₂O",
+     "date_measured": "2025-11-28"
+    }
+   ],
+   "reference_temperature_K": 298.15,
+   "reference_ionic_strength_M": 0.0,
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "raw_data_repository": {
+    "url": "https://github.com/waudbylab/NMRLitmus/tree/main/data/datasets"
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "buffer_id": "acetate_D2O",
+   "buffer_name": "Acetate",
+   "shorthand_name": "acetate",
+   "smiles": "CC(=O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      4.982411,
+      0.003956
+     ],
+     "dH_kJ_mol": [
+      2.15229,
+      0.273163
+     ],
+     "dCp_kJ_mol_K": [
+      -0.057765,
+      0.033885
+     ],
+     "b_per_M": [
+      0.01522,
+      0.016078
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_acetate",
+      "description": "CH3",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         2.081162,
+         0.00019
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000231,
+         8e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.010685,
+         0.000882
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         1.901315,
+         8.3e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000264,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.004861,
+         0.000372
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "ADA_D2O",
+   "buffer_name": "ADA (N-(2-Acetamido)iminodiacetic acid)",
+   "shorthand_name": "ADA",
+   "smiles": "NC(=O)CN(CC(=O)O)CC(=O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 0,
+   "notes": "Rough pKa values to be checked. The first carboxyl group (pKa below 2) is not included. Which CH2 signal is which has not been assigned.",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      3.029579,
+      0.012716
+     ],
+     "dH_kJ_mol": [
+      -4.013319,
+      0.750901
+     ],
+     "dCp_kJ_mol_K": [
+      -0.681965,
+      0.086352
+     ],
+     "b_per_M": [
+      0.03443,
+      0.047937
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      7.191749,
+      0.002375
+     ],
+     "dH_kJ_mol": [
+      14.42088,
+      0.154908
+     ],
+     "dCp_kJ_mol_K": [
+      -0.091629,
+      0.019513
+     ],
+     "b_per_M": [
+      -0.14043,
+      0.009363
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_ADA_1",
+      "description": "CH2, unassigned (larger titration shift)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         4.159137,
+         0.000382
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001273,
+         1.9e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.024618,
+         0.001585
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         4.148979,
+         0.000132
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000587,
+         6e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.014555,
+         0.000625
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.323803,
+         0.000112
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000108,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.028532,
+         0.000497
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_ADA_2",
+      "description": "CH2, unassigned (smaller titration shift)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.921626,
+         0.001363
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001166,
+         4.2e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.003994,
+         0.003639
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.843887,
+         0.000138
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000581,
+         6e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.005904,
+         0.00066
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.270943,
+         0.000105
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000254,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.050846,
+         0.000469
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "cacodylate_D2O",
+   "buffer_name": "Cacodylate",
+   "shorthand_name": "cacodylate",
+   "smiles": "C[As](C)(=O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      2.664917,
+      0.026108
+     ],
+     "dH_kJ_mol": [
+      -4.330071,
+      1.66972
+     ],
+     "dCp_kJ_mol_K": [
+      0.025319,
+      0.145839
+     ],
+     "b_per_M": [
+      -0.516177,
+      0.103864
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 0,
+     "pKa": [
+      6.453703,
+      0.002608
+     ],
+     "dH_kJ_mol": [
+      -0.846813,
+      0.169473
+     ],
+     "dCp_kJ_mol_K": [
+      -0.016161,
+      0.021451
+     ],
+     "b_per_M": [
+      0.086577,
+      0.010287
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_cacodylate",
+      "description": "CH3",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         2.012735,
+         0.001147
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -7.1e-05,
+         4.2e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.070327,
+         0.004885
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         1.979053,
+         0.000173
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.00017,
+         7e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.024764,
+         0.000797
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         1.587973,
+         0.0001
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000151,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.011363,
+         0.000455
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "DFHBA_D2O",
+   "buffer_name": "2,6-Difluoro-4-hydroxybenzoate",
+   "shorthand_name": "DFHBA",
+   "smiles": "OC(=O)c1c(F)cc(O)cc1F",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      3.249457,
+      0.012764
+     ],
+     "dH_kJ_mol": [
+      -5.446885,
+      0.867065
+     ],
+     "dCp_kJ_mol_K": [
+      -0.319647,
+      0.095778
+     ],
+     "b_per_M": [
+      -0.08266,
+      0.061476
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      8.603544,
+      0.011836
+     ],
+     "dH_kJ_mol": [
+      17.454526,
+      0.819214
+     ],
+     "dCp_kJ_mol_K": [
+      -0.052637,
+      0.094704
+     ],
+     "b_per_M": [
+      0.012129,
+      0.056358
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "19F": [
+     {
+      "resonance_id": "F_DFHBA",
+      "description": "F2/F6 aromatic fluorines",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -111.045606,
+         0.039353
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.007735,
+         0.001365
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.436358,
+         0.149408
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         -114.307572,
+         0.005995
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.002904,
+         0.000265
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.027924,
+         0.032033
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         -116.281219,
+         0.009367
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001251,
+         0.000413
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.008988,
+         0.048468
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "formate_D2O",
+   "buffer_name": "Formate",
+   "shorthand_name": "formate",
+   "smiles": "OC=O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      3.947679,
+      0.005336
+     ],
+     "dH_kJ_mol": [
+      2.609976,
+      0.362594
+     ],
+     "dCp_kJ_mol_K": [
+      -0.449436,
+      0.04328
+     ],
+     "b_per_M": [
+      -0.017587,
+      0.021622
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_formate",
+      "description": "HCOO",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         8.232688,
+         0.000508
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000476,
+         1.6e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.034966,
+         0.001764
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         8.442059,
+         7.6e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000206,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.003056,
+         0.000341
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "glycine_D2O",
+   "buffer_name": "Glycine",
+   "shorthand_name": "glycine",
+   "smiles": "NCC(=O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      2.877306,
+      0.010158
+     ],
+     "dH_kJ_mol": [
+      1.679607,
+      0.5397
+     ],
+     "dCp_kJ_mol_K": [
+      -0.439943,
+      0.056162
+     ],
+     "b_per_M": [
+      -0.251349,
+      0.033885
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 0,
+     "pKa": [
+      10.028826,
+      0.00562
+     ],
+     "dH_kJ_mol": [
+      46.807124,
+      0.350373
+     ],
+     "dCp_kJ_mol_K": [
+      -0.088086,
+      0.036929
+     ],
+     "b_per_M": [
+      0.184157,
+      0.020802
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_glycine",
+      "description": "CH2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.687725,
+         0.002551
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000641,
+         7.2e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.094507,
+         0.007257
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.54248,
+         8.8e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000112,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.020649,
+         0.0004
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.160424,
+         0.002721
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000308,
+         7.8e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.032765,
+         0.008664
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "HEPES_D2O",
+   "buffer_name": "HEPES",
+   "shorthand_name": "HEPES",
+   "smiles": "OCCN1CCN(CCS(=O)(=O)O)CC1",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 1,
+   "notes": "Resonance labels follow the order Ha-Hd of the 2025 dataset; which CH2 group each is has not been checked.",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      3.265527,
+      0.006018
+     ],
+     "dH_kJ_mol": [
+      10.160828,
+      0.365462
+     ],
+     "dCp_kJ_mol_K": [
+      -0.072465,
+      0.040849
+     ],
+     "b_per_M": [
+      0.30468,
+      0.022096
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 0,
+     "pKa": [
+      7.81544,
+      0.002455
+     ],
+     "dH_kJ_mol": [
+      22.59637,
+      0.160966
+     ],
+     "dCp_kJ_mol_K": [
+      0.009041,
+      0.020203
+     ],
+     "b_per_M": [
+      0.375245,
+      0.009712
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_HEPES_1",
+      "description": "Ha",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.947937,
+         0.000436
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -2.7e-05,
+         1.4e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.044952,
+         0.001483
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.899356,
+         0.000103
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000177,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.027227,
+         0.000469
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.718704,
+         0.00012
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000211,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.002921,
+         0.000546
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_2",
+      "description": "Hb",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.435006,
+         0.001352
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000231,
+         3.4e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.057393,
+         0.003461
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.246684,
+         0.000127
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000963,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.051915,
+         0.000578
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.565401,
+         0.00016
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -3.6e-05,
+         7e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.005352,
+         0.000739
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_3",
+      "description": "Hc",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.541457,
+         0.003824
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.002344,
+         8.9e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.283613,
+         0.009512
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         2.99897,
+         0.000124
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000689,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.016987,
+         0.00056
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.802247,
+         0.000121
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000113,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.001385,
+         0.000553
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_4",
+      "description": "Hd",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.359138,
+         0.001408
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001085,
+         3.4e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.099682,
+         0.003686
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.164996,
+         0.000109
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000249,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.010532,
+         0.000497
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.106036,
+         0.000117
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000467,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.010684,
+         0.000536
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "imidazole_D2O",
+   "buffer_name": "Imidazole",
+   "shorthand_name": "imidazole",
+   "smiles": "c1c[nH]cn1",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 2,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      7.1734,
+      0.002372
+     ],
+     "dH_kJ_mol": [
+      39.17168,
+      0.155574
+     ],
+     "dCp_kJ_mol_K": [
+      -0.060687,
+      0.019555
+     ],
+     "b_per_M": [
+      0.14583,
+      0.009368
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_imidazole_H2",
+      "description": "H2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         8.685626,
+         0.000102
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000274,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.041371,
+         0.000471
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         7.757956,
+         0.000129
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000314,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.015907,
+         0.000588
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_imidazole_H4H5",
+      "description": "H4/H5",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         7.471559,
+         9.3e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000418,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.027422,
+         0.000427
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         7.119732,
+         0.000107
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000532,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.008529,
+         0.000488
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "maleate_D2O",
+   "buffer_name": "Maleate",
+   "shorthand_name": "maleate",
+   "smiles": "OC(=O)/C=C\\C(=O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      2.908561,
+      0.030792
+     ],
+     "dH_kJ_mol": [
+      -4.500023,
+      2.291105
+     ],
+     "dCp_kJ_mol_K": [
+      0.545999,
+      0.186739
+     ],
+     "b_per_M": [
+      -0.028694,
+      0.150858
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: dCp"
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      6.348369,
+      0.002748
+     ],
+     "dH_kJ_mol": [
+      -1.97545,
+      0.181023
+     ],
+     "dCp_kJ_mol_K": [
+      -0.080835,
+      0.022677
+     ],
+     "b_per_M": [
+      -0.261476,
+      0.010947
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_maleate",
+      "description": "CH=CH",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         6.347073,
+         0.000869
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000109,
+         3.1e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.005869,
+         0.003028
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         6.318114,
+         0.000205
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000277,
+         9e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.012287,
+         0.00103
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         5.975394,
+         9.6e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000294,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.029891,
+         0.000427
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "phosphate_D2O",
+   "buffer_name": "Phosphate",
+   "shorthand_name": "phosphate",
+   "smiles": "OP(=O)(O)O",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 4,
+   "protonated_charge": 0,
+   "notes": "pKa 2 is the anchor (see data/anchors). pKa 1 and 3 lie at or beyond the ends of the titration range, where the 31P shift sees only the edges of their transitions, so all their terms are held near literature values by tight priors. Freed, they can drift into the pKa 2 transition and detach the pH scale from the anchor.",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      2.151663,
+      0.049857
+     ],
+     "dH_kJ_mol": [
+      -8.001456,
+      2.990465
+     ],
+     "dCp_kJ_mol_K": [
+      -0.000566,
+      0.099974
+     ],
+     "b_per_M": [
+      -0.000458,
+      0.099887
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0, dH, dCp, b"
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      7.438148,
+      0.0
+     ],
+     "anchor": {
+      "source": "Gary et al. (1964); Partanen and Covington (2005), Parts 1 and 2; phosphate-specific Huckel model adapted to D2O; pH* = pD - 0.41.",
+      "temperature_K": [
+       283.0,
+       298.0,
+       310.0,
+       320.0,
+       323.0
+      ],
+      "ionic_strength_M": [
+       0.03,
+       0.18,
+       0.33
+      ],
+      "pKa": [
+       [
+        7.22562,
+        7.00785,
+        6.90744
+       ],
+       [
+        7.14945,
+        6.92997,
+        6.83102
+       ],
+       [
+        7.1157,
+        6.89405,
+        6.79544
+       ],
+       [
+        7.10266,
+        6.87748,
+        6.77809
+       ],
+       [
+        7.10117,
+        6.87461,
+        6.77479
+       ]
+      ]
+     }
+    },
+    {
+     "pKa_index": 3,
+     "protonated_charge": -2,
+     "pKa": [
+      12.280326,
+      0.048545
+     ],
+     "dH_kJ_mol": [
+      15.327481,
+      2.832897
+     ],
+     "dCp_kJ_mol_K": [
+      -0.029312,
+      0.09308
+     ],
+     "b_per_M": [
+      -0.064595,
+      0.094351
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0, dH, dCp, b"
+    }
+   ],
+   "chemical_shifts": {
+    "31P": [
+     {
+      "resonance_id": "P_phosphate",
+      "description": "Phosphorus nucleus of phosphate",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         0.090552,
+         0.008295
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.003144,
+         0.000378
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.04773,
+         0.042124
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         0.099081,
+         0.001699
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001885,
+         7.1e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.019834,
+         0.00802
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.699539,
+         0.001995
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.006159,
+         7.8e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.277113,
+         0.008757
+        ]
+       },
+       {
+        "ionisation_state": 3,
+        "shift_ppm": [
+         3.311055,
+         0.102376
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.002806,
+         0.003335
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         1.226909,
+         0.287628
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "piperazine_D2O",
+   "buffer_name": "Piperazine",
+   "shorthand_name": "piperazine",
+   "smiles": "C1CNCCN1",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 3,
+   "protonated_charge": 2,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 2,
+     "pKa": [
+      5.575754,
+      0.002673
+     ],
+     "dH_kJ_mol": [
+      34.426501,
+      0.168332
+     ],
+     "dCp_kJ_mol_K": [
+      0.07514,
+      0.021467
+     ],
+     "b_per_M": [
+      0.388575,
+      0.010443
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 1,
+     "pKa": [
+      9.994128,
+      0.006425
+     ],
+     "dH_kJ_mol": [
+      45.086904,
+      0.414382
+     ],
+     "dCp_kJ_mol_K": [
+      -0.027029,
+      0.038718
+     ],
+     "b_per_M": [
+      0.378237,
+      0.026176
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_piperazine",
+      "description": "CH2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.5831,
+         0.000151
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000271,
+         6e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.058891,
+         0.000673
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.110046,
+         0.000135
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         7.3e-05,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.00719,
+         0.000609
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.744198,
+         0.003409
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000122,
+         0.000116
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.051865,
+         0.013521
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "TFP_D2O",
+   "buffer_name": "2,4,6-Trifluorophenol",
+   "shorthand_name": "TFP",
+   "smiles": "Oc1c(F)cc(F)cc1F",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      7.452773,
+      0.002929
+     ],
+     "dH_kJ_mol": [
+      14.789715,
+      0.191487
+     ],
+     "dCp_kJ_mol_K": [
+      0.101239,
+      0.024593
+     ],
+     "b_per_M": [
+      -0.020219,
+      0.011561
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "19F": [
+     {
+      "resonance_id": "F_TFP_ortho",
+      "description": "F2/F6 (ortho)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -131.562988,
+         0.002259
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.003504,
+         9.2e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.109427,
+         0.010383
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         -133.796306,
+         0.002682
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.002791,
+         0.000108
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.17481,
+         0.012122
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "F_TFP_para",
+      "description": "F4 (para)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -120.721963,
+         0.009921
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.002288,
+         0.000408
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.15299,
+         0.0454
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         -131.087516,
+         0.01176
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.020241,
+         0.000476
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.128865,
+         0.052835
+        ]
+       }
+      ]
+     }
+    ],
+    "1H": [
+     {
+      "resonance_id": "H_TFP",
+      "description": "H3/H5",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         6.85746,
+         9.6e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.00086,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.019232,
+         0.000441
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         6.680521,
+         0.000117
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000558,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.021992,
+         0.000531
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "Tris_D2O",
+   "buffer_name": "Tris",
+   "shorthand_name": "Tris",
+   "smiles": "NC(CO)(CO)CO",
+   "sample_id": "nmrlitmus_D2O",
+   "ionisation_states": 2,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 1.449,
+     "max": 11.659
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 320.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      8.341952,
+      0.003031
+     ],
+     "dH_kJ_mol": [
+      50.942361,
+      0.206475
+     ],
+     "dCp_kJ_mol_K": [
+      -0.118936,
+      0.025462
+     ],
+     "b_per_M": [
+      0.070959,
+      0.012044
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_Tris",
+      "description": "CH2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.72472,
+         8.6e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000391,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.018386,
+         0.000392
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.499012,
+         0.000186
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000185,
+         8e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.004938,
+         0.000848
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "acetate_H2O",
+   "buffer_name": "Acetate",
+   "shorthand_name": "acetate",
+   "smiles": "CC(=O)O",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      4.795747,
+      0.002747
+     ],
+     "dH_kJ_mol": [
+      1.597184,
+      0.240279
+     ],
+     "b_per_M": [
+      0.430194,
+      0.012179
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_acetate",
+      "description": "CH3",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         2.080477,
+         0.000431
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000369,
+         1.6e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.00664,
+         0.001295
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         1.904996,
+         5.6e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000253,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.004329,
+         0.000252
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "cacodylate_H2O",
+   "buffer_name": "Cacodylate",
+   "shorthand_name": "cacodylate",
+   "smiles": "C[As](C)(=O)O",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 3,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      2.025554,
+      0.323357
+     ],
+     "dH_kJ_mol": [
+      10.481803,
+      4.965353
+     ],
+     "b_per_M": [
+      0.500425,
+      0.153367
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0"
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 0,
+     "pKa": [
+      6.275359,
+      0.001529
+     ],
+     "dH_kJ_mol": [
+      -1.844647,
+      0.130305
+     ],
+     "b_per_M": [
+      0.494459,
+      0.006887
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_cacodylate",
+      "description": "CH3",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         2.068681,
+         0.063118
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.003854,
+         0.002944
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.094267,
+         0.064406
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         1.980339,
+         0.000125
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.00018,
+         6e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.018827,
+         0.000569
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         1.599278,
+         7e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000133,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.012051,
+         0.000317
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "formate_H2O",
+   "buffer_name": "Formate",
+   "shorthand_name": "formate",
+   "smiles": "OC=O",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      3.830791,
+      0.009756
+     ],
+     "dH_kJ_mol": [
+      6.170005,
+      0.558645
+     ],
+     "b_per_M": [
+      0.447033,
+      0.027392
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_formate",
+      "description": "HCOO",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         8.251442,
+         0.003861
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000857,
+         9.2e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.052239,
+         0.007624
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         8.441081,
+         5.1e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.00019,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.003679,
+         0.00023
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "HEPES_H2O",
+   "buffer_name": "HEPES",
+   "shorthand_name": "HEPES",
+   "smiles": "OCCN1CCN(CCS(=O)(=O)O)CC1",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 3,
+   "protonated_charge": 1,
+   "notes": "Resonance labels follow the order Ha-Hd of the 2025 dataset; which CH2 group each is has not been checked.",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      3.182051,
+      0.029397
+     ],
+     "dH_kJ_mol": [
+      19.086533,
+      0.778466
+     ],
+     "b_per_M": [
+      0.628012,
+      0.028259
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 0,
+     "pKa": [
+      7.557546,
+      0.001413
+     ],
+     "dH_kJ_mol": [
+      20.809533,
+      0.121614
+     ],
+     "b_per_M": [
+      0.868522,
+      0.006394
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_HEPES_1",
+      "description": "Ha",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.942733,
+         0.002574
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000562,
+         6.9e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.041411,
+         0.002793
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.904469,
+         6.8e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000158,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.024927,
+         0.000312
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.726689,
+         0.000116
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000177,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.00234,
+         0.000427
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_2",
+      "description": "Hb",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.380244,
+         0.009078
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.001463,
+         0.000227
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.103287,
+         0.008371
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.243934,
+         8.3e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000888,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.042872,
+         0.000373
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.567968,
+         0.000327
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         1.6e-05,
+         1e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.006671,
+         0.00089
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_3",
+      "description": "Hc",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.42932,
+         0.02881
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.00565,
+         0.000612
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.223026,
+         0.027969
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         2.996251,
+         8e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000657,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.015635,
+         0.000369
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.803118,
+         0.000122
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -8.2e-05,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.001366,
+         0.000437
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_HEPES_4",
+      "description": "Hd",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.324119,
+         0.010565
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.002003,
+         0.000243
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.085711,
+         0.009744
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.165231,
+         7.2e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.00028,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.01025,
+         0.000329
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         3.108344,
+         8.5e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000447,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.009487,
+         0.000383
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "imidazole_H2O",
+   "buffer_name": "Imidazole",
+   "shorthand_name": "imidazole",
+   "smiles": "c1c[nH]cn1",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 2,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      6.999113,
+      0.001361
+     ],
+     "dH_kJ_mol": [
+      37.381166,
+      0.117187
+     ],
+     "b_per_M": [
+      0.658474,
+      0.006182
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_imidazole_H2",
+      "description": "H2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         8.6712,
+         7.3e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000282,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.033699,
+         0.000333
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         7.76309,
+         0.000185
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000353,
+         6e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.01535,
+         0.000577
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "H_imidazole_H4H5",
+      "description": "H4/H5",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         7.468276,
+         6.3e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000394,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.024487,
+         0.00029
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         7.12466,
+         9.7e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000529,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.012559,
+         0.000379
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "maleate_H2O",
+   "buffer_name": "Maleate",
+   "shorthand_name": "maleate",
+   "smiles": "OC(=O)/C=C\\C(=O)O",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 3,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      2.099535,
+      0.371451
+     ],
+     "dH_kJ_mol": [
+      44.229978,
+      10.260176
+     ],
+     "b_per_M": [
+      0.170953,
+      0.335344
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0"
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      6.307925,
+      0.001577
+     ],
+     "dH_kJ_mol": [
+      -2.955957,
+      0.137063
+     ],
+     "b_per_M": [
+      0.10822,
+      0.007229
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_maleate",
+      "description": "CH=CH",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         6.395559,
+         0.05258
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.003839,
+         0.002997
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.014659,
+         0.023883
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         6.329835,
+         0.000133
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000211,
+         8e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.011752,
+         0.000715
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         5.981939,
+         6.8e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.000279,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.027126,
+         0.000302
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "phosphate_H2O",
+   "buffer_name": "Phosphate",
+   "shorthand_name": "phosphate",
+   "smiles": "OP(=O)(O)O",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 4,
+   "protonated_charge": 0,
+   "notes": "pKa 2 is the anchor (see data/anchors). pKa 1 and 3 lie at or beyond the ends of the titration range, where the 31P shift sees only the edges of their transitions, so all their terms are held near literature values by tight priors. Freed, they can drift into the pKa 2 transition and detach the pH scale from the anchor.",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      2.150849,
+      0.04997
+     ],
+     "dH_kJ_mol": [
+      -8.042001,
+      2.997328
+     ],
+     "b_per_M": [
+      0.000113,
+      0.099905
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0, dH, b"
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": -1,
+     "pKa": [
+      7.198226,
+      0.0
+     ],
+     "anchor": {
+      "source": "PLACEHOLDER (computed, not a literature table)",
+      "temperature_K": [
+       283.0,
+       298.0,
+       310.0,
+       323.0
+      ],
+      "ionic_strength_M": [
+       0.03,
+       0.18,
+       0.33
+      ],
+      "pKa": [
+       [
+        7.0409,
+        6.8834,
+        6.8506
+       ],
+       [
+        6.9857,
+        6.8242,
+        6.7905
+       ],
+       [
+        6.9654,
+        6.8003,
+        6.7658
+       ],
+       [
+        6.9635,
+        6.7939,
+        6.7585
+       ]
+      ]
+     }
+    },
+    {
+     "pKa_index": 3,
+     "protonated_charge": -2,
+     "pKa": [
+      12.297584,
+      0.049856
+     ],
+     "dH_kJ_mol": [
+      14.640924,
+      2.682967
+     ],
+     "b_per_M": [
+      0.010802,
+      0.094835
+     ],
+     "poorly_determined": true,
+     "note": "set by prior: pKa0, dH, b"
+    }
+   ],
+   "chemical_shifts": {
+    "31P": [
+     {
+      "resonance_id": "P_phosphate",
+      "description": "Phosphorus nucleus of phosphate",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -0.040191,
+         0.046319
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.004938,
+         0.003044
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.012125,
+         0.306851
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         0.060724,
+         0.001099
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.001788,
+         5.8e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.03171,
+         0.005241
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.557292,
+         0.001286
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.005732,
+         6.1e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.231572,
+         0.005774
+        ]
+       },
+       {
+        "ionisation_state": 3,
+        "shift_ppm": [
+         4.168441,
+         0.280923
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.002023,
+         0.0071
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.096147,
+         0.440745
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "piperazine_H2O",
+   "buffer_name": "Piperazine",
+   "shorthand_name": "piperazine",
+   "smiles": "C1CNCCN1",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 3,
+   "protonated_charge": 2,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 2,
+     "pKa": [
+      5.398474,
+      0.001624
+     ],
+     "dH_kJ_mol": [
+      32.536696,
+      0.133208
+     ],
+     "b_per_M": [
+      0.745489,
+      0.007117
+     ],
+     "poorly_determined": false
+    },
+    {
+     "pKa_index": 2,
+     "protonated_charge": 1,
+     "pKa": [
+      9.521135,
+      0.027241
+     ],
+     "dH_kJ_mol": [
+      44.789516,
+      1.328099
+     ],
+     "b_per_M": [
+      1.118243,
+      0.067638
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_piperazine",
+      "description": "CH2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.575002,
+         0.000177
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000306,
+         7e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.054376,
+         0.000575
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.113883,
+         0.000103
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         5.6e-05,
+         5e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.012451,
+         0.000473
+        ]
+       },
+       {
+        "ionisation_state": 2,
+        "shift_ppm": [
+         2.863804,
+         0.015513
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.001056,
+         0.000481
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.091587,
+         0.038633
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "TFP_H2O",
+   "buffer_name": "2,4,6-Trifluorophenol",
+   "shorthand_name": "TFP",
+   "smiles": "Oc1c(F)cc(F)cc1F",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 2,
+   "protonated_charge": 0,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 0,
+     "pKa": [
+      7.229879,
+      0.001706
+     ],
+     "dH_kJ_mol": [
+      13.681223,
+      0.145579
+     ],
+     "b_per_M": [
+      0.457846,
+      0.007726
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "19F": [
+     {
+      "resonance_id": "F_TFP_ortho",
+      "description": "F2/F6 (ortho)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -131.343921,
+         0.001425
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.003508,
+         7.3e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.079778,
+         0.006616
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         -133.483033,
+         0.001801
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.002095,
+         8.8e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         -0.164772,
+         0.00797
+        ]
+       }
+      ]
+     },
+     {
+      "resonance_id": "F_TFP_para",
+      "description": "F4 (para)",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         -120.615339,
+         0.006452
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.002524,
+         0.000333
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.076417,
+         0.029886
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         -130.740915,
+         0.008166
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         -0.018577,
+         0.000398
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.114512,
+         0.03598
+        ]
+       }
+      ]
+     }
+    ],
+    "1H": [
+     {
+      "resonance_id": "H_TFP",
+      "description": "H3/H5",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         6.860176,
+         6.5e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.00084,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.017809,
+         0.000303
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         6.687181,
+         9e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000561,
+         4e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.021312,
+         0.000383
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "buffer_id": "Tris_H2O",
+   "buffer_name": "Tris",
+   "shorthand_name": "Tris",
+   "smiles": "NC(CO)(CO)CO",
+   "sample_id": "nmrlitmus_H2O",
+   "ionisation_states": 2,
+   "protonated_charge": 1,
+   "notes": "",
+   "measurement_ranges": {
+    "pH": {
+     "min": 2.949,
+     "max": 10.651
+    },
+    "temperature_K": {
+     "min": 283.0,
+     "max": 310.0
+    },
+    "ionic_strength_M": {
+     "min": 0.03,
+     "max": 0.33
+    }
+   },
+   "pKa_parameters": [
+    {
+     "pKa_index": 1,
+     "protonated_charge": 1,
+     "pKa": [
+      8.100368,
+      0.002066
+     ],
+     "dH_kJ_mol": [
+      48.384892,
+      0.166984
+     ],
+     "b_per_M": [
+      0.602456,
+      0.008609
+     ],
+     "poorly_determined": false
+    }
+   ],
+   "chemical_shifts": {
+    "1H": [
+     {
+      "resonance_id": "H_Tris",
+      "description": "CH2",
+      "limiting_shifts": [
+       {
+        "ionisation_state": 0,
+        "shift_ppm": [
+         3.727486,
+         5.8e-05
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.00039,
+         3e-06
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.017157,
+         0.000264
+        ]
+       },
+       {
+        "ionisation_state": 1,
+        "shift_ppm": [
+         3.507337,
+         0.000515
+        ],
+        "temperature_coefficient_ppm_per_K": [
+         0.000243,
+         1.5e-05
+        ],
+        "ionic_strength_coefficient_ppm_per_M": [
+         0.004711,
+         0.001308
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
