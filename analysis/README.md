@@ -87,7 +87,9 @@ the data weigh against the priors. Peaks are judged against their own scatter:
   for each dataset fitted on its own.
 * `<solvent>/comparison/`: those fits side by side: parity plots of every fitted
   parameter of one dataset against the other (pKa0, dH, dCp, b by site; limiting
-  shifts by nucleus; aT and aI), and tables of the pKa parameters, apparent pKa
+  shifts by nucleus; aT and aI), and tables of the pKa parameters and of every
+  limiting shift with its aT and aI (values and uncertainties in separate
+  columns, also as `pKa-parameters.csv` and `limiting-shifts.csv`), apparent pKa
   differences at the conditions every dataset measured, and limiting-shift
   differences per nucleus.
 * `<solvent>/plots/pH-<dataset>.png`: NMR pH against electrode (or nominal) pH.
