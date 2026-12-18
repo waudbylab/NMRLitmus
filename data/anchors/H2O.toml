@@ -1,22 +1,37 @@
-# PLACEHOLDER: computed (by analysis/tools/synthetic.py) from phosphate pKa 2 =
-# 7.198 at 25 C and I = 0, dH 3.6 kJ/mol, dCp -0.23 kJ/mol/K, Davies with z = -1.
-# Replace with a literature table before the H2O calibration is used.
+# PROVISIONAL phosphate apparent pKa anchor table
+
+# Based on Partanen & Covington (2005), Parts 1 and 2.
+# Calculated using data/anchors/H2O-calculation.jl.
+
+# Assumptions:
+# - Ionic strength is approximated as NaCl concentration.
+# - Molarity (mol/L) is approximated as molality (mol/kg).
+# - Other buffer-ion contributions are neglected.
+# - Values require confirmation of sample composition.
+
+# Literature validation:
+# At 25 C and I = 0.20 mol/kg:
+# 10^8 Km2 = 22.79 (calculated), 22.80 (published).
+
+# Maximum estimated pKa change from the provisional
+# molarity-to-molality conversion: 0.0034.
+
 buffer = "phosphate"
 site = 2
-source = "PLACEHOLDER (computed, not a literature table)"
+source = "Partanen & Covington (2005), J. Chem. Eng. Data, Parts 1 and 2; provisional NaCl approximation"
 
 rows = [
-  # T (K), I (M), pKa
-  [283, 0.03, 7.0409],
-  [298, 0.03, 6.9857],
-  [310, 0.03, 6.9654],
-  [323, 0.03, 6.9635],
-  [283, 0.18, 6.8834],
-  [298, 0.18, 6.8242],
-  [310, 0.18, 6.8003],
-  [323, 0.18, 6.7939],
-  [283, 0.33, 6.8506],
-  [298, 0.33, 6.7905],
-  [310, 0.33, 6.7658],
-  [323, 0.33, 6.7585],
+  [283, 0.03, 7.0389],
+  [298, 0.03, 6.9812],
+  [310, 0.03, 6.9572],
+  [323, 0.03, 6.9535],
+  [283, 0.18, 6.8265],
+  [298, 0.18, 6.7682],
+  [310, 0.18, 6.7421],
+  [323, 0.18, 6.7347],
+  [283, 0.33, 6.7285],
+  [298, 0.33, 6.6723],
+  [310, 0.33, 6.6469],
+  [323, 0.33, 6.6389],
 ]
+
