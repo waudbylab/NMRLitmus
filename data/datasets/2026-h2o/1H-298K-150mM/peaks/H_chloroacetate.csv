@@ -1,0 +1,71 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\21\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\141\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\261\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\381\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\501\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\621\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\741\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\861\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\51\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\171\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\291\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\411\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\531\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\651\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\771\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\891\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\81\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\201\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\321\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\441\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\561\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\681\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\801\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\921\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\111\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\231\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\351\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\471\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\591\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\711\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\831\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\951\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Referenced to DSS, placed at 0.0 ppm
+source,label,line,plane,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\sharo\Downloads\sharon_h2o_261016\21\fid,H-chloroacetate-1,1,1,3.9699249693696195,447352.4273420181,95.42681952166721,3.9699249693696195,4.045607144792005
+C:\Users\sharo\Downloads\sharon_h2o_261016\141\fid,H-chloroacetate-1,1,2,3.9698679145965428,457299.2556853768,95.77995952852186,3.9698679145965428,4.045618229126804
+C:\Users\sharo\Downloads\sharon_h2o_261016\261\fid,H-chloroacetate-1,1,3,3.9704336409559664,433171.9580662444,102.02588735650556,3.9704336409559664,4.045645132269268
+C:\Users\sharo\Downloads\sharon_h2o_261016\381\fid,H-chloroacetate-1,1,4,3.97040166497035,416321.1448746677,89.82182476990023,3.97040166497035,4.045598888233909
+C:\Users\sharo\Downloads\sharon_h2o_261016\501\fid,H-chloroacetate-1,1,5,3.9711466654379657,426386.61217991577,99.30081835316321,3.9711466654379657,4.045747011901638
+C:\Users\sharo\Downloads\sharon_h2o_261016\621\fid,H-chloroacetate-1,1,6,3.97054988335762,429276.34832265554,106.84041394271887,3.97054988335762,4.045684098604986
+C:\Users\sharo\Downloads\sharon_h2o_261016\741\fid,H-chloroacetate-1,1,7,3.9704017423374798,440738.31511799584,117.70113017067573,3.9704017423374798,4.045612019713943
+C:\Users\sharo\Downloads\sharon_h2o_261016\861\fid,H-chloroacetate-1,1,8,3.9705886867618645,444241.7072521206,118.73875793793444,3.9705886867618645,4.045596922974717
+C:\Users\sharo\Downloads\sharon_h2o_261016\51\fid,H-chloroacetate-1,1,9,3.970478541084812,449271.3284429012,106.90664962650143,3.970478541084812,4.045684328265754
+C:\Users\sharo\Downloads\sharon_h2o_261016\171\fid,H-chloroacetate-1,1,10,3.970701718689322,428615.09621713596,107.4878338314574,3.970701718689322,4.045701653184907
+C:\Users\sharo\Downloads\sharon_h2o_261016\291\fid,H-chloroacetate-1,1,11,3.970592503808747,478418.1148502764,110.88799998849511,3.970592503808747,4.045657540739358
+C:\Users\sharo\Downloads\sharon_h2o_261016\411\fid,H-chloroacetate-1,1,12,3.9705070049915103,427917.1186740015,91.74707320952223,3.9705070049915103,4.045589638214618
+C:\Users\sharo\Downloads\sharon_h2o_261016\531\fid,H-chloroacetate-1,1,13,3.9708904555343763,455475.60497291724,95.52119664742008,3.9708904555343763,4.045724204034567
+C:\Users\sharo\Downloads\sharon_h2o_261016\651\fid,H-chloroacetate-1,1,14,3.971114884215776,422216.84090426716,104.95347583278054,3.971114884215776,4.045671123105846
+C:\Users\sharo\Downloads\sharon_h2o_261016\771\fid,H-chloroacetate-1,1,15,3.9714479441878856,414740.43468028447,89.16880549934962,3.9714479441878856,4.045742899543497
+C:\Users\sharo\Downloads\sharon_h2o_261016\891\fid,H-chloroacetate-1,1,16,3.9705566116148368,410750.5721047067,89.08201954962597,3.9705566116148368,4.045710512304749
+C:\Users\sharo\Downloads\sharon_h2o_261016\81\fid,H-chloroacetate-1,1,17,3.9713972476114745,433128.0179335527,111.51908745352337,3.9713972476114745,4.045782973804345
+C:\Users\sharo\Downloads\sharon_h2o_261016\201\fid,H-chloroacetate-1,1,18,3.97666253715708,409183.26357559726,76.51438799946534,3.97666253715708,4.046488308548897
+C:\Users\sharo\Downloads\sharon_h2o_261016\321\fid,H-chloroacetate-1,1,19,3.972156750605669,489771.8387374133,107.98414941045758,3.972156750605669,4.045981197670174
+C:\Users\sharo\Downloads\sharon_h2o_261016\441\fid,H-chloroacetate-1,1,20,3.9722490462722875,416753.89972447127,100.50599127456017,3.9722490462722875,4.046215179270161
+C:\Users\sharo\Downloads\sharon_h2o_261016\561\fid,H-chloroacetate-1,1,21,3.972159806860992,424599.2408651666,85.13485995465093,3.972159806860992,4.046364399021673
+C:\Users\sharo\Downloads\sharon_h2o_261016\681\fid,H-chloroacetate-1,1,22,3.9728273474143987,407287.3283006855,93.25238068788138,3.9728273474143987,4.046636778966966
+C:\Users\sharo\Downloads\sharon_h2o_261016\801\fid,H-chloroacetate-1,1,23,3.9737277354114715,467778.2268501813,111.9699716277831,3.9737277354114715,4.047682428140896
+C:\Users\sharo\Downloads\sharon_h2o_261016\921\fid,H-chloroacetate-1,1,24,3.976071581536546,442342.3082054316,85.34209494387264,3.976071581536546,4.050088480981713
+C:\Users\sharo\Downloads\sharon_h2o_261016\111\fid,H-chloroacetate-1,1,25,3.9778152103123348,383206.4333541984,97.87935221836884,3.9778152103123348,4.051801964459479
+C:\Users\sharo\Downloads\sharon_h2o_261016\231\fid,H-chloroacetate-1,1,26,3.9908416902368686,414579.5737958115,93.2341058753139,3.9908416902368686,4.064806243797067
+C:\Users\sharo\Downloads\sharon_h2o_261016\351\fid,H-chloroacetate-1,1,27,4.010703047685968,510052.788333869,115.83343693453945,4.010703047685968,4.086460812399756
+C:\Users\sharo\Downloads\sharon_h2o_261016\471\fid,H-chloroacetate-1,1,28,4.041292992369614,484703.27906852355,106.93233297349296,4.041292992369614,4.114094950847955
+C:\Users\sharo\Downloads\sharon_h2o_261016\591\fid,H-chloroacetate-1,1,29,4.081065180324767,427136.9969321564,97.3511764794757,4.081065180324767,4.151985854791614
+C:\Users\sharo\Downloads\sharon_h2o_261016\711\fid,H-chloroacetate-1,1,30,4.118330057393589,447888.30841274577,110.08103454559753,4.118330057393589,4.193394301986271
+C:\Users\sharo\Downloads\sharon_h2o_261016\831\fid,H-chloroacetate-1,1,31,4.1514493429946695,493009.37110557844,108.64553229888807,4.1514493429946695,4.227620957255072
+C:\Users\sharo\Downloads\sharon_h2o_261016\951\fid,H-chloroacetate-1,1,32,4.163067823233174,523047.0319024191,124.77873341171816,4.163067823233174,4.247648426191602

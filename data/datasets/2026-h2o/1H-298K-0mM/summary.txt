@@ -1,0 +1,111 @@
+NMRAnalysis.jl 0.4.7
+Analysis: peak tracking (1D)
+Title: 1H 1D zgesgp
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\11\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\131\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\251\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\371\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\491\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\611\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\731\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\851\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\41\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\161\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\281\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\401\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\521\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\641\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\761\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\881\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\71\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\191\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\311\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\431\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\551\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\671\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\791\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\911\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\101\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\221\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\341\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\461\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\581\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\701\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\821\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\941\fid
+Number of spectra: 32
+Nucleus: 1H
+Referenced to DSS, placed at 0.0 ppm
+Date: 2026-11-25 17:14
+
+Processing: exponential line broadening 1.0 Hz, zero-filling ×2, solvent suppression auto
+Phases (degrees, p0 at the first point):
+  11\fid                          p0  -169.2  p1     0.2  (auto)
+  131\fid                         p0  -164.4  p1     1.9  (auto)
+  251\fid                         p0  -165.5  p1     7.0  (auto)
+  371\fid                         p0  -171.7  p1     6.8  (auto)
+  491\fid                         p0  -177.0  p1    12.4  (auto)
+  611\fid                         p0   172.6  p1    27.7  (auto)
+  731\fid                         p0  -171.8  p1     5.3  (auto)
+  851\fid                         p0  -160.9  p1    -3.5  (auto)
+  41\fid                          p0  -166.7  p1    -0.8  (auto)
+  161\fid                         p0  -153.0  p1   -17.7  (auto)
+  281\fid                         p0  -162.2  p1    -0.7  (auto)
+  401\fid                         p0  -167.9  p1     2.9  (auto)
+  521\fid                         p0  -173.5  p1    19.8  (auto)
+  641\fid                         p0  -162.4  p1     2.7  (auto)
+  761\fid                         p0  -168.4  p1     9.1  (auto)
+  881\fid                         p0  -173.1  p1     7.6  (auto)
+  71\fid                          p0  -168.9  p1    12.1  (auto)
+  191\fid                         p0  -163.6  p1   -11.4  (auto)
+  311\fid                         p0  -163.7  p1    -6.9  (auto)
+  431\fid                         p0  -167.0  p1     7.8  (auto)
+  551\fid                         p0  -156.3  p1    -5.0  (auto)
+  671\fid                         p0  -178.5  p1    20.4  (auto)
+  791\fid                         p0  -171.2  p1     6.2  (auto)
+  911\fid                         p0  -172.9  p1     5.1  (auto)
+  101\fid                         p0  -175.2  p1    14.2  (auto)
+  221\fid                         p0  -141.6  p1   -13.2  (auto)
+  341\fid                         p0  -169.6  p1     9.2  (auto)
+  461\fid                         p0  -171.0  p1     9.0  (auto)
+  581\fid                         p0  -176.0  p1    10.5  (auto)
+  701\fid                         p0  -177.2  p1    22.0  (auto)
+  821\fid                         p0  -164.2  p1    -0.4  (auto)
+  941\fid                         p0  -170.1  p1     7.9  (auto)
+
+Referenced to DSS, placed at 0.0 ppm: available in every spectrum
+
+Multiplets (centres as measured, ppm):
+  DSS              1 line   32 of 32 spectra   -0.0871 to -0.0824
+  H-caco-1         1 line   32 of 32 spectra   1.5163 to 2.0541
+  H-acetate-1      1 line   32 of 32 spectra   1.8212 to 1.9981
+  H-BTP-1          1 line   32 of 32 spectra   1.5631 to 2.1091
+  H-metimid-1      1 line   32 of 32 spectra   2.2637 to 2.5185
+  H-succinate-1    1 line   32 of 32 spectra   2.3064 to 2.5821
+  H-bAla-1         1 line   32 of 32 spectra   2.3718 to 2.7099
+  H-BTP-2          1 line   32 of 32 spectra   2.5804 to 3.191
+  H-piperazine-1   1 line   32 of 32 spectra   2.7905 to 3.4929
+  H-bAla-2         1 line   31 of 32 spectra   2.9362 to 3.1858
+  H-cyanoacetate-1 1 line   32 of 32 spectra   3.3726 to 3.6262
+  H-gly-1          1 line   29 of 32 spectra   3.2254 to 3.7337
+  H-tris-1         1 line   32 of 32 spectra   3.4255 to 3.6449
+  H-BTP-3          1 line   32 of 32 spectra   3.4926 to 3.6966
+  H-chloroacetate-1 1 line   32 of 32 spectra   3.9599 to 4.161
+  H-malate-1       1 line   32 of 32 spectra   5.8987 to 6.302
+  H-DFHBA-1        1 line   32 of 32 spectra   6.0186 to 6.4931
+  H-TFP-1          1 line   32 of 32 spectra   6.6045 to 6.7784
+  H-metimid-2      1 line   32 of 32 spectra   6.8784 to 7.1861
+  H-imid-1         1 line   32 of 32 spectra   7.0412 to 7.386
+  H-imid-2         1 line   32 of 32 spectra   7.6794 to 8.5882
+  H-formate-1      1 line   32 of 32 spectra   8.1425 to 8.3586
+
+Reproduce:
+    peaktrack1d([11, 131, 251, 371, 491, 611, 731, 851, 41, 161, 281, 401, 521, 641, 761, 881, 71, 191, 311, 431, 551, 671, 791, 911, 101, 221, 341, 461, 581, 701, 821, 941];
+                process=true,
+                zerofill=2,
+                solvent=:auto,
+                reference="reference",
+                refshift=0.0,
+                lb=1.0,
+                phase="C:\\Users\\sharo\\Downloads\\sharon_h2o_261016\\298K-0.0mM-1H\\processing.csv",
+                peaklist="C:\\Users\\sharo\\Downloads\\sharon_h2o_261016\\298K-0.0mM-1H\\peaklist.csv")

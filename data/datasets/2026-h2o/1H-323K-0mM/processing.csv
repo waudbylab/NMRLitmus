@@ -1,0 +1,71 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3011\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3131\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3251\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3371\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3491\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3611\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3731\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3851\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3041\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3161\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3281\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3401\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3521\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3641\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3761\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3881\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3071\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3191\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3311\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3431\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3551\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3671\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3791\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3911\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3101\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3221\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3341\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3461\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3581\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3701\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3821\fid
+# Source: C:\Users\sharo\Downloads\sharon_h2o_261016\3941\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Referenced to DSS, placed at 0.0 ppm
+source,phasing,p0 (deg),p1 (deg),lb (Hz),zerofill,solvent
+C:\Users\sharo\Downloads\sharon_h2o_261016\3011\fid,auto,-164.8909298633314,-2.840361373522676,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3131\fid,auto,-164.90428793291903,4.188468070303783,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3251\fid,auto,175.48940274684412,34.88159399782931,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3371\fid,auto,-167.13352701244204,-0.24383586196637547,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3491\fid,auto,-172.550913448241,2.985496552077914,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3611\fid,auto,-175.60501664787242,19.880517198778826,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3731\fid,auto,-157.30726770900577,-20.325418674158776,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3851\fid,auto,-157.97647609136237,-9.973586730554018,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3041\fid,auto,-174.39161928594274,7.586023375190876,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3161\fid,auto,-160.9933422620573,4.720822279051734,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3281\fid,auto,-169.17648886561605,9.620253847323678,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3401\fid,auto,-177.19484613488444,20.603379255309846,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3521\fid,auto,177.55476526822648,28.59690072362088,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3641\fid,auto,-165.51120560610767,-0.423455313518061,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3761\fid,auto,-162.70448147929636,-4.106619189317788,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3881\fid,auto,176.71532153696398,26.793114178015788,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3071\fid,auto,-174.79256412971006,5.049780803223942,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3191\fid,auto,-169.97476877958647,11.79807755792131,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3311\fid,auto,-178.93085463169044,18.053893446781245,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3431\fid,auto,-152.95422096217476,-19.821434599413102,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3551\fid,auto,-158.28244975820098,-9.175738891487054,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3671\fid,auto,-162.55418987690436,-12.651440276994638,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3791\fid,auto,-176.63695961550766,20.57573394589329,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3911\fid,auto,-178.55124987632877,19.12550815741315,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3101\fid,auto,-167.17180952530313,-7.961523696842345,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3221\fid,auto,-151.76813185305386,-25.38622075797554,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3341\fid,auto,-176.68006949589216,18.841087062938513,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3461\fid,auto,-169.6238833399021,-5.561281869632599,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3581\fid,auto,-169.67993710294908,7.363408504796074,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3701\fid,auto,-176.67979419313042,27.55295575013162,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3821\fid,auto,-168.73586805953306,6.827617607854252,1.0,2,auto
+C:\Users\sharo\Downloads\sharon_h2o_261016\3941\fid,auto,-163.32925975398663,4.557186870112041,1.0,2,auto

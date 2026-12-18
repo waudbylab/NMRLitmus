@@ -1,0 +1,90 @@
+NMRAnalysis.jl 0.4.7
+Analysis: peak tracking (1D)
+Title: 31P 1D
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\12\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\132\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\252\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\372\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\492\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\612\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\732\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\852\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\42\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\162\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\282\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\402\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\522\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\642\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\762\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\882\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\72\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\192\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\312\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\432\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\552\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\672\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\792\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\912\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\102\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\222\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\342\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\462\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\582\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\702\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\822\fid
+Source: C:\Users\sharo\Downloads\sharon_h2o_261016\942\fid
+Number of spectra: 32
+Nucleus: 31P
+Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742)
+Date: 2026-11-19 16:19
+
+Processing: exponential line broadening 1.0 Hz, zero-filling ×2, solvent suppression auto
+Phases (degrees, p0 at the first point):
+  12\fid                          p0  -161.9  p1    -0.0  (auto)
+  132\fid                         p0  -157.8  p1    -0.0  (auto)
+  252\fid                         p0  -152.5  p1    -0.0  (auto)
+  372\fid                         p0  -132.0  p1    -0.5  (auto)
+  492\fid                         p0  -149.2  p1    -0.0  (auto)
+  612\fid                         p0  -147.3  p1    -0.0  (auto)
+  732\fid                         p0  -146.7  p1    -0.0  (auto)
+  852\fid                         p0  -140.1  p1    -0.0  (auto)
+  42\fid                          p0  -165.9  p1    -0.0  (auto)
+  162\fid                         p0  -160.3  p1    -0.0  (auto)
+  282\fid                         p0  -155.6  p1    -0.0  (neighbours)
+  402\fid                         p0  -151.0  p1    -0.0  (auto)
+  522\fid                         p0  -153.5  p1    -0.0  (auto)
+  642\fid                         p0  -157.0  p1    -0.0  (auto)
+  762\fid                         p0  -146.5  p1    -0.0  (auto)
+  882\fid                         p0  -148.1  p1    -0.0  (auto)
+  72\fid                          p0  -164.2  p1    -0.0  (auto)
+  192\fid                         p0  -166.7  p1    -0.0  (auto)
+  312\fid                         p0  -161.1  p1    -0.0  (auto)
+  432\fid                         p0  -160.9  p1    -0.0  (auto)
+  552\fid                         p0  -153.5  p1    -0.0  (auto)
+  672\fid                         p0  -150.9  p1    -0.0  (auto)
+  792\fid                         p0  -155.8  p1    -0.0  (auto)
+  912\fid                         p0  -155.5  p1    -0.0  (auto)
+  102\fid                         p0  -168.3  p1     0.0  (auto)
+  222\fid                         p0  -160.4  p1    -0.0  (auto)
+  342\fid                         p0  -163.3  p1    -0.0  (auto)
+  462\fid                         p0  -161.0  p1    -0.0  (auto)
+  582\fid                         p0  -161.3  p1    -0.0  (auto)
+  702\fid                         p0  -153.5  p1    -0.0  (auto)
+  822\fid                         p0  -157.9  p1    -0.0  (auto)
+  942\fid                         p0  -154.1  p1    -0.0  (auto)
+
+Referenced indirectly to DSS in a 1H analysis of the same samples, on the IUPAC unified scale (Xi = 0.40480742): available in every spectrum
+
+Multiplets (centres as measured, ppm):
+  P-phosphate-1    1 line   32 of 32 spectra   -0.1235 to 2.4898
+
+Reproduce:
+    peaktrack1d([12, 132, 252, 372, 492, 612, 732, 852, 42, 162, 282, 402, 522, 642, 762, 882, 72, 192, 312, 432, 552, 672, 792, 912, 102, 222, 342, 462, 582, 702, 822, 942];
+                process=true,
+                zerofill=2,
+                solvent=:auto,
+                refshift=0.0,
+                lb=1.0,
+                phase="C:\\Users\\sharo\\Downloads\\sharon_h2o_261016\\298K- 0.0mM -31P\\processing.csv",
+                peaklist="C:\\Users\\sharo\\Downloads\\sharon_h2o_261016\\298K- 0.0mM -31P\\peaklist.csv")
+adding reference= the 1H analysis, to reference indirectly again.
