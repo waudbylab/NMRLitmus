@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\11\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\131\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\251\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\371\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\491\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\611\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\731\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\851\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\41\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\161\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\281\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\401\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\521\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\641\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\761\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\881\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\71\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\191\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\311\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\431\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\551\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\671\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\791\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\911\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\101\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\221\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\341\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\461\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\581\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\701\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\821\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\941\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Coordinates: Nominal pH
+# Referenced to reference, placed at 0.0 ppm
+source,label,line,plane,Nominal pH,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\11\fid,btp 2,1,1,11.5,2.6058767854954206,416614.3212375845,123.26606357363717,2.6058767854954206,2.6739355941734777
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\131\fid,btp 2,1,2,11.0,2.6237656899001163,516796.4427796494,149.18346964087885,2.6237656899001163,2.691938579133628
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\251\fid,btp 2,1,3,10.5,2.691403576299615,374083.4968550195,95.75789376197872,2.691403576299615,2.7594966762227227
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\371\fid,btp 2,1,4,10.2,2.7274160156707716,450053.15214820654,129.01153837778136,2.7274160156707716,2.795481470813907
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\491\fid,btp 2,1,5,9.9,2.784579293971328,455570.6908170196,111.81601652674094,2.784579293971328,2.8525226749259125
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\611\fid,btp 2,1,6,9.6,2.8461576409474287,366346.1350408185,87.17029298349779,2.8461576409474287,2.913645021585456
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\731\fid,btp 2,1,7,9.3,2.895979975444348,300197.2191638059,82.0975687450664,2.895979975444348,2.963471488991914
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\851\fid,btp 2,1,8,9.0,2.915654044384326,465404.1210350953,122.69145689692748,2.915654044384326,2.983207826401094
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\41\fid,btp 2,1,9,8.7,2.9256337580427068,586307.5985426669,153.3171849105032,2.9256337580427068,2.993660768741382
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\161\fid,btp 2,1,10,8.4,2.956981414993593,717901.654301034,205.02344254706748,2.956981414993593,3.024968459698653
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\281\fid,btp 2,1,11,8.1,2.984996915218198,668627.8236139439,184.68305175143632,2.984996915218198,3.0527701874798066
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\401\fid,btp 2,1,12,7.8,3.023595784485729,628471.8911892534,192.69420086272726,3.023595784485729,3.0912068183823798
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\521\fid,btp 2,1,13,7.5,3.075498225854723,309539.29491633846,82.00510784008787,3.075498225854723,3.1430400905081064
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\641\fid,btp 2,1,14,7.2,3.1113260032932013,571363.3862663542,144.6427261296875,3.1113260032932013,3.1781834771628947
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\761\fid,btp 2,1,15,6.9,3.149422105578684,468177.08634406514,136.6458775619888,3.149422105578684,3.216075486303538
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\881\fid,btp 2,1,16,6.6,3.143093926618943,478398.16106217157,106.68284638981754,3.143093926618943,3.209669344141026
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\71\fid,btp 2,1,17,6.3,3.175327231489515,443949.6964141336,92.04453832015179,3.175327231489515,3.242129785999335
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\191\fid,btp 2,1,18,6.0,3.1953586412770454,420641.1093886565,116.66866507394172,3.1953586412770454,3.262074372030114
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\311\fid,btp 2,1,19,5.7,3.200524063025271,431676.1406406657,125.0165275187785,3.200524063025271,3.2672631865805233
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\431\fid,btp 2,1,20,5.4,3.204558367318823,425062.5767308456,118.68567198208562,3.204558367318823,3.2712323253385036
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\551\fid,btp 2,1,21,5.1,3.209202114629041,415052.3655279352,97.00097123090148,3.209202114629041,3.2757500974363607
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\671\fid,btp 2,1,22,4.8,3.2111187114052115,413128.32100307883,128.87030200633515,3.2111187114052115,3.27740183025486
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\791\fid,btp 2,1,23,4.5,3.213609182837094,396548.558850259,93.42275655531647,3.213609182837094,3.2797663869995675
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\911\fid,btp 2,1,24,4.2,3.2138938773050234,394707.2208891273,102.4354915385761,3.2138938773050234,3.2804083806748623
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\101\fid,btp 2,1,25,3.9,3.2123775717138505,398298.45522014314,107.50141745522698,3.2123775717138505,3.2790731295746025
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\221\fid,btp 2,1,26,3.6,3.2139956399590903,405070.8730224854,110.59084493112307,3.2139956399590903,3.280880563588932
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\341\fid,btp 2,1,27,3.3,3.2142707414639586,406472.1936566733,110.07331973779462,3.2142707414639586,3.2810603709308466
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\461\fid,btp 2,1,28,3.0,3.2142760993845427,407282.84519903734,117.93011849996437,3.2142760993845427,3.281116379185084
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\581\fid,btp 2,1,29,2.7,3.2144882562369688,411243.22424864856,116.5352990364557,3.2144882562369688,3.281120012120067
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\701\fid,btp 2,1,30,2.4,3.214539766711227,402964.75235191255,100.66176469916792,3.214539766711227,3.2813104100270323
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\821\fid,btp 2,1,31,2.1,3.214194285813668,406523.18719455664,118.68156887944161,3.214194285813668,3.281157981745477
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\941\fid,btp 2,1,32,1.8,3.213720934955035,422942.6034367,100.62259696479086,3.213720934955035,3.2812072041350953

@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2031\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2151\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2271\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2391\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2511\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2631\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2751\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2871\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2061\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2181\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2301\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2421\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2541\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2661\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2781\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2901\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2091\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2211\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2331\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2451\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2571\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2691\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2811\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2931\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2121\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2241\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2361\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2481\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2601\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2721\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2841\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2961\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Coordinates: Nominal pH
+# Referenced to reference, placed at 0.0 ppm
+source,label,line,plane,Nominal pH,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2031\fid,sodium cacodylate,1,1,11.5,1.6695353001682958,1.5281428742233205e6,386.6786160306473,1.6695353001682958,1.5903598397906797
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2151\fid,sodium cacodylate,1,2,11.0,1.669873521440595,1.4803814565371764e6,366.8284796947039,1.669873521440595,1.5904736606446206
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2271\fid,sodium cacodylate,1,3,10.5,1.6704130524628085,1.3969990046299484e6,362.8928147681102,1.6704130524628085,1.5907826706655168
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2391\fid,sodium cacodylate,1,4,10.2,1.67033052927386,1.526778020364701e6,387.8070703302028,1.67033052927386,1.5909921115290653
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2511\fid,sodium cacodylate,1,5,9.9,1.6709095743303477,1.5380566677358195e6,407.71209516399233,1.6709095743303477,1.591429995941271
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2631\fid,sodium cacodylate,1,6,9.6,1.6702562554836062,1.6297044751299135e6,389.193386773989,1.6702562554836062,1.5923478985490136
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2751\fid,sodium cacodylate,1,7,9.3,1.6728866467921295,1.5476864305765524e6,376.7259480896056,1.6728866467921295,1.593574151895423
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2871\fid,sodium cacodylate,1,8,9.0,1.673705252144878,1.6287383967408987e6,410.3789515617287,1.673705252144878,1.594332719395696
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2061\fid,sodium cacodylate,1,9,8.7,1.6749885556837905,1.5447907063688135e6,436.4924070401063,1.6749885556837905,1.5953282642044317
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2181\fid,sodium cacodylate,1,10,8.4,1.6788986934086394,1.4254849261004257e6,350.9867875751427,1.6788986934086394,1.599340438654009
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2301\fid,sodium cacodylate,1,11,8.1,1.6859379120984712,1.3586237976402782e6,316.1412601718242,1.6859379120984712,1.6063124739606593
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2421\fid,sodium cacodylate,1,12,7.8,1.699448831995662,1.3992828298652733e6,316.2842795333645,1.699448831995662,1.6212877665240781
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2541\fid,sodium cacodylate,1,13,7.5,1.7275711434742904,1.303470581388743e6,255.99181703095792,1.7275711434742904,1.6489126669223448
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2661\fid,sodium cacodylate,1,14,7.2,1.7817804292415382,1.1045575116724835e6,313.74823977834177,1.7817804292415382,1.7012510510537644
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2781\fid,sodium cacodylate,1,15,6.9,1.8449652354738932,1.2027329821024418e6,247.65233552093824,1.8449652354738932,1.7641918765337259
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2901\fid,sodium cacodylate,1,16,6.6,1.8324023487934538,1.2169091558962823e6,299.6198681976139,1.8324023487934538,1.7517824597170404
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2091\fid,sodium cacodylate,1,17,6.3,1.9056631320070838,1.1724660178098779e6,278.1960377179088,1.9056631320070838,1.8246932042876707
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2211\fid,sodium cacodylate,1,18,6.0,1.967031819292747,1.2034134518612553e6,313.7425660939167,1.967031819292747,1.886036478655177
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2331\fid,sodium cacodylate,1,19,5.7,1.9863598090616934,1.2517696583172127e6,313.7628076737827,1.9863598090616934,1.9078625877137632
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2451\fid,sodium cacodylate,1,20,5.4,2.0007834137686342,1.2316910908512857e6,220.70390942694772,2.0007834137686342,1.9199230148457842
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2571\fid,sodium cacodylate,1,21,5.1,2.0215036565814284,1.2687347773367206e6,319.1535138650998,2.0215036565814284,1.9405755140061993
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2691\fid,sodium cacodylate,1,22,4.8,2.038615083537768,1.6188068413089945e6,388.4301472819569,2.038615083537768,1.9577219476879315
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2811\fid,sodium cacodylate,1,23,4.5,2.038028818634187,1.3532171201423e6,270.64256800026106,2.038028818634187,1.9567983211048723
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2931\fid,sodium cacodylate,1,24,4.2,2.045917572231485,1.2176622173326998e6,357.34603227165206,2.045917572231485,1.9653172962921552
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2121\fid,sodium cacodylate,1,25,3.9,2.041150141736754,1.503368715420894e6,392.6997915751183,2.041150141736754,1.9603624994083781
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2241\fid,sodium cacodylate,1,26,3.6,2.0584622682313323,1.186381072753358e6,309.57894729643226,2.0584622682313323,1.9773573297426557
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2361\fid,sodium cacodylate,1,27,3.3,2.0630396932674127,1.155754817253359e6,284.891925342231,2.0630396932674127,1.9817061240172906
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2481\fid,sodium cacodylate,1,28,3.0,2.0676362424166737,1.2043272641713116e6,309.07506011962124,2.0676362424166737,1.9866555327576678
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2601\fid,sodium cacodylate,1,29,2.7,2.077335824344691,1.1540969406274436e6,276.7956814806774,2.077335824344691,1.9968287062319283
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2721\fid,sodium cacodylate,1,30,2.4,2.091917022812869,1.1703483797833992e6,315.03047641183707,2.091917022812869,2.0110908035482655
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2841\fid,sodium cacodylate,1,31,2.1,2.1141988860913576,1.1326982602974756e6,342.3686586454644,2.1141988860913576,2.033689502378559
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2961\fid,sodium cacodylate,1,32,1.8,2.1553592805761697,1.1394066527666172e6,331.2320624780383,2.1553592805761697,2.0754116051832128

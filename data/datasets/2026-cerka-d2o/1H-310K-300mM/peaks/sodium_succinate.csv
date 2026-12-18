@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2031\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2151\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2271\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2391\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2511\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2631\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2751\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2871\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2061\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2181\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2301\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2421\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2541\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2661\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2781\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2901\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2091\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2211\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2331\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2451\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2571\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2691\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2811\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2931\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2121\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2241\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2361\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2481\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2601\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2721\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2841\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2961\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Coordinates: Nominal pH
+# Referenced to reference, placed at 0.0 ppm
+source,label,line,plane,Nominal pH,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2031\fid,sodium succinate,1,1,11.5,2.4639197944245455,1.0336333554923766e6,261.5487871760982,2.4639197944245455,2.384744334046929
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2151\fid,sodium succinate,1,2,11.0,2.4641868551002806,1.0125221051779147e6,250.89610712127165,2.4641868551002806,2.384786994304306
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2271\fid,sodium succinate,1,3,10.5,2.464371196702594,980431.8666175606,254.68284414379002,2.464371196702594,2.3847408149053027
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2391\fid,sodium succinate,1,4,10.2,2.4642121527513496,1.0224988395212692e6,259.7183572737418,2.4642121527513496,2.384873735006555
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2511\fid,sodium succinate,1,5,9.9,2.4642438885715854,1.0538044487729676e6,279.34524696989916,2.4642438885715854,2.3847643101825087
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2631\fid,sodium succinate,1,6,9.6,2.462805715987888,1.077624844867561e6,257.35001004545154,2.462805715987888,2.384897359053295
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2751\fid,sodium succinate,1,7,9.3,2.4642606418952515,1.0557285747985144e6,256.9773439947377,2.4642606418952515,2.384948146998545
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2871\fid,sodium succinate,1,8,9.0,2.4644307566295596,1.083162816893756e6,272.91505011299915,2.4644307566295596,2.3850582238803777
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2061\fid,sodium succinate,1,9,8.7,2.4647211267143,1.0135193263369168e6,286.3776228783499,2.4647211267143,2.3850608352349414
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2181\fid,sodium succinate,1,10,8.4,2.4647648115742626,989923.3094782344,243.74161801205986,2.4647648115742626,2.3852065568196323
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2301\fid,sodium succinate,1,11,8.1,2.465213572719122,948857.0906919691,220.79171356731493,2.465213572719122,2.38558813458131
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2421\fid,sodium succinate,1,12,7.8,2.4644309546108647,1.028724309030333e6,232.5257767591163,2.4644309546108647,2.386269889139281
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2541\fid,sodium succinate,1,13,7.5,2.466461363930706,981763.1485934566,192.81089722386255,2.466461363930706,2.38780288737876
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2661\fid,sodium succinate,1,14,7.2,2.4716786839137566,961395.4643784309,273.0832315131214,2.4716786839137566,2.3911493057259827
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2781\fid,sodium succinate,1,15,6.9,2.4779594086990815,993386.9907681631,204.54632241796975,2.4779594086990815,2.3971860497589144
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2901\fid,sodium succinate,1,16,6.6,2.476417089680144,1.0197211292283381e6,251.0694482470942,2.476417089680144,2.3957972006037305
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2091\fid,sodium succinate,1,17,6.3,2.487406540257095,944892.2267064855,224.19862882782618,2.487406540257095,2.4064366125376817
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2211\fid,sodium succinate,1,18,6.0,2.505169496799493,1.087347134340686e6,283.48285423873205,2.505169496799493,2.424174156161923
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2331\fid,sodium succinate,1,19,5.7,2.51487058591067,1.0959639149887864e6,274.7092588410473,2.51487058591067,2.4363733645627397
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2451\fid,sodium succinate,1,20,5.4,2.5239975536172228,1.0691585249316958e6,191.58007068678612,2.5239975536172228,2.443137154694373
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2571\fid,sodium succinate,1,21,5.1,2.5436381342346985,1.185594258385062e6,298.2393013425345,2.5436381342346985,2.4627099916594695
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2691\fid,sodium succinate,1,22,4.8,2.571158395655143,1.2349925194494615e6,296.33450636641066,2.571158395655143,2.4902652598053066
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2811\fid,sodium succinate,1,23,4.5,2.5696831333479486,1.0110221515971479e6,202.2037907594812,2.5696831333479486,2.4884526358186343
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2931\fid,sodium succinate,1,24,4.2,2.5899124672913496,1.2678064286684517e6,372.06180049305055,2.5899124672913496,2.50931219135202
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2121\fid,sodium succinate,1,25,3.9,2.5757479903335345,1.2556395494487572e6,327.9896570309789,2.5757479903335345,2.4949603480051588
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2241\fid,sodium succinate,1,26,3.6,2.6475128451806236,1.2652684183010433e6,330.16412178255587,2.6475128451806236,2.566407906691947
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2361\fid,sodium succinate,1,27,3.3,2.6894941014370386,1.3446450869571213e6,331.45310926375254,2.6894941014370386,2.6081605321869166
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2481\fid,sodium succinate,1,28,3.0,2.7253569676070137,1.3531269447138102e6,347.2625790587517,2.7253569676070137,2.6443762579480077
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2601\fid,sodium succinate,1,29,2.7,2.744443460268957,1.2817845628041683e6,307.4199567498231,2.744443460268957,2.6639363421561946
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2721\fid,sodium succinate,1,30,2.4,2.7511376835877592,1.284108213435982e6,345.6519693033273,2.7511376835877592,2.670311464323156
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2841\fid,sodium succinate,1,31,2.1,2.7540268353420307,1.272274503901196e6,384.5568856220189,2.7540268353420307,2.673517451629232
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\2961\fid,sodium succinate,1,32,1.8,2.7554359910497506,1.3434605161274187e6,390.5516933170328,2.7554359910497506,2.6754883156567937

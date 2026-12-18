@@ -1,0 +1,72 @@
+# NMRAnalysis.jl 0.4.7
+# Analysis: peak tracking (1D)
+# Title: 1H 1D zgesgp
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3011\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3131\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3251\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3371\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3491\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3611\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3731\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3851\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3041\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3161\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3281\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3401\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3521\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3641\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3761\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3881\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3071\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3191\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3311\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3431\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3551\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3671\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3791\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3911\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3101\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3221\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3341\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3461\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3581\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3701\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3821\fid
+# Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3941\fid
+# Number of spectra: 32
+# Nucleus: 1H
+# Coordinates: Nominal pH
+# Referenced to reference, placed at 0.0 ppm
+source,label,line,plane,Nominal pH,shift (ppm),height,snr,centre (ppm),referenced (ppm)
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3011\fid,methylimidazole 2,1,1,11.5,2.54315033488475,250158.2864715846,66.19169455953688,2.54315033488475,2.3444016892429405
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3131\fid,methylimidazole 2,1,2,11.0,2.5438939335044335,230447.97386705677,68.82566796498642,2.5438939335044335,2.34505250798652
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3251\fid,methylimidazole 2,1,3,10.5,2.5481719713701754,229967.86054996552,67.96589237064651,2.5481719713701754,2.3493743105380593
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3371\fid,methylimidazole 2,1,4,10.2,2.5500394368078525,244525.42838913717,67.559141652962,2.5500394368078525,2.351129748817424
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3491\fid,methylimidazole 2,1,5,9.9,2.5546426631184653,261713.75454556957,82.77440394381405,2.5546426631184653,2.3556787801271524
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3611\fid,methylimidazole 2,1,6,9.6,2.5636314210995432,277029.1814532243,98.25901307718932,2.5636314210995432,2.3646629590350408
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3731\fid,methylimidazole 2,1,7,9.3,2.573280324595158,280812.20327006874,89.92151798729823,2.573280324595158,2.3744722792453477
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3851\fid,methylimidazole 2,1,8,9.0,NA,NA,NA,NA,NA
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3041\fid,methylimidazole 2,1,9,8.7,2.585233659213721,198144.94045455675,65.19548432040963,2.585233659213721,2.386338176578661
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3161\fid,methylimidazole 2,1,10,8.4,2.6053444093601716,256202.6158952443,76.03275096760272,2.6053444093601716,2.4065007074134317
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3281\fid,methylimidazole 2,1,11,8.1,2.633513974104818,220635.24987850964,82.2098202991952,2.633513974104818,2.4343441995438733
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3401\fid,methylimidazole 2,1,12,7.8,2.6786100884533965,248118.2498889162,77.6709353660565,2.6786100884533965,2.4794276904449735
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3521\fid,methylimidazole 2,1,13,7.5,2.7169266134818377,29046.361669260623,8.868044129490482,2.7169266134818377,2.517723986778408
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3641\fid,methylimidazole 2,1,14,7.2,2.760062114513835,178660.41864703744,56.1341191269908,2.760062114513835,2.559942629222273
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3761\fid,methylimidazole 2,1,15,6.9,2.7818731714474527,216126.72046940224,71.20312480736068,2.7818731714474527,2.582092886185348
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3881\fid,methylimidazole 2,1,16,6.6,2.7785753823008035,202099.42551114614,67.3260600076164,2.7785753823008035,2.5789382615968846
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3071\fid,methylimidazole 2,1,17,6.3,2.7934322936844183,192429.03359696135,59.51774866056486,2.7934322936844183,2.5937762655637844
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3191\fid,methylimidazole 2,1,18,6.0,2.801000291850586,203904.82668272292,52.584132809295355,2.801000291850586,2.601248254623676
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3311\fid,methylimidazole 2,1,19,5.7,2.802777736485495,200615.0794112378,63.7544516584134,2.802777736485495,2.6028704860018395
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3431\fid,methylimidazole 2,1,20,5.4,2.8039862439101757,175450.06323388644,45.60115765779706,2.8039862439101757,2.6042476906638354
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3551\fid,methylimidazole 2,1,21,5.1,2.805574844449401,194278.31360306975,60.02885251163056,2.805574844449401,2.605448851648621
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3671\fid,methylimidazole 2,1,22,4.8,2.805555589479318,159440.145896751,43.81628427173926,2.805555589479318,2.605855894791798
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3791\fid,methylimidazole 2,1,23,4.5,2.8065775648035105,195469.06883245843,59.16253629866736,2.8065775648035105,2.606705660491628
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3911\fid,methylimidazole 2,1,24,4.2,2.8066072123277754,168142.35467868746,52.25292257678328,2.8066072123277754,2.6068010512961246
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3101\fid,methylimidazole 2,1,25,3.9,2.8063640848470732,187925.6422179938,55.37317795114332,2.8063640848470732,2.6063066315945616
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3221\fid,methylimidazole 2,1,26,3.6,2.794689199600603,103288.51864795444,25.267305532824594,2.794689199600603,2.5950535742280296
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3341\fid,methylimidazole 2,1,27,3.3,2.806792181096596,196602.149810269,65.55736133526213,2.806792181096596,2.606971798743281
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3461\fid,methylimidazole 2,1,28,3.0,2.8066445718135387,206870.01029575578,67.076464400815,2.8066445718135387,2.6069468208758675
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3581\fid,methylimidazole 2,1,29,2.7,2.8067460746371067,197198.69486407188,65.83074811436147,2.8067460746371067,2.6072043547756754
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3701\fid,methylimidazole 2,1,30,2.4,2.8066038939594393,196001.7980400952,60.107520673275516,2.8066038939594393,2.6070844102713235
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3821\fid,methylimidazole 2,1,31,2.1,2.8065593610576203,181046.45620125937,60.617071807416046,2.8065593610576203,2.6070065289034425
+C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\3941\fid,methylimidazole 2,1,32,1.8,2.805804146656357,197120.86577804232,53.13055834273772,2.805804146656357,2.6072142797685416

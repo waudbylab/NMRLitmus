@@ -1,0 +1,113 @@
+NMRAnalysis.jl 0.4.7
+Analysis: peak tracking (1D)
+Title: 1H 1D zgesgp
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1021\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1141\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1261\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1381\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1501\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1621\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1741\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1861\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1051\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1171\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1291\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1411\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1531\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1651\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1771\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1891\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1081\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1201\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1321\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1441\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1561\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1681\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1801\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1921\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1111\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1231\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1351\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1471\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1591\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1711\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1831\fid
+Source: C:\Users\denis\Downloads\Crick_denis_d2o_261024b\home\oregioa\copy\denis_d2o_261024b\1951\fid
+Number of spectra: 32
+Nucleus: 1H
+Coordinates: Nominal pH
+Referenced to reference, placed at 0.0 ppm
+Date: 2026-11-24 16:27
+
+Processing: exponential line broadening 1.0 Hz, zero-filling ×2, solvent suppression auto
+Phases (degrees, p0 at the first point):
+  1021\fid                        p0   177.2  p1    25.8  (auto)
+  1141\fid                        p0  -164.7  p1    -2.7  (auto)
+  1261\fid                        p0  -165.6  p1    -6.2  (auto)
+  1381\fid                        p0  -149.2  p1   -28.3  (auto)
+  1501\fid                        p0  -174.1  p1    16.3  (auto)
+  1621\fid                        p0  -159.3  p1   -17.6  (auto)
+  1741\fid                        p0  -157.7  p1    -8.5  (auto)
+  1861\fid                        p0  -166.1  p1     0.1  (auto)
+  1051\fid                        p0  -167.0  p1     7.6  (auto)
+  1171\fid                        p0  -173.7  p1     4.2  (auto)
+  1291\fid                        p0   171.5  p1    39.0  (auto)
+  1411\fid                        p0  -162.4  p1    -9.2  (auto)
+  1531\fid                        p0   179.6  p1    21.9  (auto)
+  1651\fid                        p0  -169.4  p1    -0.3  (auto)
+  1771\fid                        p0  -178.8  p1    21.3  (auto)
+  1891\fid                        p0  -173.2  p1     1.8  (auto)
+  1081\fid                        p0  -163.7  p1    -5.0  (auto)
+  1201\fid                        p0   175.3  p1    21.3  (auto)
+  1321\fid                        p0  -167.4  p1     8.8  (auto)
+  1441\fid                        p0  -164.7  p1    -9.3  (auto)
+  1561\fid                        p0  -172.6  p1    16.9  (auto)
+  1681\fid                        p0  -155.6  p1   -18.6  (auto)
+  1801\fid                        p0  -162.3  p1     3.4  (auto)
+  1921\fid                        p0  -154.9  p1    10.0  (auto)
+  1111\fid                        p0  -177.0  p1    13.3  (auto)
+  1231\fid                        p0  -153.0  p1   -23.2  (auto)
+  1351\fid                        p0  -157.5  p1   -20.7  (auto)
+  1471\fid                        p0   177.5  p1    21.0  (auto)
+  1591\fid                        p0  -159.7  p1   -11.9  (auto)
+  1711\fid                        p0  -158.7  p1    -4.4  (auto)
+  1831\fid                        p0  -177.7  p1    16.0  (auto)
+  1951\fid                        p0  -163.0  p1    -9.8  (auto)
+
+Referenced to reference, placed at 0.0 ppm: available in every spectrum
+Spectra shown aligned to the reference
+
+Multiplets (centres as measured, ppm):
+  reference        1 line   32 of 32 spectra   -0.2313 to -0.225
+  imidazole        1 line   32 of 32 spectra   7.5258 to 8.4716
+  formate          1 line   32 of 32 spectra   7.9967 to 8.2109
+  imidazole 2      1 line   32 of 32 spectra   6.8835 to 7.2447
+  methylimidazole  1 line   32 of 32 spectra   6.7266 to 7.0424
+  tfp              1 line   32 of 32 spectra   6.444 to 6.6217
+  dfhba            2 lines   32 of 32 spectra   5.8603 to 6.3292
+  maleate          1 line   32 of 32 spectra   5.7531 to 6.141
+  sodium cacodylate 1 line   32 of 32 spectra   1.3618 to 1.8402
+  sodium acetate   1 line   28 of 32 spectra   1.6744 to 1.8531
+  btp              1 line   32 of 32 spectra   1.4609 to 1.968
+  methylimidazole 2 1 line   31 of 32 spectra   2.1188 to 2.3792
+  sodium succinate 1 line   32 of 32 spectra   2.1609 to 2.4432
+  b-alanine        1 line   32 of 32 spectra   2.2773 to 2.5722
+  btp 2            1 line   32 of 32 spectra   2.4954 to 3.0547
+  piperazine       1 line   32 of 32 spectra   2.7623 to 3.3645
+  b-alanine 2      1 line   32 of 32 spectra   2.8697 to 3.0372
+  btp 3            1 line   32 of 32 spectra   3.3525 to 3.5508
+  tris             1 line   31 of 32 spectra   3.2768 to 3.4971
+  glycine          1 line   28 of 32 spectra   3.1526 to 3.4884
+  chloroacetate    1 line   32 of 32 spectra   3.8112 to 3.9972
+
+Reproduce:
+    peaktrack1d([1021, 1141, 1261, 1381, 1501, 1621, 1741, 1861, 1051, 1171, 1291, 1411, 1531, 1651, 1771, 1891, 1081, 1201, 1321, 1441, 1561, 1681, 1801, 1921, 1111, 1231, 1351, 1471, 1591, 1711, 1831, 1951];
+                process=true,
+                zerofill=2,
+                solvent=:auto,
+                coordinates=(var"Nominal pH" = [11.5, 11.0, 10.5, 10.2, 9.9, 9.6, 9.3, 9.0, 8.7, 8.4, 8.1, 7.8, 7.5, 7.2, 6.9, 6.6, 6.3, 6.0, 5.7, 5.4, 5.1, 4.8, 4.5, 4.2, 3.9, 3.6, 3.3, 3.0, 2.7, 2.4, 2.1, 1.8],),
+                reference="reference",
+                refshift=0.0,
+                lb=1.0,
+                phase="C:\\Users\\denis\\Downloads\\Crick_denis_d2o_261024b\\home\\oregioa\\copy\\denis_d2o_261024b\\1H-283K-150mM\\processing.csv",
+                peaklist="C:\\Users\\denis\\Downloads\\Crick_denis_d2o_261024b\\home\\oregioa\\copy\\denis_d2o_261024b\\1H-283K-150mM\\peaklist.csv")
