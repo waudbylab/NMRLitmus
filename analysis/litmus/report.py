@@ -691,6 +691,64 @@ def plot_parity(path, fits, edge):
     plt.close(fig)
 
 
+def _cells(value_err, digits, scale=1.0):
+    """Value and uncertainty as two table cells, or two empty cells."""
+    if value_err is None:
+        return ["", ""]
+    v, e = value_err
+    return [f"{scale * v:.{digits}f}", f"{scale * e:.{digits}f}"]
+
+
+def _pka_table(fits, names):
+    """Header and rows: every site, pKa0, dH, dCp and b of each dataset with uncertainties."""
+    terms = [("pKa0", "pKa0", 4), ("dH", "dH (kJ/mol)", 2), ("dCp", "dCp (kJ/mol/K)", 3), ("b", "b (1/M)", 3)]
+    header = ["buffer", "site", "z"]
+    for _, title, _ in terms:
+        for n in names:
+            header += [f"{title}, {n}", f"u, {n}"]
+    rows = []
+    for key, site in sorted(set.union(*(set(_sites(f)) for f in fits.values())), key=lambda ks: (ks[0].lower(), ks[1])):
+        z = next(iter(fits.values())).buffers[key].site_charge(site)
+        row = [key, str(site), f"{z:+d}"]
+        for term, _, digits in terms:
+            for n in names:
+                row += _cells(fits[n].term((term, key, site)), digits)
+        rows.append(row)
+    return header, rows
+
+
+def _shift_table(fits, names):
+    """Header and rows: every limiting shift, delta0 (ppm), aT (ppb/K) and aI (ppb/M) of each dataset."""
+    terms = [("delta0", "delta0 (ppm)", 4, 1.0), ("aT", "aT (ppb/K)", 3, 1000.0), ("aI", "aI (ppb/M)", 1, 1000.0)]
+    header = ["resonance", "nucleus", "state"]
+    for _, title, _, _ in terms:
+        for n in names:
+            header += [f"{title}, {n}", f"u, {n}"]
+    nucleus = {l: b.nucleus[l] for f in fits.values() for b in f.blocks for l in b.nucleus}
+    states = sorted({(n[1], n[2]) for f in fits.values() for n in f.parameters.names if n[0] == "delta0"},
+                    key=lambda ls: (ls[0].split("_")[1].lower(), ls[0], ls[1]))
+    rows = []
+    for label, state in states:
+        row = [label, nucleus[label], str(state)]
+        for term, _, digits, scale in terms:
+            for n in names:
+                row += _cells(fits[n].term((term, label, state)), digits, scale)
+        rows.append(row)
+    return header, rows
+
+
+def _markdown_table(header, rows):
+    return ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(r) + " |" for r in rows]
+
+
+def _csv(path, header, rows):
+    import csv
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+
 def comparison(folder, solvent, fits, root="../../../"):
     """A page comparing the datasets of one solvent, each fitted alone."""
     folder = Path(folder)
@@ -712,16 +770,20 @@ def comparison(folder, solvent, fits, root="../../../"):
               "both fits cover, where few samples define them. Limiting shifts and their coefficients are shown "
               "only where both fits determine them well.", ""]
 
+    names = sorted(fits)
+    pka_header, pka_table = _pka_table(fits, names)
+    shift_header, shift_table = _shift_table(fits, names)
+    _csv(folder / "pKa-parameters.csv", pka_header, pka_table)
+    _csv(folder / "limiting-shifts.csv", shift_header, shift_table)
     lines += ["## pKa parameters", "",
-              "| buffer | site | z | " + " | ".join(f"pKa0, {n}" for n in sorted(fits)) + " | "
-              + " | ".join(f"dH, {n}" for n in sorted(fits)) + " | "
-              + " | ".join(f"b, {n}" for n in sorted(fits)) + " |",
-              "|---|---|---|" + "---|" * (3 * len(fits))]
-    for key, site in sorted(set.union(*(set(_sites(f)) for f in fits.values())), key=lambda ks: (ks[0].lower(), ks[1])):
-        z = next(f for f in fits.values()).buffers[key].site_charge(site)
-        cells = [_fmt(fits[n].term((t, key, site))) for t in ("pKa0", "dH", "b") for n in sorted(fits)]
-        lines.append(f"| {key} | {site} | {z:+d} | " + " | ".join(cells) + " |")
-    lines += ["", "dH in kJ/mol, b in 1/M. z: charge of the protonated form.", ""]
+              "Each dataset fitted alone. Download as [CSV](pKa-parameters.csv). z: charge of the protonated form; "
+              "u: standard uncertainty.", ""]
+    lines += _markdown_table(pka_header, pka_table) + [""]
+    lines += ["## Limiting shifts", "",
+              "Each dataset fitted alone: limiting shift at T0 and I = 0 (delta0), and its temperature (aT) and "
+              "ionic-strength (aI) coefficients. State 0 is the most protonated. Download as "
+              "[CSV](limiting-shifts.csv). A state the data barely reach has a large uncertainty.", ""]
+    lines += _markdown_table(shift_header, shift_table) + [""]
 
     if pka_rows:
         lines += ["## Apparent pKa differences at the common conditions", "",
@@ -737,7 +799,7 @@ def comparison(folder, solvent, fits, root="../../../"):
         lines.append("")
 
     if shift_rows:
-        lines += ["## Limiting shifts", "",
+        lines += ["## Limiting-shift differences by nucleus", "",
                   "Median difference (ppb) over the well-determined limiting shifts of each nucleus, at each "
                   "common condition. A difference that is the same everywhere suggests referencing.", "",
                   "| dataset | nucleus | " + " | ".join(f"{T:g} K, {I:g} M" for T, I in common) + " |",
@@ -748,7 +810,7 @@ def comparison(folder, solvent, fits, root="../../../"):
                 for T, I in common:
                     d = [r["d"] for r in shift_rows if r["dataset"] == other and r["nucleus"] == nucleus
                          and (r["T"], r["I"]) == (T, I)]
-                    cells.append(f"{np.median(d):+.1f} (n={len(d)})" if d else "")
+                    cells.append(f"{np.median(d):+.1f}" if d else "")
                 lines.append(f"| {other} | {nucleus} | " + " | ".join(cells) + " |")
         lines.append("")
 
